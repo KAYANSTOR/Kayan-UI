@@ -30,7 +30,7 @@
 - `tools/`: أدوات التوليد والفهرسة والإضافة والتحقق.
 - `docs/`: الخطة والمعمارية وقواعد المساهمة.
 
-للتشغيل: استخدم `npm install && npm run storybook` لمعرض Web، و`flutter pub get && flutter run` داخل `showcase/flutter` لمعرض Flutter.
+للتشغيل: استخدم `npm install && npm run dev` لمعرض Web المستقل، و`flutter pub get && flutter run` داخل `showcase/flutter` لمعرض Flutter.
 
 ## حالة المشروع
 

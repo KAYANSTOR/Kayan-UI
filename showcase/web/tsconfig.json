@@ -16,5 +16,5 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": ["src", ".storybook", "../../packages/web/src"]
+  "include": ["src"]
 }

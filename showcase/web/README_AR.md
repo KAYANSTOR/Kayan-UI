@@ -1,6 +1,6 @@
 # Kayan Web Showcase
 
-هذا هو معرض Storybook الرسمي للويب. يعرض المكونات المسجلة في `catalog/components.json` مع الخصائص والحالات والهوية والثيم والاتجاه.
+هذا هو تطبيق المعرض المستقل الرسمي للويب. يقرأ المكونات مباشرة من `catalog/components.json` ويعرضها في واجهة قابلة للبحث والتصفية، مع الوضع الداكن ودعم RTL.
 
 ## التشغيل
 
@@ -8,7 +8,7 @@
 
 ```bash
 npm install
-npm run storybook --workspace @kayan-ui/web-showcase
+npm run dev --workspace @kayan-ui/web-showcase
 ```
 
-أدوات Storybook توفر تبديل brand وlight/dark وLTR/RTL من شريط الأدوات.
+لإنشاء نسخة الإنتاج استخدم `npm run build`، ثم `npm run preview` لمعاينتها محليًا.

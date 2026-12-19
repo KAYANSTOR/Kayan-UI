@@ -3,24 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build": "storybook build",
-    "test": "vitest run"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@kayan-ui/web": "file:../../packages/web",
-    "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^14.5.2",
+    "@kayan-ui/fluid-motion": "file:../../packages/fluid-motion",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@storybook/addon-links": "^11.0.7",
-    "@storybook/react-vite": "^11.0.7",
     "@vitejs/plugin-react": "^6.3.1",
-    "storybook": "^11.0.7",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.2",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.4"
   }
 }

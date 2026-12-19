@@ -7,9 +7,9 @@
     "showcase/web"
   ],
   "scripts": {
-    "storybook": "npm run storybook --workspace @kayan-ui/web-showcase",
-    "build:storybook": "npm run build --workspace @kayan-ui/web-showcase",
-    "test:web": "npm run test --workspace @kayan-ui/web-showcase"
+    "dev": "npm run dev --workspace @kayan-ui/web-showcase",
+    "build": "npm run build --workspace @kayan-ui/web-showcase",
+    "preview": "npm run preview --workspace @kayan-ui/web-showcase"
   },
   "engines": {
     "node": ">=20"
