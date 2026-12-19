@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kayan-ui.local/schemas/component.schema.json",
+  "type": "object",
+  "required": ["id", "name", "kind", "platforms", "status", "implementations", "showcase", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["primitive", "component", "pattern", "effect", "template"] },
+    "category": { "type": "string" },
+    "platforms": { "type": "array", "items": { "enum": ["web", "flutter"] }, "minItems": 1, "uniqueItems": true },
+    "status": { "enum": ["draft", "review", "stable", "deprecated"] },
+    "states": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "variants": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "supports": {
+      "type": "object",
+      "properties": {
+        "rtl": { "type": "boolean" },
+        "dark": { "type": "boolean" },
+        "light": { "type": "boolean" },
+        "reduced_motion": { "type": "boolean" },
+        "keyboard": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "implementations": {
+      "type": "object",
+      "properties": {
+        "web": { "type": "string" },
+        "flutter": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "showcase": { "type": "string" },
+    "provenance": {
+      "type": "object",
+      "required": ["type", "license"],
+      "properties": {
+        "type": { "enum": ["kayan-original", "adapted", "external-reference"] },
+        "source_id": { "type": ["string", "null"] },
+        "license": { "type": "string" },
+        "attribution_required": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

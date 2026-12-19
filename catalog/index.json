@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "catalog": "Kayan-UI",
+  "status": "foundation",
+  "registries": {
+    "components": "catalog/components.json",
+    "patterns": "catalog/patterns.json",
+    "assets": "catalog/assets.json",
+    "brands": "catalog/brands.json",
+    "sources": "catalog/sources.json"
+  },
+  "platforms": {
+    "web": "packages/web",
+    "flutter": "packages/flutter"
+  },
+  "showcase": "showcase",
+  "tokens": "tokens/source/tokens.json"
+}

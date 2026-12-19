@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "brands": [
+    {
+      "id": "kayan-default",
+      "name": "Kayan Default",
+      "status": "seed",
+      "token_source": "brands/kayan-default"
+    }
+  ]
+}
