@@ -1,13 +1,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
 import { KayanButton, KayanCard, KayanField, KayanSkeleton, KayanStatePanel, KayanAdaptiveNavigation, KayanSheet, KayanMetricCard, KayanSwipeConfirm, KayanAdaptiveGrid } from '../../../packages/web/src';
 
 const meta = { title: 'Foundation', parameters: { layout: 'centered' } } satisfies Meta;
 export default meta;
 
 type ButtonStory = StoryObj<typeof KayanButton>;
-export const Button: ButtonStory = { render: args => <KayanButton {...args}>Continue</KayanButton>, args: { variant: 'primary', size: 'md', onClick: fn() }, argTypes: { variant: { control: 'select', options: ['primary','secondary','outline','ghost','danger'] }, size: { control: 'inline-radio', options: ['sm','md','lg'] }, loading: { control: 'boolean' }, fullWidth: { control: 'boolean' } }, tags: ['autodocs'] };
+export const Button: ButtonStory = { render: args => <KayanButton {...args}>Continue</KayanButton>, args: { variant: 'primary', size: 'md', onClick: () => undefined }, argTypes: { variant: { control: 'select', options: ['primary','secondary','outline','ghost','danger'] }, size: { control: 'inline-radio', options: ['sm','md','lg'] }, loading: { control: 'boolean' }, fullWidth: { control: 'boolean' } }, tags: ['autodocs'] };
 export const ButtonStates = { render: () => <div style={{display:'grid',gap:'1rem'}}>{(['primary','secondary','outline','ghost','danger'] as const).map(variant => <div key={variant} style={{display:'flex',gap:'.75rem',alignItems:'center',flexWrap:'wrap'}}><strong style={{width:90}}>{variant}</strong><KayanButton variant={variant}>Default</KayanButton><KayanButton variant={variant} disabled>Disabled</KayanButton><KayanButton variant={variant} loading>Loading</KayanButton></div>)}</div>, tags: ['autodocs'] };
 
 export const Card: StoryObj<typeof KayanCard> = { render: args => <KayanCard {...args}><h3 style={{marginTop:0}}>Kayan Card</h3><p>A reusable surface with semantic theme tokens and platform parity.</p><KayanButton size="sm">Action</KayanButton></KayanCard>, args: { variant: 'elevated', padding: 'lg' }, argTypes: { variant: { control: 'select', options: ['standard','outlined','elevated','interactive'] }, padding: { control: 'inline-radio', options: ['none','sm','md','lg'] } }, tags: ['autodocs'] };
@@ -26,5 +25,5 @@ export const SkeletonSet = { render: () => <div style={{display:'grid',gap:'1rem
 export const AdaptiveNavigation = { render: () => <KayanAdaptiveNavigation items={[{id:'home',label:'Home',icon:'⌂'},{id:'reports',label:'Reports',icon:'▤'},{id:'settings',label:'Settings',icon:'⚙'}]} activeId="home" mode="auto" />, tags: ['autodocs'] };
 export const Sheet = { render: () => { const [open, setOpen] = React.useState(false); return <><KayanButton onClick={() => setOpen(true)}>Open sheet</KayanButton><KayanSheet open={open} title="Quick actions" onClose={() => setOpen(false)}><p>Reusable overlay content with keyboard and dismissal semantics.</p><KayanButton onClick={() => setOpen(false)}>Done</KayanButton></KayanSheet></>; }, tags: ['autodocs'] };
 export const MetricCard = { render: () => <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1rem'}}><KayanMetricCard label="Revenue" value="$24,560" change="12.4%" trend="positive" /><KayanMetricCard label="Tickets" value="184" change="4.1%" trend="negative" /><KayanMetricCard label="Latency" value="120ms" change="Stable" /></div>, tags: ['autodocs'] };
-export const SwipeConfirm = { render: () => <KayanSwipeConfirm onConfirm={fn()} />, tags: ['autodocs'] };
+export const SwipeConfirm = { render: () => <KayanSwipeConfirm onConfirm={() => undefined} />, tags: ['autodocs'] };
 export const AdaptiveGrid = { render: () => <KayanAdaptiveGrid minItemWidth="180px">{['One','Two','Three','Four'].map(item => <KayanCard key={item} variant="outlined"><strong>{item}</strong><p style={{marginBottom:0}}>Responsive grid item.</p></KayanCard>)}</KayanAdaptiveGrid>, tags: ['autodocs'] };

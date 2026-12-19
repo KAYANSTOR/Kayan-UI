@@ -9,21 +9,18 @@
   },
   "dependencies": {
     "@kayan-ui/web": "file:../../packages/web",
-    "@storybook/addon-essentials": "^8.6.12",
-    "@storybook/addon-interactions": "^8.6.12",
-    "@storybook/addon-links": "^8.6.12",
-    "@storybook/react-vite": "^8.6.12",
-    "@storybook/test": "^8.6.12",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "storybook": "^8.6.12"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
+    "@storybook/addon-links": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "storybook": "^11.0.7",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5",
-    "vitest": "^2.1.8"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }
