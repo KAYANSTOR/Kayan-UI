@@ -14,23 +14,31 @@ abstract final class KayanIcons {
 }
 
 class KayanAnimatedIcon extends StatelessWidget {
-  const KayanAnimatedIcon({super.key, required this.selected, required this.label, required this.inactive, required this.active, this.onPressed});
+  const KayanAnimatedIcon(
+      {super.key,
+      required this.selected,
+      required this.label,
+      required this.inactive,
+      required this.active,
+      this.onPressed});
   final bool selected;
   final String label;
   final IconData inactive, active;
   final VoidCallback? onPressed;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: label,
-    button: onPressed != null,
-    child: IconButton(
-      tooltip: label,
-      isSelected: selected,
-      onPressed: onPressed,
-      icon: AnimatedSwitcher(
-        duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 180),
-        child: Icon(selected ? active : inactive, key: ValueKey(selected)),
-      ),
-    ),
-  );
+        label: label,
+        button: onPressed != null,
+        child: IconButton(
+          tooltip: label,
+          isSelected: selected,
+          onPressed: onPressed,
+          icon: AnimatedSwitcher(
+            duration: MediaQuery.maybeOf(context)?.disableAnimations == true
+                ? Duration.zero
+                : const Duration(milliseconds: 180),
+            child: Icon(selected ? active : inactive, key: ValueKey(selected)),
+          ),
+        ),
+      );
 }

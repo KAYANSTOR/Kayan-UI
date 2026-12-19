@@ -4,8 +4,11 @@ import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 /// Real GPU refraction on supported renderers; the upstream renderer chooses
 /// FakeGlass on unsupported platforms. Share one layer for related shapes.
 class KayanLiquidGlassLayer extends StatelessWidget {
-  const KayanLiquidGlassLayer({super.key, required this.child,
-    this.enabled = true, this.forceFake = false});
+  const KayanLiquidGlassLayer(
+      {super.key,
+      required this.child,
+      this.enabled = true,
+      this.forceFake = false});
   final Widget child;
   final bool enabled, forceFake;
 
@@ -17,7 +20,7 @@ class KayanLiquidGlassLayer extends StatelessWidget {
     if (!available(context, enabled)) return child;
     return LiquidGlassLayer(
       settings: LiquidGlassSettings.ios27Regular(
-        brightness: Theme.of(context).brightness),
+          brightness: Theme.of(context).brightness),
       fake: forceFake,
       child: child,
     );
@@ -27,8 +30,8 @@ class KayanLiquidGlassLayer extends StatelessWidget {
 /// Place inside KayanLiquidGlassLayer with matching enabled flags.
 /// The caller owns interactive semantics and content sizing.
 class KayanLiquidGlassSurface extends StatelessWidget {
-  const KayanLiquidGlassSurface({super.key, required this.child,
-    this.radius = 24, this.enabled = true});
+  const KayanLiquidGlassSurface(
+      {super.key, required this.child, this.radius = 24, this.enabled = true});
   final Widget child;
   final double radius;
   final bool enabled;
@@ -41,9 +44,10 @@ class KayanLiquidGlassSurface extends StatelessWidget {
       return ClipRRect(
         borderRadius: BorderRadius.circular(r),
         child: DecoratedBox(
-          decoration: BoxDecoration(color: scheme.surface,
-            borderRadius: BorderRadius.circular(r),
-            border: Border.all(color: scheme.outline)),
+          decoration: BoxDecoration(
+              color: scheme.surface,
+              borderRadius: BorderRadius.circular(r),
+              border: Border.all(color: scheme.outline)),
           child: child,
         ),
       );

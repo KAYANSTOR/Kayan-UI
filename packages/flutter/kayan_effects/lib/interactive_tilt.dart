@@ -22,8 +22,7 @@ class _KayanInteractiveTiltState extends State<KayanInteractiveTilt> {
   Offset target = Offset.zero;
   int? pointer;
 
-  bool get reduced =>
-      MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+  bool get reduced => MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
   @override
   void didChangeDependencies() {

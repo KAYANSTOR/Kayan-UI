@@ -13,3 +13,7 @@ dependencies:
     path: ../kayan_ui
   flutter_markdown_plus: 1.0.12
   record: 7.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

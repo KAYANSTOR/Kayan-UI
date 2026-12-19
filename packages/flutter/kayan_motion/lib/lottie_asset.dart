@@ -18,8 +18,8 @@ class KayanLottieAsset extends StatelessWidget {
     this.active = true,
     this.repeat = false,
     this.fit = BoxFit.contain,
-  }) : assert(width > 0 && width < double.infinity),
-       assert(height > 0 && height < double.infinity);
+  })  : assert(width > 0 && width < double.infinity),
+        assert(height > 0 && height < double.infinity);
 
   final String asset;
   final String label;
