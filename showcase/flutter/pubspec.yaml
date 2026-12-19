@@ -9,6 +9,10 @@ dependencies:
     sdk: flutter
   kayan_ui:
     path: ../../packages/flutter/kayan_ui
+  kayan_motion:
+    path: ../../packages/flutter/kayan_motion
+  kayan_effects:
+    path: ../../packages/flutter/kayan_effects
 dev_dependencies:
   flutter_test:
     sdk: flutter

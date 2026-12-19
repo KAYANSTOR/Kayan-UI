@@ -408,6 +408,218 @@
         "license": "Kayan proprietary",
         "attribution_required": false
       }
+    },
+    {
+      "id": "fade-scale",
+      "name": "Kayan Fade Scale",
+      "kind": "effect",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "visible",
+        "hidden"
+      ],
+      "variants": [
+        "standard",
+        "reduced-motion"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/fade_scale.dart"
+      },
+      "showcase": "showcase/animations/fade-scale",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "reveal",
+      "name": "Kayan Reveal",
+      "kind": "effect",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "visible",
+        "hidden"
+      ],
+      "variants": [
+        "vertical",
+        "horizontal",
+        "reduced-motion"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/reveal.dart"
+      },
+      "showcase": "showcase/animations/reveal",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "press",
+      "name": "Kayan Press",
+      "kind": "effect",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "pressed",
+        "disabled"
+      ],
+      "variants": [
+        "standard",
+        "reduced-motion"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/press.dart"
+      },
+      "showcase": "showcase/animations/press",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "glass",
+      "name": "Kayan Glass",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "surface",
+        "bordered"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/glass.dart"
+      },
+      "showcase": "showcase/animations/glass",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "glow",
+      "name": "Kayan Glow",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "primary",
+        "custom-color"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/glow.dart"
+      },
+      "showcase": "showcase/animations/glow",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "gradient",
+      "name": "Kayan Gradient",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "linear",
+        "custom-colors"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/gradient.dart"
+      },
+      "showcase": "showcase/animations/gradient",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": null,
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     }
   ]
 }

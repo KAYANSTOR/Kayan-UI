@@ -112,7 +112,7 @@ enum KayanSkeletonVariant { text, avatar, card, list }
 class KayanAdaptiveNavigation extends StatelessWidget {
   const KayanAdaptiveNavigation({super.key, required this.items, required this.activeId, this.onChanged, this.mode = KayanNavigationMode.auto});
   final List<KayanNavigationItem> items; final String activeId; final ValueChanged<String>? onChanged; final KayanNavigationMode mode;
-  @override Widget build(BuildContext context) => NavigationBar(selectedIndex: items.indexWhere((item) => item.id == activeId).clamp(0, items.length - 1), onDestinationSelected: (index) => onChanged?.call(items[index].id), destinations: [for (final item in items) NavigationDestination(icon: item.icon ?? const Icon(Icons.circle_outlined), label: item.label)]);
+  @override Widget build(BuildContext context) => NavigationBar(selectedIndex: items.isEmpty ? 0 : items.indexWhere((item) => item.id == activeId).clamp(0, items.length - 1).toInt(), onDestinationSelected: (index) => onChanged?.call(items[index].id), destinations: [for (final item in items) NavigationDestination(icon: item.icon ?? const Icon(Icons.circle_outlined), label: item.label)]);
 }
 class KayanNavigationItem { const KayanNavigationItem({required this.id, required this.label, this.icon}); final String id, label; final Widget? icon; }
 enum KayanNavigationMode { auto, rail, bottom }
