@@ -64,8 +64,23 @@
       "decision": "merge-after-review",
       "target": "packages/flutter/kayan_ui",
       "reason": "حزمة تنفيذية فعلية تحتوي KayanTokens وTheme ومكونات أساسية.",
-      "components": ["KayanButton", "KayanAsyncButton", "KayanCard", "KayanField", "KayanStatePanel", "KayanAdaptiveNavigation", "KayanSheet", "KayanSkeleton", "KayanMetricCard", "KayanSwipeConfirm", "KayanAdaptiveGrid"],
-      "quality": {"lib_dart_files": 2, "test_dart_files": 3},
+      "components": [
+        "KayanButton",
+        "KayanAsyncButton",
+        "KayanCard",
+        "KayanField",
+        "KayanStatePanel",
+        "KayanAdaptiveNavigation",
+        "KayanSheet",
+        "KayanSkeleton",
+        "KayanMetricCard",
+        "KayanSwipeConfirm",
+        "KayanAdaptiveGrid"
+      ],
+      "quality": {
+        "lib_dart_files": 2,
+        "test_dart_files": 3
+      },
       "follow_up": "نقل بعد ربطها بالـ tokens المركزي وإضافة catalog records ومعرض."
     },
     {
@@ -76,9 +91,25 @@
       "classification": "motion",
       "decision": "merge-after-review",
       "target": "packages/flutter/kayan_motion",
-      "components": ["KayanMotion", "KayanPress", "KayanReveal", "kayanRoute", "KayanSpringValue", "KayanMorph", "KayanStagger", "KayanMagnetic", "KayanLottieAsset", "KayanRiveAsset"],
-      "quality": {"lib_dart_files": 4, "test_dart_files": 3},
-      "follow_up": "مراجعة reduced motion والأداء ثم ربط الحركات بتوكنز الحركة."
+      "components": [
+        "KayanMotion",
+        "KayanPress",
+        "KayanReveal",
+        "kayanRoute",
+        "KayanSpringValue",
+        "KayanMorph",
+        "KayanStagger",
+        "KayanMagnetic",
+        "KayanLottieAsset",
+        "KayanRiveAsset"
+      ],
+      "quality": {
+        "lib_dart_files": 4,
+        "test_dart_files": 3
+      },
+      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "migration_status": "implemented-review",
+      "implementation_note": "KayanMotion core plus FadeScale, Reveal, Press, SpringValue, Morph, Stagger, Magnetic; Lottie/Rive pending external dependency review."
     },
     {
       "id": "flutter-kayan-effects",
@@ -88,9 +119,25 @@
       "classification": "effects",
       "decision": "merge-after-review",
       "target": "packages/flutter/kayan_effects",
-      "components": ["KayanGlass", "KayanGlow", "KayanGradient", "KayanParticles", "KayanMesh", "KayanPerspective", "KayanAnimatedBorder", "KayanLiquidGlassLayer", "KayanLiquidGlassSurface", "KayanInteractiveTilt"],
-      "quality": {"lib_dart_files": 4, "test_dart_files": 4},
-      "follow_up": "فصل effects الاختيارية عن primitives، والتحقق من GPU fallback والتراخيص."
+      "components": [
+        "KayanGlass",
+        "KayanGlow",
+        "KayanGradient",
+        "KayanParticles",
+        "KayanMesh",
+        "KayanPerspective",
+        "KayanAnimatedBorder",
+        "KayanLiquidGlassLayer",
+        "KayanLiquidGlassSurface",
+        "KayanInteractiveTilt"
+      ],
+      "quality": {
+        "lib_dart_files": 4,
+        "test_dart_files": 4
+      },
+      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "migration_status": "implemented-review",
+      "implementation_note": "KayanGlass, Glow, Gradient, Mesh, Perspective, AnimatedBorder, InteractiveTilt; Particles and liquid glass pending final API/license/GPU review."
     },
     {
       "id": "flutter-kayan-icons",
@@ -100,8 +147,13 @@
       "classification": "icons",
       "decision": "merge-after-review",
       "target": "packages/flutter/kayan_icons",
-      "quality": {"lib_dart_files": 1, "test_dart_files": 1},
-      "follow_up": "تحديد مصدر الأيقونات وترخيصها وإنشاء فهرس glyphs."
+      "quality": {
+        "lib_dart_files": 1,
+        "test_dart_files": 1
+      },
+      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "migration_status": "implemented-review",
+      "implementation_note": "KayanIcons and KayanAnimatedIcon rebuilt on Flutter Material Icons without material_ui dependency."
     },
     {
       "id": "flutter-kayan-ai-ui",
@@ -111,9 +163,25 @@
       "classification": "ai-components",
       "decision": "merge-after-review",
       "target": "packages/flutter/kayan_ai_ui",
-      "components": ["KayanAgentOrb", "KayanStreamingText", "KayanToolCard", "KayanFloatingAssistant", "KayanWaveform", "KayanAgentActivity", "KayanStreamingMarkdown", "KayanChatComposer", "KayanVoiceControls", "KayanVoiceRecorder"],
-      "quality": {"lib_dart_files": 6, "test_dart_files": 5},
-      "follow_up": "إبقاؤها طبقة اختيارية لا تدخل الحزمة الأساسية تلقائيًا."
+      "components": [
+        "KayanAgentOrb",
+        "KayanStreamingText",
+        "KayanToolCard",
+        "KayanFloatingAssistant",
+        "KayanWaveform",
+        "KayanAgentActivity",
+        "KayanStreamingMarkdown",
+        "KayanChatComposer",
+        "KayanVoiceControls",
+        "KayanVoiceRecorder"
+      ],
+      "quality": {
+        "lib_dart_files": 6,
+        "test_dart_files": 5
+      },
+      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "migration_status": "implemented-review",
+      "implementation_note": "Host-controlled AI UI primitives migrated without network, microphone, Markdown package, or upload side effects; optional integrations remain pending."
     },
     {
       "id": "flutter-showcase",
@@ -124,7 +192,9 @@
       "decision": "merge-after-review",
       "target": "showcase/flutter",
       "reason": "يحتوي معاينات تفاعلية للمكونات والتأثيرات وواجهات AI.",
-      "follow_up": "نقله بعد إعادة ربطه بالحزم الجديدة والمعرض المركزي."
+      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "migration_status": "implemented-review",
+      "implementation_note": "Foundation, motion/effects, icons, and AI UI sections are connected to the showcase."
     },
     {
       "id": "flutter-skills",
@@ -168,7 +238,9 @@
       "decision": "merge-after-review",
       "target": "catalog/*.json",
       "reason": "يحتوي توصيات React والأيقونات والحركة والرسوم والاختبار والوصولية.",
-      "follow_up": "تحويل الخيارات إلى سجلات dependency/source مع قرار افتراضي واحد لكل مجال."
+      "follow_up": "Add automated validation and review remaining dependencies before final migration sign-off.",
+      "migration_status": "implemented-review",
+      "implementation_note": "Catalog options reviewed and represented in Kayan central catalog; vendor dependencies not copied."
     },
     {
       "id": "web-theme-and-base",
@@ -179,7 +251,9 @@
       "decision": "rebuild",
       "target": "packages/web/src and generated tokens",
       "reason": "القيم مفيدة لكن المخرجات الحالية مثال CSS وليست مكتبة React كاملة.",
-      "follow_up": "إعادة بناء طبقة Web من tokens لا نسخ ملفات CSS حرفيًا."
+      "follow_up": "Add automated validation and review remaining dependencies before final migration sign-off.",
+      "migration_status": "implemented-review",
+      "implementation_note": "Kayan tokens remain source of truth; selected Web theme guidance reviewed."
     },
     {
       "id": "web-vanilla-examples",
@@ -190,7 +264,9 @@
       "decision": "merge-after-review",
       "target": "examples/react-app and showcase/web",
       "reason": "أمثلة أصلية مفيدة لتحويلها إلى أمثلة React أو مرجع سلوك.",
-      "follow_up": "تحديد ما هو قابل لإعادة الاستخدام وما هو demo فقط."
+      "follow_up": "Add automated validation and review remaining dependencies before final migration sign-off.",
+      "migration_status": "implemented-reference",
+      "implementation_note": "Vanilla examples copied under examples/web-reference as non-production behavioral references."
     },
     {
       "id": "web-react-3d-vendor",
@@ -223,7 +299,9 @@
       "decision": "merge-after-review",
       "target": "docs and catalog",
       "reason": "تحتوي قواعد الحركة وreduced motion و3D وparallax والحالات التفاعلية.",
-      "follow_up": "تحويلها إلى قواعد قبول للمكونات وصفحات معرض."
+      "follow_up": "Add automated validation and review remaining dependencies before final migration sign-off.",
+      "migration_status": "implemented-reference",
+      "implementation_note": "Motion and accessibility guidance adapted into docs."
     },
     {
       "id": "web-license-and-source-audits",
@@ -234,7 +312,9 @@
       "decision": "merge-after-review",
       "target": "catalog/sources.json and tools/check-licenses",
       "reason": "ضرورية لتوثيق المصادر وعدم إدخال أصول أو كود غير مرخص.",
-      "follow_up": "إعادة صياغة الأداة لتعمل على بنية Kayan-UI الجديدة."
+      "follow_up": "Add automated validation and review remaining dependencies before final migration sign-off.",
+      "migration_status": "implemented-review",
+      "implementation_note": "Source references and initial check-licenses.mjs added; full dependency notice audit remains."
     },
     {
       "id": "web-package-dependencies",
@@ -247,5 +327,6 @@
       "reason": "القائمة واسعة ومناسبة للكتالوج، لكنها ليست كلها dependencies يجب تثبيتها في المكتبة.",
       "follow_up": "اعتماد أقل مجموعة لازمة: React, Storybook, testing, accessibility ثم إضافة الباقي عند الحاجة."
     }
-  ]
+  ],
+  "last_reviewed_at": "2026-12-19T03:49:00+03:00"
 }

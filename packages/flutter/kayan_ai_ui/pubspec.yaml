@@ -1,0 +1,13 @@
+name: kayan_ai_ui
+description: Optional host-controlled Kayan AI interface primitives.
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.16.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  kayan_motion:
+    path: ../kayan_motion
+  kayan_ui:
+    path: ../kayan_ui

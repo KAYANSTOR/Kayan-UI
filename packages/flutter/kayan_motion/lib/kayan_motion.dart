@@ -1,6 +1,7 @@
 library kayan_motion;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 
 /// Central motion settings. Widgets automatically honor MediaQuery animations.
 class KayanMotion {
@@ -9,6 +10,7 @@ class KayanMotion {
   static const durationStandard = Duration(milliseconds: 240);
   static const durationSlow = Duration(milliseconds: 360);
   static const curve = Curves.easeOutCubic;
+  static const spring = SpringDescription(mass: 1, stiffness: 320, damping: 30);
 
   static Duration duration(BuildContext context, Duration value) =>
       MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : value;
@@ -62,3 +64,5 @@ class _KayanPressState extends State<KayanPress> {
     child: AnimatedScale(scale: pressed && MediaQuery.maybeOf(context)?.disableAnimations != true ? widget.scale : 1, duration: KayanMotion.duration(context, KayanMotion.durationFast), child: widget.child),
   );
 }
+
+export 'advanced.dart' show KayanSpringValue, KayanMorph, KayanStagger, KayanMagnetic;

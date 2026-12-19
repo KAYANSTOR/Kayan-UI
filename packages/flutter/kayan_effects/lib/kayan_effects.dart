@@ -29,3 +29,6 @@ class KayanGradient extends StatelessWidget {
   final double borderRadius;
   @override Widget build(BuildContext context) { final scheme = Theme.of(context).colorScheme; return DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: begin, end: end, colors: colors ?? [scheme.primary, scheme.secondary]), borderRadius: BorderRadius.circular(borderRadius)), child: child); }
 }
+
+export 'advanced.dart' show KayanMesh, KayanPerspective, KayanAnimatedBorder;
+export 'interactive_tilt.dart' show KayanInteractiveTilt;

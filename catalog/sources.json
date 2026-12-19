@@ -1,4 +1,61 @@
 {
   "version": 1,
-  "sources": []
+  "sources": [
+    {
+      "id": "kayan-flutter-uiux:kayan_ui",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "license": "Kayan proprietary",
+      "status": "reviewed-reference",
+      "notes": "Canonical Flutter UI source; selected APIs rebuilt in Kayan-UI."
+    },
+    {
+      "id": "kayan-flutter-uiux:kayan_motion",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "license": "Kayan proprietary",
+      "status": "reviewed-reference",
+      "notes": "Motion APIs selectively rebuilt; Lottie/Rive pending."
+    },
+    {
+      "id": "kayan-flutter-uiux:kayan_effects",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "license": "Kayan proprietary",
+      "status": "reviewed-reference",
+      "notes": "Effects selectively rebuilt; GPU/liquid glass pending."
+    },
+    {
+      "id": "kayan-flutter-uiux:kayan_icons",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "license": "Kayan proprietary",
+      "status": "rebuilt-review",
+      "notes": "Material icon names rebuilt without the legacy material_ui dependency."
+    },
+    {
+      "id": "kayan-flutter-uiux:kayan_ai_ui",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "license": "Kayan proprietary",
+      "status": "rebuilt-review",
+      "notes": "Host-controlled primitives rebuilt; optional integrations pending."
+    },
+    {
+      "id": "kayan-web-uiux:examples",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-web-uiux",
+      "license": "Kayan proprietary",
+      "status": "reference-only",
+      "notes": "Vanilla examples copied as reference; no vendor code copied."
+    },
+    {
+      "id": "kayan-web-uiux:guidelines",
+      "type": "internal-reference",
+      "repository": "https://github.com/KAYANSTOR/kayan-web-uiux",
+      "license": "Kayan proprietary",
+      "status": "reviewed-reference",
+      "notes": "Motion, accessibility, source-audit and attribution guidance adapted into docs."
+    }
+  ]
 }

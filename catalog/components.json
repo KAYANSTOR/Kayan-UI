@@ -620,6 +620,648 @@
         "license": "Kayan proprietary",
         "attribution_required": false
       }
+    },
+    {
+      "id": "kayan-icons",
+      "name": "Kayan Icons",
+      "kind": "component",
+      "category": "media-assets",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "selected",
+        "reduced-motion"
+      ],
+      "variants": [
+        "named-icons",
+        "animated-icon"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_icons/lib/kayan_icons.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "agent-orb",
+      "name": "Kayan Agent Orb",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "thinking",
+        "writing",
+        "listening",
+        "success",
+        "error"
+      ],
+      "variants": [
+        "standard",
+        "compact"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "streaming-text",
+      "name": "Kayan Streaming Text",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "static",
+        "streaming"
+      ],
+      "variants": [
+        "standard",
+        "status"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "tool-card",
+      "name": "Kayan Tool Card",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "pending",
+        "running",
+        "completed",
+        "error"
+      ],
+      "variants": [
+        "standard",
+        "compact"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "floating-assistant",
+      "name": "Kayan Floating Assistant",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "active",
+        "dragging"
+      ],
+      "variants": [
+        "bounded-stack"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "waveform",
+      "name": "Kayan Waveform",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "empty",
+        "active",
+        "reduced-motion"
+      ],
+      "variants": [
+        "compact",
+        "standard"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "agent-activity",
+      "name": "Kayan Agent Activity",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "empty",
+        "populated"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "chat-composer",
+      "name": "Kayan Chat Composer",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "empty",
+        "filled",
+        "streaming",
+        "disabled"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "voice-controls",
+      "name": "Kayan Voice Controls",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "requesting-permission",
+        "recording",
+        "stopping",
+        "denied",
+        "error"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "streaming-markdown",
+      "name": "Kayan Streaming Markdown",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "static",
+        "streaming"
+      ],
+      "variants": [
+        "safe-link-helper"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/kayan_ai_ui.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "spring-value",
+      "name": "Kayan Spring Value",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "spring",
+        "snap"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/spring-value",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "morph",
+      "name": "Kayan Morph",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "size",
+        "content"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "stagger",
+      "name": "Kayan Stagger",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "sequence",
+        "host-progress"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/stagger",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "magnetic",
+      "name": "Kayan Magnetic",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "pointer",
+        "keyboard-safe"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/magnetic",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "mesh",
+      "name": "Kayan Mesh",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "fallback",
+        "reduced-motion"
+      ],
+      "variants": [
+        "gradient",
+        "animated"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/mesh",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "perspective",
+      "name": "Kayan Perspective",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "bounded",
+        "static"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/perspective",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "animated-border",
+      "name": "Kayan Animated Border",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion"
+      ],
+      "variants": [
+        "solid",
+        "animated-state"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/advanced.dart"
+      },
+      "showcase": "showcase/animations/animated-border",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "interactive-tilt",
+      "name": "Kayan Interactive Tilt",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "reduced-motion",
+        "disabled"
+      ],
+      "variants": [
+        "pointer",
+        "touch"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/interactive_tilt.dart"
+      },
+      "showcase": "showcase/animations/interactive-tilt",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     }
   ]
 }
