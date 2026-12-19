@@ -1,6 +1,78 @@
 {
   "$schema": "./schemas/component.schema.json",
   "version": 1,
-  "generated_at": null,
-  "components": []
+  "generated_at": "2026-12-19",
+  "status": "migration-foundation",
+  "components": [
+    {
+      "id": "button",
+      "name": "Kayan Button",
+      "kind": "component",
+      "category": "primitives",
+      "platforms": ["web", "flutter"],
+      "status": "review",
+      "states": ["default", "hover", "focus", "pressed", "disabled", "loading"],
+      "variants": ["primary", "secondary", "outline", "ghost", "danger"],
+      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
+      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/button.dart", "web": "packages/web/src/components/button"},
+      "showcase": "showcase/components/button",
+      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+    },
+    {
+      "id": "card",
+      "name": "Kayan Card",
+      "kind": "component",
+      "category": "data-display",
+      "platforms": ["web", "flutter"],
+      "status": "review",
+      "states": ["default", "hover", "focused", "selected", "disabled"],
+      "variants": ["standard", "outlined", "elevated", "interactive"],
+      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
+      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/card.dart", "web": "packages/web/src/components/card"},
+      "showcase": "showcase/components/card",
+      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+    },
+    {
+      "id": "field",
+      "name": "Kayan Field",
+      "kind": "component",
+      "category": "forms",
+      "platforms": ["web", "flutter"],
+      "status": "review",
+      "states": ["empty", "filled", "focused", "disabled", "loading", "error", "success"],
+      "variants": ["text", "password", "search", "multiline"],
+      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
+      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/field.dart", "web": "packages/web/src/components/field"},
+      "showcase": "showcase/components/field",
+      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+    },
+    {
+      "id": "state-panel",
+      "name": "Kayan State Panel",
+      "kind": "component",
+      "category": "feedback",
+      "platforms": ["web", "flutter"],
+      "status": "review",
+      "states": ["loading", "empty", "error", "success", "offline"],
+      "variants": ["compact", "standard", "illustrated"],
+      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
+      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/state_panel.dart", "web": "packages/web/src/components/state-panel"},
+      "showcase": "showcase/components/state-panel",
+      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+    },
+    {
+      "id": "skeleton",
+      "name": "Kayan Skeleton",
+      "kind": "component",
+      "category": "feedback",
+      "platforms": ["web", "flutter"],
+      "status": "review",
+      "states": ["loading", "reduced-motion"],
+      "variants": ["text", "avatar", "card", "list"],
+      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
+      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/skeleton.dart", "web": "packages/web/src/components/skeleton"},
+      "showcase": "showcase/components/skeleton",
+      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+    }
+  ]
 }
