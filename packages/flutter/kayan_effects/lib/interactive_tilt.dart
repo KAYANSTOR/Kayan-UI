@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Adds bounded perspective to a card without changing its hit targets.
 /// Pointer observation does not compete with scrolling or child gestures.

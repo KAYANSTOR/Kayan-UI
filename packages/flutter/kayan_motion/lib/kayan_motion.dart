@@ -1,7 +1,6 @@
 library kayan_motion;
 
-import 'package:flutter/material.dart';
-import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 export 'advanced.dart'
     show KayanSpringValue, KayanMorph, KayanStagger, KayanMagnetic;
 export 'lottie_asset.dart' show KayanLottieAsset;

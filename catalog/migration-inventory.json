@@ -81,7 +81,12 @@
         "lib_dart_files": 2,
         "test_dart_files": 3
       },
-      "follow_up": "نقل بعد ربطها بالـ tokens المركزي وإضافة catalog records ومعرض."
+      "follow_up": "Flutter pub get and analyze passed on 2026-12-19; rerun flutter test on a native SDK architecture before final closure.",
+      "verification": {
+        "pub_get": "passed",
+        "analyze": "passed",
+        "test": "blocked-by-linux-x64-flutter-tester-on-aarch64"
+      }
     },
     {
       "id": "flutter-kayan-motion",
@@ -107,9 +112,14 @@
         "lib_dart_files": 4,
         "test_dart_files": 3
       },
-      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "follow_up": "Flutter pub get and analyze passed on 2026-12-19; rerun flutter test on a native SDK architecture before final closure.",
       "migration_status": "implemented-review",
-      "implementation_note": "KayanMotion core and all motion wrappers migrated; Lottie/Rive are optional dependencies pending Flutter and asset/license verification."
+      "implementation_note": "KayanMotion core and all motion wrappers migrated; SpringSimulation import verified after material_ui migration; Lottie/Rive remain optional integrations.",
+      "verification": {
+        "pub_get": "passed",
+        "analyze": "passed",
+        "test": "blocked-by-linux-x64-flutter-tester-on-aarch64"
+      }
     },
     {
       "id": "flutter-kayan-effects",
@@ -135,9 +145,14 @@
         "lib_dart_files": 4,
         "test_dart_files": 4
       },
-      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "follow_up": "Flutter pub get and analyze passed on 2026-12-19; rerun flutter test on a native SDK architecture before final closure.",
       "migration_status": "implemented-review",
-      "implementation_note": "Core effects, advanced effects, interactive tilt, mesh shader, and liquid-glass wrapper migrated; GPU/Impeller verification remains."
+      "implementation_note": "Core effects, advanced effects, interactive tilt, mesh shader, and liquid-glass wrapper migrated; uses-material-design is enabled; GPU/Impeller verification remains.",
+      "verification": {
+        "pub_get": "passed",
+        "analyze": "passed",
+        "test": "blocked-by-linux-x64-flutter-tester-on-aarch64"
+      }
     },
     {
       "id": "flutter-kayan-icons",
@@ -151,9 +166,14 @@
         "lib_dart_files": 1,
         "test_dart_files": 1
       },
-      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "follow_up": "Flutter pub get and analyze passed on 2026-12-19; rerun flutter test on a native SDK architecture before final closure.",
       "migration_status": "implemented-review",
-      "implementation_note": "KayanIcons and KayanAnimatedIcon rebuilt on Flutter Material Icons without material_ui dependency."
+      "implementation_note": "KayanIcons and KayanAnimatedIcon rebuilt on Flutter Material Icons; package imports use the official material_ui compatibility layer.",
+      "verification": {
+        "pub_get": "passed",
+        "analyze": "passed",
+        "test": "blocked-by-linux-x64-flutter-tester-on-aarch64"
+      }
     },
     {
       "id": "flutter-kayan-ai-ui",
@@ -179,9 +199,14 @@
         "lib_dart_files": 6,
         "test_dart_files": 5
       },
-      "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
+      "follow_up": "Flutter pub get and analyze passed on 2026-12-19; rerun flutter test on a native SDK architecture before final closure.",
       "migration_status": "implemented-review",
-      "implementation_note": "Core host-controlled AI UI plus optional Markdown/audio integrations migrated; permissions, platform setup, and dependency tests remain."
+      "implementation_note": "Core host-controlled AI UI plus optional Markdown/audio integrations migrated; permissions, platform setup, and dependency tests remain.",
+      "verification": {
+        "pub_get": "passed",
+        "analyze": "passed",
+        "test": "blocked-by-linux-x64-flutter-tester-on-aarch64"
+      }
     },
     {
       "id": "flutter-showcase",

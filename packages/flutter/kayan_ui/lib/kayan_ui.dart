@@ -1,6 +1,6 @@
 library kayan_ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class KayanButton extends StatelessWidget {
   const KayanButton(

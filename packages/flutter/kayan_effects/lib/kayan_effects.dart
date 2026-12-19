@@ -1,6 +1,6 @@
 library kayan_effects;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 export 'advanced.dart' show KayanMesh, KayanPerspective, KayanAnimatedBorder;
 export 'interactive_tilt.dart' show KayanInteractiveTilt;
 export 'liquid_glass.dart' show KayanLiquidGlassLayer, KayanLiquidGlassSurface;
@@ -23,12 +23,12 @@ class KayanGlass extends StatelessWidget {
     return Container(
         padding: padding,
         decoration: BoxDecoration(
-            color: scheme.surface.withOpacity(opacity.clamp(0, 1).toDouble()),
+            color: scheme.surface.withValues(alpha: opacity.clamp(0, 1).toDouble()),
             borderRadius: BorderRadius.circular(borderRadius),
-            border: Border.all(color: scheme.outline.withOpacity(.35)),
+            border: Border.all(color: scheme.outline.withValues(alpha: .35)),
             boxShadow: [
               BoxShadow(
-                  color: scheme.shadow.withOpacity(.12),
+                  color: scheme.shadow.withValues(alpha: .12),
                   blurRadius: 20,
                   offset: const Offset(0, 8))
             ]),
@@ -55,7 +55,7 @@ class KayanGlow extends StatelessWidget {
             borderRadius: BorderRadius.circular(radius),
             boxShadow: [
               BoxShadow(
-                  color: glow.withOpacity(.28),
+                  color: glow.withValues(alpha: .28),
                   blurRadius: radius,
                   spreadRadius: spread)
             ]),

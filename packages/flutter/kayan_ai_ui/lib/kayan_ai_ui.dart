@@ -1,6 +1,6 @@
 library kayan_ai_ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kayan_motion/kayan_motion.dart';
 import 'package:kayan_ui/kayan_ui.dart';
 import 'voice_types.dart';
@@ -48,7 +48,7 @@ class KayanAgentOrb extends StatelessWidget {
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
-                        colors: [color.withOpacity(.65), color])),
+                        colors: [color.withValues(alpha: .65), color])),
                 child: Icon(icon, color: scheme.onPrimary))));
   }
 }

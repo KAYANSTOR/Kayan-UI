@@ -56,6 +56,15 @@
       "license": "Kayan proprietary",
       "status": "reviewed-reference",
       "notes": "Motion, accessibility, source-audit and attribution guidance adapted into docs."
+    },
+    {
+      "id": "flutter:material_ui",
+      "type": "external-dependency",
+      "repository": "https://github.com/flutter/packages/tree/main/packages/material_ui",
+      "license": "BSD-3-Clause",
+      "version": "1.13.0",
+      "status": "reviewed",
+      "notes": "Official Material UI package used by Flutter 3.50.3 migration; replaces deprecated package:flutter/material.dart imports."
     }
   ]
 }

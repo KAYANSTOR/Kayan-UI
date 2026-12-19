@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class KayanParticles extends StatelessWidget {
   const KayanParticles(
@@ -31,7 +31,7 @@ class _KayanParticlePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty || !size.isFinite) return;
-    final paint = Paint()..color = color.withOpacity(.45);
+    final paint = Paint()..color = color.withValues(alpha: .45);
     for (var i = 0; i < count; i++) {
       final phase = i * 2.399963 + progress * 6.28;
       final x = size.width * (.5 + .42 * math.sin(phase));

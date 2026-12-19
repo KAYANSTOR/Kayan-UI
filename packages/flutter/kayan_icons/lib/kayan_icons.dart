@@ -1,6 +1,6 @@
 library kayan_icons;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class KayanIcons {
   static const home = Icons.home_outlined;
