@@ -213,8 +213,8 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
     return (
       <div className="preview-full-width" key={replayKey}>
         <KayanSwipeConfirm
-          label="اضغط للتأكيد"
-          confirmLabel="تم التأكيد ✓"
+          label="اسحب للتأكيد الحرج"
+          confirmLabel="تم التأكيد بنجاح"
           disabled={disabled}
         />
       </div>

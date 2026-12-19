@@ -12,15 +12,25 @@ import {
 } from './catalogUtils';
 import { COMPONENT_META, getComponentMeta, getExtraSearchText } from './componentMeta';
 
-test('catalog reader exposes only web records from catalog/components.json', () => {
+test('catalog reader exposes only canonical web records from catalog/components.json', () => {
   assert.ok(ALL_CATALOG_RECORDS.length > WEB_CATALOG_RECORDS.length);
-  assert.equal(WEB_CATALOG_RECORDS.length, 70);
+  assert.equal(WEB_CATALOG_RECORDS.length, 60);
   for (const record of WEB_CATALOG_RECORDS) {
     assert.ok(record.platforms.includes('web'), `${record.id} must include web platform`);
+    assert.notEqual(
+      record.implementations?.web,
+      'packages/web/src/rvios.ts',
+      `${record.id} must not be a duplicate rvios.ts barrel record`,
+    );
+    assert.notEqual(
+      record.showcase,
+      'showcase/web/src/rvios.stories.tsx',
+      `${record.id} must not reference removed Storybook file`,
+    );
   }
 });
 
-test('all 70 current web catalog records have documented metadata and real code generators', () => {
+test('all 60 current web catalog records have documented metadata and real code generators', () => {
   const missing = WEB_CATALOG_RECORDS.filter((r) => !COMPONENT_META[r.id]).map((r) => r.id);
   assert.deepEqual(missing, []);
 });
@@ -32,7 +42,7 @@ test('dynamic category and status extraction matches catalog data', () => {
   assert.ok(categories.some((c) => c.id === 'metamorph' && c.labelAr === 'تحوّل الأشكال'));
   assert.equal(statuses.length, 1);
   assert.equal(statuses[0].id, 'review');
-  assert.equal(statuses[0].count, 70);
+  assert.equal(statuses[0].count, 60);
 });
 
 test('search and multi-filter combinations work accurately', () => {

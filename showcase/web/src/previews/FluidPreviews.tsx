@@ -123,6 +123,9 @@ const DASHBOARD_RANGES = [
   },
 ];
 
+const UNIFIED_FLUID_PALETTE = ['#0284c7', '#0ea5e9', '#38bdf8', '#0369a1'];
+const UNIFIED_FLUID_ACCENT = '#0284c7';
+
 export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreviewProps) {
   const [toggled, setToggled] = useState(false);
   const [btnState, setBtnState] = useState<MorphButtonState>('idle');
@@ -146,6 +149,7 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
         values={values}
         max={100}
         labels={['يناير', 'مارس', 'مايو']}
+        color={UNIFIED_FLUID_ACCENT}
       />
     );
   }
@@ -193,9 +197,9 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
       <DonutMorph
         label="الزيارات"
         parts={[
-          { label: 'مباشر', value: 420 },
-          { label: 'بحث', value: 260 },
-          { label: 'إحالة', value: 180 },
+          { label: 'مباشر', value: 420, color: UNIFIED_FLUID_PALETTE[0] },
+          { label: 'بحث', value: 260, color: UNIFIED_FLUID_PALETTE[1] },
+          { label: 'إحالة', value: 180, color: UNIFIED_FLUID_PALETTE[2] },
         ]}
       />
     );
@@ -251,6 +255,7 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
         values={[24, 38, 31, 56]}
         labels={['يناير', 'فبراير', 'مارس', 'أبريل']}
         max={100}
+        color={UNIFIED_FLUID_ACCENT}
       />
     );
   }
@@ -357,7 +362,13 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
     const follow = lab.follow !== undefined ? Boolean(lab.follow) : true;
     return (
       <div className="preview-stack">
-        <Mascot object={object} mood={mood} follow={follow} label="تميمة Kayan" />
+        <Mascot
+          object={object}
+          mood={mood}
+          color={UNIFIED_FLUID_ACCENT}
+          follow={follow}
+          label="تميمة Kayan"
+        />
         {mode === 'card' && (
           <button
             type="button"
@@ -385,7 +396,13 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
     const still = Boolean(lab.still);
     return (
       <div className="preview-stack">
-        <Pet mood={mood} follow={follow} still={still} label="مساعد Kayan" />
+        <Pet
+          className="fluid-pet-preview"
+          mood={mood}
+          follow={follow}
+          still={still}
+          label="مساعد Kayan"
+        />
         {mode === 'card' && (
           <button
             type="button"
@@ -416,7 +433,14 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
   if (id === 'fluid-progress-ring') {
     const value = typeof lab.value === 'number' ? lab.value : 73;
     const size = typeof lab.size === 'number' ? lab.size : mode === 'card' ? 116 : 148;
-    return <ProgressRing label="الهدف الشهري" value={value} size={size} />;
+    return (
+      <ProgressRing
+        label="الهدف الشهري"
+        value={value}
+        size={size}
+        color={UNIFIED_FLUID_ACCENT}
+      />
+    );
   }
 
   if (id === 'fluid-rank-list') {
@@ -454,6 +478,7 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
       <SpringBars
         label="الطلبات هذا الأسبوع"
         max={100}
+        color={UNIFIED_FLUID_ACCENT}
         data={[
           { label: 'السبت', value: 32 },
           { label: 'الأحد', value: 48 },
@@ -523,12 +548,13 @@ export function FluidPreview({ id, mode, lab = {}, replayKey = 0 }: FluidPreview
 
   if (id === 'fluid-dashboard') {
     return (
-      <div className={mode === 'card' ? 'fluid-compact-stage' : 'preview-full-width'}>
+      <div className={mode === 'card' ? 'fluid-compact-stage fluid-compact-stage--dashboard' : 'preview-full-width'}>
         <Dashboard
           title="لوحة Kayan"
           ranges={DASHBOARD_RANGES}
           value={rangeId}
           onChange={setRangeId}
+          colors={UNIFIED_FLUID_PALETTE}
         />
       </div>
     );

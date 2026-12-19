@@ -1,0 +1,188 @@
+# Kayan-UI: Google AI Studio Execution Prompts (Phases 02–09)
+
+Phase 01 has already been sent. **Do not resend it.** In the same imported React project, paste only the next phase's text block after verifying the preceding phase's acceptance criteria. The prompts are written in English; the product interface stays Arabic-first and RTL.
+
+Keep the previously delivered **Kayan-UI-Studio-Execution-AR.md** beside this file. Its reference inventory and reel appendix are the source for the G/V IDs. This English handoff translates the execution phases only and does not replace the reference inventory.
+
+2. Brand Editor and Theme Presets
+3. Icons, Typography, and UI States
+4. Components, Tabs, Cards, Shapes, and Effects
+5. Motion and Interactions: Source First, Then Visual References
+6. Floating and Embedded Agents, Plus 3D Components
+7. Ready-Made Sections, Templates, Pages, and Screens
+8. Page Composer and Ready-Made Design Systems
+9. Final Review, Handoff, and Reference Intake
+
+## Phase 02 | Brand Editor and Theme Presets
+
+```text
+Execute Phase 02 only: Brand Editor and Theme Presets.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 01 is accepted, implement the Brand Studio in the existing app. Use three levels: raw values such as HEX, semantic roles such as surface/text/accent/success/warning/error/border/focus, and assignments that link those roles to specific components, states, or pages. Do not use global string replacement for colors.
+
+- Provide a color picker and a validated HEX field. Support independent themes with separate light and dark values, and allow manual role mapping. Resolve overrides in this order: component instance and selected state, then page or preview, then the selected theme, then design-system defaults.
+- Require an explicit application scope: one component instance, one page, one design system, or the Gallery itself if selected. Scope CSS custom properties to the chosen preview root. Preview affected values and elements before applying, and flag insufficient contrast. Draft changes must not affect live projects or unrelated systems.
+- Supply at least two switchable presets: the current web identity unchanged and a separate sample identity. Preview changes immediately on a button, field, card, and miniature page. Support versioned, named local drafts, duplication, session undo/redo, reset, schema-validated JSON import/export, and CSS export for the selected theme.
+
+Acceptance: Changing the accent in Theme A updates only elements linked to that role and leaves Theme B and other unselected pages unchanged. Switching light/dark preserves each mode's values. Reload restores the local draft. Exporting and re-importing preserves the theme. Do not imply cross-device sync or automatic deployment.
+```
+
+## Phase 03 | Icons, Typography, and UI States
+
+```text
+Execute Phase 03 only: Icons, Typography, and UI States.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 02 is accepted, enable three sections using the existing system.
+
+- Icons: Cover navigation, actions, files, commerce and payments, media, accounts, status, and shapes or illustrations. Group available outline and solid variants rather than inventing missing ones. Provide search, usable size and color controls, stroke width only where supported, and copyable SVG or React usage. Mirror only directional icons in RTL. Separate third-party trademarks from generic icons. Keep Codava (G08) as a reference until the specific logos are authorized; do not add them to the live KayanStor website.
+- Typography: Provide an editable Arabic sample and controls for available weights, sizes, line heights, and spacing. Show examples for headings, body text, labels, and numerals. Use approved fonts from the existing project and G14 first. Do not guess the unidentified font or install FoundingDay without verifying its web-use rights. A Studio font choice must not change any consuming project.
+- UI states: Include default, hover, focus, pressed, disabled, determinate and indeterminate loading, skeleton, empty, offline, success, error, canceled, timeout, and retry. Distinguish canceling an operation from closing its dialog and from failure. Use cancellable simulations for previews; clear timers and ignore late results after cancellation. Keep component dimensions stable. Reuse the existing Fluid implementations and consult G07 only where a gap remains.
+
+Acceptance: Copy and use a valid icon, switch an approved font sample, and demonstrate start → cancel → retry without late results leaking into the view. Confirm accessible status announcements and that color alone does not communicate status.
+```
+
+## Phase 04 | Components, Tabs, Cards, Shapes, and Effects
+
+```text
+Execute Phase 04 only: Components, Tabs, Cards, Shapes, and Effects.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 03 is accepted, extend the existing reusable components without duplicating working ones. Prioritize buttons, fields, and cards, then tabs, menus, dialogs/sheets, alerts, filters, tables, pagination, search, and swipe confirmation where needed.
+
+- Add content, product, feature, comparison, and metric cards. Give tab variants shared keyboard behavior. Include a Shapes category for geometric and organic shapes, SVG masks, and dividers, and an Effects category for gradients, glass, glow, lighting, shadows, borders, and tilt.
+- Add schema-driven controls for variant, size, state, radius, border, shadow, and effect. Show controls only where supported. Allow a user to save a named variant or preset without altering the original component.
+- Reuse local components before considering permitted code from G01, G03, G07, G11, or G12. Import only what closes a specific gap. Do not install an entire template or add redundant animation engines.
+
+Acceptance: The Gallery and Studio use the same components and states. A selected instance retains its saved radius, shadow, divider, and control settings without changing other instances. Demonstrate keyboard focus order and tab navigation on mobile and desktop.
+```
+
+## Phase 05 | Motion and Interactions: Source First, Then Visual References
+
+```text
+Execute Phase 05 only: Motion and Interactions: Source First, Then Visual References.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 04 is accepted, build a motion lab with live playback, pause/replay, duration, intensity, easing, and supported triggers such as click, hover, scroll, and drag. Provide a reduced-motion simulation. Use the existing animation engine first and CSS/SVG for simple cases. Separate visual motion from real business state changes.
+
+- First, verify the existing Fluid morphs and Logo Wipe. Then implement the edge-triggered liquid quick-actions interaction using React LiquidSwipe and Liquid Connector as references (G02/G03). Make its trigger usable with click, touch, and keyboard. Keep it independent from the authentication transition.
+- Then implement the visual-reference batch in order: V07 radial light/dark reveal from the trigger with a sun/moon flip; V01 fixed-frame login/signup transition with two morphing SVG masks and separate text fades; V02 button that expands into a tracking card; V03 glass quick-action bubbles inside the panel; V08 button shimmer sweep. Add selected V05/V06 effects only when the visual evidence is sufficient. Treat documented timing estimates as starting points, not verified frame measurements.
+- Use the 126-reel appendix as a staged backlog with stable IDs. Classify entries as already implemented, permitted code, visual reference, or insufficient evidence. Prioritize useful candidates without claiming that all reels were viewed or rebuilt. Mark missing evidence BLOCKED rather than guessing.
+
+Acceptance: Each implemented motion has a source link, working preview, and usable export or code sample, with visual comparison or a keyframe description. Test reduced motion, rapid re-triggering, cancellation, touch, and RTL. Do not impose a global splash screen.
+```
+
+## Phase 06 | Floating and Embedded Agents, Plus 3D Components
+
+```text
+Execute Phase 06 only: Floating and Embedded Agents, Plus 3D Components.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 05 is accepted, add a visual Agents section and a 3D Components section.
+
+- Provide a collapsible floating agent widget that can be repositioned without obscuring navigation, focus, or the on-screen keyboard. Provide an embedded agent card or panel with idle, working, waiting, completed, and error states. Show a readable task title above the character in the office preview and in the agent card. Use a single shared office with a close mobile view that shows all agents, not a separate room or view for each one. Prevent label collisions with grouping or tap-to-reveal if needed. Clearly label sample data and do not connect Paperclip, accounts, or real model calls.
+- Provide a rotatable product viewer and one office scene or 3D shape demonstration. Lazy-load 3D only when needed. Support touch and keyboard and provide a static fallback. Verify model and art rights separately from engine rights. Use the existing scene engine if adequate.
+- Use G09/G10/G13 and V04 as references. Preserve the existing moving product rack in the other project without modifying it. Do not recreate the full heavyweight showroom.
+
+Acceptance: Demonstrate floating and embedded agent states, show the shared office at 390 px and 1280 px, and verify the fallback with WebGL unavailable or reduced motion enabled. Non-3D Gallery routes must not load the 3D scene payload.
+```
+
+## Phase 07 | Ready-Made Sections, Templates, Pages, and Screens
+
+```text
+Execute Phase 07 only: Ready-Made Sections, Templates, Pages, and Screens.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 06 is accepted, assemble functional examples from the existing components rather than screenshots or duplicate implementations. Include headers/footers, hero sections, features, pricing and CTAs; login/signup and onboarding; dashboards, metrics and tables; and product listing, product details, cart, checkout, and tracking. Treat a section as a reusable block, a screen as a particular state, a page as a complete route, and a template as a set of pages with a switchable design identity.
+
+- Enable the eight existing RVIOS records under their existing IDs wherever a corresponding implementation is available. Use V09/V10, V11, V08, and G11/G12 for design patterns. Give each of the eight storefront patterns its own record and distinguishing behavior. Do not reuse unlicensed store assets, guess locked functionality, or claim measured parity without evidence.
+- Deliver at least one functional example in each family: marketing, dashboard, and commerce. Show equivalent mobile and desktop examples with realistic demo states. Do not add real authentication, payments, backend operations, or production wiring. Record unavailable references as deferred instead of fabricating details. Leave other repositories untouched.
+
+Acceptance: Switching the design system changes a template's appearance without changing its content or interactions. Demo links, fields, and navigation work. A reusable section can be copied without copying the whole page.
+```
+
+## Phase 08 | Page Composer and Ready-Made Design Systems
+
+```text
+Execute Phase 08 only: Page Composer and Ready-Made Design Systems.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phase 07 is accepted, complete the Studio as a visual composer using real Gallery components. Let users pick a design system, insert elements or sections, reorder them with buttons and keyboard as well as drag where supported, duplicate instances, edit properties and states, apply a scoped identity, and open source entries in the Gallery. Scope effects, borders, shadows, shapes, motion, and interaction adjustments to supported sections, instances, or states. Include before/after comparison and viewport controls.
+
+- Distinguish a design system (brand, rules, variants, and component set) from a page template. Provide at least three reusable systems: Kayan base, commerce, and dashboard. All must use the same underlying components. Provide “duplicate system” before editing an approved system. Keep brand changes in a restorable draft; do not auto-publish.
+- Save page compositions using versioned JSON with stable component IDs, component versions, and the selected brand profile. Export the recipe and matching CSS, plus a usable React/TSX sample with declared dependencies where supported. Do not present a fake full-project export. Validate the import schema and never execute imported JavaScript or accept raw HTML/CSS as a substitute for safe structured values.
+
+Acceptance: Build a page from three pieces, switch from System A to B, override only one card, then save, reopen, export, and re-import. Verify that the order, appearance, and selected component state survive and that the Gallery and other systems are unchanged.
+```
+
+## Phase 09 | Final Review, Handoff, and Reference Intake
+
+```text
+Execute Phase 09 only: Final Review, Handoff, and Reference Intake.
+
+Work in the existing React/TypeScript project already imported into Google AI Studio: Kayan-UI (https://github.com/KAYANSTOR/Kayan-UI). Continue from the accepted implementation of the previous phase. Edit only files under showcase/web/. Read the existing web catalog as needed, but do not edit it. Flutter is strictly out of scope: do not migrate, run, test, update, or preview it, and do not change shared tokens, configuration, or generated output that could affect it. If a required change falls outside the permitted directory, report the dependency and stop that item. Do not create a new application, restore Storybook, use Figma, modify live Kayan projects, merge into main, or deploy.
+
+Keep one catalog and one component implementation per component. The Gallery is for discovery, live previews, documentation, and copying usage code. The Studio is for customization, composition, saving, and export. Keep the product interface Arabic-first and RTL; the prompt language does not change the UI language. Support mobile and desktop, keyboard navigation, visible focus, sufficient contrast, and reduced motion. Every visible control must work or be clearly marked unavailable. Do not present an image or catalog record as a working component.
+
+Use the attached Arabic reference inventory by its existing G/V IDs. Prefer the existing local implementation first, then permitted source code pinned to a known revision with the required notices, then an original implementation of observed behavior. Verify code, font, icon, and 3D asset rights separately. Do not bypass login or paid access, copy proprietary assets, or use real customer data or credentials.
+
+Execute only this phase. Run the existing web-only build and relevant checks and report only what actually ran. Return changed files, tested viewport sizes, relevant visual evidence where possible, and PASS / FAIL / BLOCKED against the acceptance criteria. Do not begin the next phase without a separate instruction.
+
+After Phases 01–08 are accepted, complete the reference intake and final review. For each new asset or component, record source URL, source type (local/GitHub/video/site), reference key, revision, code rights, separate asset rights, properties, states, preview, and status (candidate/reviewed/approved). Registering an available preview should make it appear automatically; importing a record does not approve or distribute it.
+
+- Map G01–G14, V01–V14, and all reel entries to a record or one of these explicit outcomes: implemented with a stable ID, queued for review, deferred with reason, or blocked for rights/evidence. Not every reel needs a component. Do not manufacture missing evidence.
+- Verify one complete workflow: find a component, read its props, preview a state, add it to a page, change only that page's identity, then export and re-import. Verify RTL, keyboard, touch, contrast, reduced motion, nonfunctional controls, on-demand 3D loading, and cross-theme isolation. Provide actual results and screenshots at the tested sizes. Save a reproducible visual baseline rather than inventing coverage for unapproved items.
+- Finish the web-scoped documentation for component intake, source verification, and licensing, including examples and the remaining backlog. Do not merge or deploy.
+
+Acceptance: The Gallery and Studio share one authoritative registry; a newly registered element appears through the existing registration mechanism; the full design-to-export workflow works; all out-of-scope assets and files remain unchanged.
+```

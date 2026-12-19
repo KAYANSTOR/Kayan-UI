@@ -1564,349 +1564,6 @@
       }
     },
     {
-      "id": "kayan-reveal",
-      "name": "Kayan Reveal Web",
-      "kind": "effect",
-      "category": "motion",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "standard"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-press",
-      "name": "Kayan Press Web",
-      "kind": "effect",
-      "category": "motion",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "idle",
-        "pressed",
-        "disabled"
-      ],
-      "variants": [
-        "standard"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-stagger",
-      "name": "Kayan Stagger Web",
-      "kind": "effect",
-      "category": "motion",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "sequence"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-glass",
-      "name": "Kayan Glass Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "surface"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-glow",
-      "name": "Kayan Glow Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "primary",
-        "accent",
-        "success"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-gradient",
-      "name": "Kayan Gradient Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "linear"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-mesh",
-      "name": "Kayan Mesh Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "fallback",
-        "reduced-motion"
-      ],
-      "variants": [
-        "static"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-animated-border",
-      "name": "Kayan Animated Border Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "animated"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-tilt",
-      "name": "Kayan Tilt Web",
-      "kind": "effect",
-      "category": "effects",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default",
-        "reduced-motion"
-      ],
-      "variants": [
-        "pointer-safe"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
-      "id": "kayan-icons-web",
-      "name": "Kayan Icons Web",
-      "kind": "component",
-      "category": "media-assets",
-      "platforms": [
-        "web"
-      ],
-      "status": "review",
-      "states": [
-        "default"
-      ],
-      "variants": [
-        "outline"
-      ],
-      "supports": {
-        "rtl": true,
-        "dark": true,
-        "light": true,
-        "reduced_motion": true,
-        "keyboard": true
-      },
-      "implementations": {
-        "web": "packages/web/src/rvios.ts"
-      },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
-      "provenance": {
-        "type": "kayan-original",
-        "source_id": null,
-        "license": "Kayan proprietary",
-        "attribution_required": false
-      }
-    },
-    {
       "id": "rvios-hero",
       "name": "RVIOS Hero",
       "kind": "pattern",
@@ -1934,7 +1591,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -1970,7 +1627,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2006,7 +1663,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2042,7 +1699,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2078,7 +1735,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2113,7 +1770,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2147,7 +1804,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",
@@ -2183,7 +1840,7 @@
       "implementations": {
         "web": "packages/web/src/components/rvios/index.tsx"
       },
-      "showcase": "showcase/web/src/rvios.stories.tsx",
+      "showcase": "showcase/web",
       "provenance": {
         "type": "external-reference",
         "source_id": "rvios-site-ar",

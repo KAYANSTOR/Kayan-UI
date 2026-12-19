@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  KAYAN_ICON_NAMES,
   KayanAnimatedBorder,
   KayanCard,
   KayanGlass,
@@ -17,37 +18,18 @@ import type { LabValues } from '../catalog/componentMeta';
 
 export const MOTION_EFFECTS_PREVIEW_IDS = new Set([
   'reveal',
-  'kayan-reveal',
   'press',
-  'kayan-press',
   'stagger',
-  'kayan-stagger',
   'glass',
-  'kayan-glass',
   'glow',
-  'kayan-glow',
   'gradient',
-  'kayan-gradient',
   'mesh',
-  'kayan-mesh',
   'animated-border',
-  'kayan-animated-border',
   'interactive-tilt',
-  'kayan-tilt',
   'kayan-icons',
-  'kayan-icons-web',
 ]);
 
-const ALL_ICONS: KayanIconName[] = [
-  'spark',
-  'layers',
-  'chart',
-  'store',
-  'check',
-  'arrow-up-right',
-  'menu',
-  'close',
-];
+const ALL_ICONS: KayanIconName[] = KAYAN_ICON_NAMES;
 
 interface MotionEffectsPreviewProps {
   id: string;
@@ -65,7 +47,7 @@ export function MotionEffectsPreview({
   const [localReplay, setLocalReplay] = useState(0);
   const effectiveKey = `${replayKey}-${localReplay}`;
 
-  if (id === 'reveal' || id === 'kayan-reveal') {
+  if (id === 'reveal') {
     const delay = typeof lab.delay === 'number' ? lab.delay : 0;
     return (
       <div className="preview-stack">
@@ -90,7 +72,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'press' || id === 'kayan-press') {
+  if (id === 'press') {
     const disabled = Boolean(lab.disabled);
     return (
       <KayanPress disabled={disabled}>
@@ -104,7 +86,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'stagger' || id === 'kayan-stagger') {
+  if (id === 'stagger') {
     return (
       <div className="preview-stack preview-full-width">
         <KayanStagger key={effectiveKey} className="preview-stagger-list">
@@ -131,7 +113,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'glass' || id === 'kayan-glass') {
+  if (id === 'glass') {
     return (
       <div className="preview-glass-backdrop">
         <KayanGlass className="preview-effect-box">
@@ -142,7 +124,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'glow' || id === 'kayan-glow') {
+  if (id === 'glow') {
     const tone = (lab.tone as 'primary' | 'accent' | 'success') ?? 'primary';
     return (
       <div className="preview-glow-stage">
@@ -155,7 +137,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'gradient' || id === 'kayan-gradient') {
+  if (id === 'gradient') {
     return (
       <KayanGradient className="preview-effect-box preview-full-width">
         <strong>تدرّج هوية كيان</strong>
@@ -164,7 +146,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'mesh' || id === 'kayan-mesh') {
+  if (id === 'mesh') {
     return (
       <KayanMesh className="preview-effect-box preview-mesh-box preview-full-width">
         <strong>خلفية شبكية لونية</strong>
@@ -175,7 +157,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'animated-border' || id === 'kayan-animated-border') {
+  if (id === 'animated-border') {
     return (
       <KayanAnimatedBorder className="preview-full-width">
         <div className="preview-effect-box">
@@ -188,7 +170,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'interactive-tilt' || id === 'kayan-tilt') {
+  if (id === 'interactive-tilt') {
     return (
       <KayanTilt>
         <KayanCard variant="elevated" padding="md">
@@ -201,7 +183,7 @@ export function MotionEffectsPreview({
     );
   }
 
-  if (id === 'kayan-icons' || id === 'kayan-icons-web') {
+  if (id === 'kayan-icons') {
     if (mode === 'lab') {
       const iconName = (lab.name as KayanIconName) ?? 'spark';
       const size = typeof lab.size === 'number' ? lab.size : 28;
@@ -228,7 +210,7 @@ export function MotionEffectsPreview({
 
     return (
       <div className="preview-icons-strip" aria-label="أيقونات كيان">
-        {ALL_ICONS.map((name) => (
+        {ALL_ICONS.slice(0, 12).map((name) => (
           <span key={name} className="preview-icon-tile" title={name}>
             <KayanIcon name={name} size={20} />
           </span>

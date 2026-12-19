@@ -523,11 +523,12 @@ const EFFECT_TILT_META: ComponentMetaEntry = {
 const ICONS_META: ComponentMetaEntry = {
   titleAr: 'أيقونات كيان (Icons)',
   descriptionAr:
-    'مجموعة أيقونات SVG خطّية نظيفة بسمك موحّد (1.8px) تدعم الحجم والتسمية الوصولية الاختيارية.',
+    'مجموعة تضم ٢٤ أيقونة SVG خطّية نظيفة بسمك قابل للتخصيص وتسمية وصولية اختيارية للواجهات العربية.',
   exportName: 'KayanIcon',
   props: [
-    { name: 'name', type: "'arrow-up-right' | 'check' | 'spark' | 'menu' | 'close' | 'chart' | 'store' | 'layers'", descriptionAr: 'اسم الأيقونة من المجموعة المعتمدة.' },
+    { name: 'name', type: 'KayanIconName (24 icons)', descriptionAr: 'اسم الأيقونة من المجموعة المعتمدة.' },
     { name: 'size', type: 'number', defaultValue: '20', descriptionAr: 'أبعاد الأيقونة بالبكسل.' },
+    { name: 'strokeWidth', type: 'number', defaultValue: '1.8', descriptionAr: 'سمك خط الرسم المتجه.' },
     { name: 'label', type: 'string', descriptionAr: 'تسمية وصولية تحول الأيقونة إلى role="img" عند الحاجة.' },
   ],
   controls: [
@@ -540,10 +541,16 @@ const ICONS_META: ComponentMetaEntry = {
         { value: 'layers', labelAr: 'طبقات (layers)' },
         { value: 'chart', labelAr: 'رسم بياني (chart)' },
         { value: 'store', labelAr: 'متجر (store)' },
+        { value: 'palette', labelAr: 'ألوان (palette)' },
+        { value: 'sliders', labelAr: 'تحكم (sliders)' },
+        { value: 'code', labelAr: 'شيفرة (code)' },
+        { value: 'shield', labelAr: 'حماية (shield)' },
+        { value: 'bolt', labelAr: 'سرعة (bolt)' },
+        { value: 'compass', labelAr: 'بوصلة (compass)' },
+        { value: 'layout', labelAr: 'تخطيط (layout)' },
+        { value: 'wand', labelAr: 'تصميم (wand)' },
         { value: 'check', labelAr: 'تحقق (check)' },
         { value: 'arrow-up-right', labelAr: 'سهم خارجي (arrow-up-right)' },
-        { value: 'menu', labelAr: 'قائمة (menu)' },
-        { value: 'close', labelAr: 'إغلاق (close)' },
       ],
     },
     { kind: 'range', key: 'size', labelAr: 'الحجم (size)', min: 16, max: 48, step: 4, unit: 'px' },
@@ -555,25 +562,15 @@ const ICONS_META: ComponentMetaEntry = {
 
 const MOTION_EFFECTS_META: Record<string, ComponentMetaEntry> = {
   reveal: MOTION_REVEAL_META,
-  'kayan-reveal': MOTION_REVEAL_META,
   press: MOTION_PRESS_META,
-  'kayan-press': MOTION_PRESS_META,
   stagger: MOTION_STAGGER_META,
-  'kayan-stagger': MOTION_STAGGER_META,
   glass: EFFECT_GLASS_META,
-  'kayan-glass': EFFECT_GLASS_META,
   glow: EFFECT_GLOW_META,
-  'kayan-glow': EFFECT_GLOW_META,
   gradient: EFFECT_GRADIENT_META,
-  'kayan-gradient': EFFECT_GRADIENT_META,
   mesh: EFFECT_MESH_META,
-  'kayan-mesh': EFFECT_MESH_META,
   'animated-border': EFFECT_BORDER_META,
-  'kayan-animated-border': EFFECT_BORDER_META,
   'interactive-tilt': EFFECT_TILT_META,
-  'kayan-tilt': EFFECT_TILT_META,
   'kayan-icons': ICONS_META,
-  'kayan-icons-web': ICONS_META,
 };
 
 const RVIOS_META: Record<string, ComponentMetaEntry> = {

@@ -1,17 +1,1780 @@
-.kayan-button,.kayan-field input,.kayan-card,.kayan-state-panel{font-family:var(--k-font-ui)}
-.kayan-button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--k-touch-target-min);border:1px solid transparent;border-radius:var(--k-radius-md);padding:0 1rem;font:inherit;font-weight:600;cursor:pointer;transition:transform var(--k-duration-fast) var(--k-ease-standard),background-color var(--k-duration-fast) var(--k-ease-standard),border-color var(--k-duration-fast) var(--k-ease-standard),filter var(--k-duration-fast) var(--k-ease-standard)}
-.kayan-button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}.kayan-button:active:not(:disabled){transform:translateY(0)}.kayan-button:disabled{cursor:not-allowed;opacity:.55}.kayan-button--sm{min-height:36px;padding-inline:.75rem;font-size:var(--k-font-size-sm)}.kayan-button--lg{min-height:56px;padding-inline:1.25rem;font-size:var(--k-font-size-lg)}.kayan-button--full{width:100%}.kayan-button--primary{background:var(--k-color-primary);color:var(--k-color-surface)}.kayan-button--secondary{background:var(--k-color-secondary);color:var(--k-color-text)}.kayan-button--outline{background:transparent;border-color:var(--k-color-border);color:var(--k-color-text)}.kayan-button--ghost{background:transparent;color:var(--k-color-primary)}.kayan-button--danger{background:var(--k-color-danger);color:#fff}.kayan-spinner{width:1rem;height:1rem;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:kayan-spin .8s linear infinite}@keyframes kayan-spin{to{transform:rotate(360deg)}}
-.kayan-card{background:var(--k-color-surface);color:var(--k-color-text);border-radius:var(--k-radius-lg);border:1px solid transparent}.kayan-card--outlined{border-color:var(--k-color-border)}.kayan-card--elevated{box-shadow:var(--k-shadow-lg)}.kayan-card--interactive{cursor:pointer;transition:transform var(--k-duration-fast) var(--k-ease-standard),box-shadow var(--k-duration-fast) var(--k-ease-standard)}.kayan-card--interactive:hover{transform:translateY(-3px);box-shadow:var(--k-shadow-lg)}.kayan-card--padding-none{padding:0}.kayan-card--padding-sm{padding:var(--k-space-2)}.kayan-card--padding-md{padding:var(--k-space-4)}.kayan-card--padding-lg{padding:var(--k-space-6)}
-.kayan-field{display:grid;gap:.45rem;color:var(--k-color-text)}.kayan-field label{font-weight:600}.kayan-field input{width:100%;min-height:var(--k-touch-target-min);border:1px solid var(--k-color-border);border-radius:var(--k-radius-md);background:var(--k-color-surface);color:var(--k-color-text);padding:0 .9rem;outline:none;transition:border-color var(--k-duration-fast) var(--k-ease-standard),box-shadow var(--k-duration-fast) var(--k-ease-standard)}.kayan-field input:focus{border-color:var(--k-color-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--k-color-focus) 28%,transparent)}.kayan-field input[aria-invalid=true]{border-color:var(--k-color-danger)}.kayan-field__message{font-size:.875rem;color:var(--k-color-text-muted)}.kayan-field__message.is-error{color:var(--k-color-danger)}.kayan-field__message.is-success{color:var(--k-color-success)}
-.kayan-state-panel{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:2rem;border:1px dashed var(--k-color-border);border-radius:var(--k-radius-lg);background:var(--k-color-surface);color:var(--k-color-text)}.kayan-state-panel h3,.kayan-state-panel p{margin:0}.kayan-state-panel p{max-width:34rem;color:var(--k-color-text-muted)}.kayan-state-panel__icon{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--k-color-secondary);color:var(--k-color-primary);font-size:1.5rem;font-weight:700}.kayan-state-panel--error .kayan-state-panel__icon{background:color-mix(in srgb,var(--k-color-danger) 18%,transparent);color:var(--k-color-danger)}.kayan-state-panel--success .kayan-state-panel__icon{background:color-mix(in srgb,var(--k-color-success) 18%,transparent);color:var(--k-color-success)}
-.kayan-skeleton{display:block;background:linear-gradient(90deg,var(--k-color-secondary),var(--k-color-surface-raised),var(--k-color-secondary));background-size:200% 100%;animation:kayan-shimmer 1.4s ease-in-out infinite;border-radius:var(--k-radius-sm)}.kayan-skeleton--text{height:1rem;width:12rem}.kayan-skeleton--avatar{width:3rem;height:3rem;border-radius:50%}.kayan-skeleton--card{width:100%;height:8rem}.kayan-skeleton--list{width:100%;height:3rem}@keyframes kayan-shimmer{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.kayan-button,.kayan-card,.kayan-field input{transition-duration:1ms}.kayan-button:hover:not(:disabled),.kayan-card--interactive:hover{transform:none}.kayan-spinner,.kayan-skeleton{animation:none}}
+/* ==========================================================================
+   Kayan UI Web — Production Stylesheet (Tokens-Driven, RTL-Native, A11y)
+   ========================================================================== */
 
-.kayan-adaptive-navigation{display:flex;gap:.35rem;padding:.35rem;background:var(--k-color-surface);border:1px solid var(--k-color-border);border-radius:var(--k-radius-lg)}.kayan-adaptive-navigation button{display:inline-flex;align-items:center;gap:.5rem;min-height:var(--k-touch-target-min);padding:.55rem .85rem;border:0;border-radius:var(--k-radius-md);background:transparent;color:var(--k-color-text-muted);font:inherit;cursor:pointer}.kayan-adaptive-navigation button.is-active{background:var(--k-color-secondary);color:var(--k-color-primary);font-weight:600}.kayan-adaptive-navigation--bottom{justify-content:space-around}.kayan-sheet__backdrop{position:fixed;inset:0;z-index:10;display:flex;background:rgb(0 0 0 / .42)}.kayan-sheet{display:flex;flex-direction:column;gap:1rem;background:var(--k-color-surface);color:var(--k-color-text);box-shadow:var(--k-shadow-lg);min-width:min(28rem,100vw);max-width:100vw}.kayan-sheet--end{margin-inline-start:auto}.kayan-sheet--start{margin-inline-end:auto}.kayan-sheet--bottom{margin-top:auto;width:100%;min-height:12rem}.kayan-sheet__header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--k-color-border)}.kayan-sheet__header h2{margin:0;font-size:var(--k-font-size-xl)}.kayan-sheet__header button{border:0;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer}.kayan-sheet__content{padding:0 1.25rem 1.25rem}.kayan-metric-card{display:grid;gap:.5rem;padding:1.25rem;background:var(--k-color-surface);border:1px solid var(--k-color-border);border-radius:var(--k-radius-lg);color:var(--k-color-text)}.kayan-metric-card__top{display:flex;justify-content:space-between;color:var(--k-color-text-muted)}.kayan-metric-card strong{font-size:var(--k-font-size-2xl)}.kayan-metric-card__change{font-size:var(--k-font-size-sm);font-weight:600}.kayan-metric-card--positive .kayan-metric-card__change{color:var(--k-color-success)}.kayan-metric-card--negative .kayan-metric-card__change{color:var(--k-color-danger)}.kayan-swipe-confirm{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:var(--k-touch-target-min);padding:.35rem .4rem .35rem 1rem;border-radius:var(--k-radius-pill);background:var(--k-color-secondary);color:var(--k-color-text-muted)}.kayan-swipe-confirm button{width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:var(--k-color-primary);color:var(--k-color-surface);font-size:1.25rem;cursor:pointer}.kayan-swipe-confirm.is-confirmed{background:color-mix(in srgb,var(--k-color-success) 20%,transparent);color:var(--k-color-success)}.kayan-swipe-confirm.is-confirmed button{background:var(--k-color-success)}.kayan-adaptive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--k-grid-min),1fr))}.kayan-adaptive-grid--sm{gap:var(--k-space-2)}.kayan-adaptive-grid--md{gap:var(--k-space-4)}.kayan-adaptive-grid--lg{gap:var(--k-space-6)}
-@media (max-width:640px){.kayan-adaptive-navigation--auto{width:100%;justify-content:space-around}.kayan-adaptive-navigation--auto button span:last-child{font-size:var(--k-font-size-xs)}.kayan-sheet--start,.kayan-sheet--end{width:100%;margin:0 auto auto;min-height:55vh}.kayan-sheet--bottom{min-height:40vh}}
-/* Kayan web motion, effects and RVIOS patterns */
-.kayan-reveal{animation:kayan-reveal-in var(--k-duration-slow) var(--k-ease-standard) var(--k-reveal-delay) both}.kayan-press{transition:transform var(--k-duration-fast) var(--k-ease-standard)}.kayan-press:hover{transform:scale(.985)}.kayan-press:active{transform:scale(.96)}.kayan-press.is-disabled{opacity:.55;pointer-events:none}.kayan-stagger>div{animation:kayan-reveal-in var(--k-duration-standard) var(--k-ease-standard) calc(var(--k-stagger-index) * 70ms) both}@keyframes kayan-reveal-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.kayan-glass{background:color-mix(in srgb,var(--k-color-surface) 70%,transparent);border:1px solid color-mix(in srgb,var(--k-color-text) 12%,transparent);backdrop-filter:blur(18px);border-radius:var(--k-radius-lg)}.kayan-glow{position:relative}.kayan-glow::before{content:"";position:absolute;inset:-18%;z-index:-1;border-radius:50%;filter:blur(35px);opacity:.22}.kayan-glow--primary::before{background:var(--k-color-primary)}.kayan-glow--accent::before{background:var(--k-color-accent)}.kayan-glow--success::before{background:var(--k-color-success)}.kayan-gradient{background:linear-gradient(135deg,var(--k-color-primary),var(--k-color-primary-strong),var(--k-color-accent));color:var(--k-color-surface);border-radius:var(--k-radius-xl)}.kayan-mesh{background:radial-gradient(circle at 12% 10%,color-mix(in srgb,var(--k-color-accent) 34%,transparent),transparent 32%),radial-gradient(circle at 90% 20%,color-mix(in srgb,var(--k-color-primary-strong) 28%,transparent),transparent 34%),var(--k-color-background);border-radius:var(--k-radius-xl)}.kayan-animated-border{padding:1px;border-radius:var(--k-radius-xl);background:linear-gradient(110deg,var(--k-color-primary),var(--k-color-accent),var(--k-color-secondary),var(--k-color-primary));background-size:250% 100%;animation:kayan-border-flow 5s linear infinite}.kayan-animated-border>div{height:100%;background:var(--k-color-surface);border-radius:calc(var(--k-radius-xl) - 1px)}@keyframes kayan-border-flow{to{background-position:250% 0}}.kayan-tilt{transition:transform var(--k-duration-standard) var(--k-ease-standard);transform:perspective(900px) rotateX(1deg) rotateY(-1deg)}.kayan-tilt:hover{transform:perspective(900px) rotateX(-2deg) rotateY(2deg) translateY(-4px)}
-.rvios-hero,.rvios-product-showcase{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding:clamp(2rem,6vw,6rem) 0}.rvios-hero__copy{max-width:48rem}.rvios-kicker{font-size:.75rem;letter-spacing:.12em;color:var(--k-color-text-muted);font-weight:700}.rvios-hero h1{font-size:clamp(3rem,8vw,7rem);line-height:.95;letter-spacing:-.06em;margin:1rem 0 1.5rem}.rvios-hero p,.rvios-product-showcase p{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.8;color:var(--k-color-text-muted);max-width:38rem}.rvios-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}.rvios-hero__signal{min-height:340px;display:grid;align-content:end;gap:.65rem;padding:2rem;border:1px solid var(--k-color-border);border-radius:var(--k-radius-xl);background:var(--k-color-surface);box-shadow:var(--k-shadow-lg);overflow:hidden}.rvios-signal-orb{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--k-color-accent),var(--k-color-primary) 48%,var(--k-color-background) 70%);filter:blur(1px);margin:auto}.rvios-hero__signal strong{font-size:1.35rem}.rvios-hero__signal small{color:var(--k-color-text-muted)}.rvios-service-rail{display:grid;grid-template-columns:.9fr 1.1fr;border-block:1px solid var(--k-color-border);padding:2rem 0}.rvios-service-rail__tabs{display:grid;gap:.5rem}.rvios-service-rail button{display:flex;gap:1rem;align-items:center;text-align:start;border:0;background:transparent;color:var(--k-color-text-muted);padding:1rem;border-radius:var(--k-radius-md);font:inherit;cursor:pointer}.rvios-service-rail button.is-active{background:var(--k-color-secondary);color:var(--k-color-text)}.rvios-service-rail button span,.rvios-service-row__number{font-size:.75rem;color:var(--k-color-primary);font-weight:700}.rvios-service-rail__detail{padding:2rem 4rem}.rvios-service-rail__detail h2,.rvios-product-showcase h2{font-size:clamp(2rem,4vw,4rem);letter-spacing:-.04em;margin:.6rem 0}.rvios-trust-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:3rem 0}.rvios-service-list{display:grid;gap:.75rem}.rvios-service-row{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1rem}.rvios-service-row h3{margin:0;font-size:1.1rem}.rvios-service-row__arrow{font-size:1.4rem}.rvios-product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.rvios-product-grid h3{font-size:1.8rem;margin:1.2rem 0 .5rem}.rvios-product-grid p{font-size:1rem;margin:0 0 1.25rem}.rvios-product-grid a{color:var(--k-color-primary);font-weight:700}.rvios-product-mark{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:1rem;background:var(--k-color-primary);color:var(--k-color-surface);font-size:1.8rem;font-weight:800}.rvios-product-mark--dark{background:var(--k-color-text)}.rvios-process-timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}.rvios-process-step{border-top:2px solid var(--k-color-border);padding-top:1rem}.rvios-process-step>span{color:var(--k-color-primary);font-weight:700}.rvios-process-step h3{margin:.75rem 0 .3rem}.rvios-process-step p{color:var(--k-color-text-muted);line-height:1.6}.rvios-whatsapp-cta{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-radius:var(--k-radius-pill);background:#1b8b53;color:#fff;text-decoration:none;font-weight:700}.rvios-whatsapp-cta__icon{display:grid;place-items:center;width:1.7rem;height:1.7rem;border:1px solid rgb(255 255 255 / .5);border-radius:50%}
-@media(max-width:800px){.rvios-hero,.rvios-product-showcase,.rvios-service-rail{grid-template-columns:1fr}.rvios-service-rail__detail{padding:2rem 0}.rvios-trust-metrics{grid-template-columns:repeat(2,1fr)}.rvios-product-grid{grid-template-columns:1fr}.rvios-process-timeline{grid-template-columns:1fr 1fr}.rvios-hero h1{font-size:clamp(3rem,16vw,5.5rem)}}@media(prefers-reduced-motion:reduce){.kayan-reveal,.kayan-stagger>div,.kayan-animated-border{animation:none}.kayan-press,.kayan-tilt{transition:none}.kayan-tilt,.kayan-tilt:hover{transform:none}}
-.rvios-testimonial{margin:0;padding:clamp(1.5rem,4vw,3rem);border-inline-start:4px solid var(--k-color-primary);background:var(--k-color-surface);border-radius:var(--k-radius-lg);box-shadow:var(--k-shadow-sm)}.rvios-testimonial blockquote{margin:0 0 1.5rem;font-size:clamp(1.25rem,3vw,2.1rem);line-height:1.65}.rvios-testimonial figcaption{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}.rvios-testimonial figcaption span{color:var(--k-color-text-muted)}.rvios-testimonial figcaption a{margin-inline-start:auto;color:var(--k-color-primary);font-weight:700}
+@property --k-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.kayan-button,
+.kayan-field input,
+.kayan-card,
+.kayan-state-panel,
+.kayan-sheet,
+.kayan-metric-card,
+.kayan-swipe-confirm {
+  font-family: var(--k-font-ui);
+}
+
+/* --------------------------------------------------------------------------
+   1. KayanButton — Tactile specular sheen + spring-like settle
+   -------------------------------------------------------------------------- */
+.kayan-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--k-touch-target-min);
+  border: 1px solid transparent;
+  border-radius: var(--k-radius-md);
+  padding: 0 1.15rem;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kayan-button__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    110px circle at var(--k-mx, 50%) var(--k-my, 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 70%
+  );
+  transition: opacity 200ms ease;
+}
+
+.kayan-button:hover:not(:disabled) .kayan-button__sheen {
+  opacity: 1;
+}
+
+.kayan-button__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kayan-button:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.kayan-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.kayan-button:focus-visible {
+  outline: 2px solid var(--k-color-focus);
+  outline-offset: 2px;
+}
+
+.kayan-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.kayan-button--sm {
+  min-height: 38px;
+  padding-inline: 0.85rem;
+  font-size: var(--k-font-size-sm);
+}
+
+.kayan-button--lg {
+  min-height: 52px;
+  padding-inline: 1.4rem;
+  font-size: var(--k-font-size-lg);
+}
+
+.kayan-button--full {
+  width: 100%;
+}
+
+.kayan-button--primary {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--k-color-primary) 92%, #fff 8%),
+    var(--k-color-primary)
+  );
+  color: var(--k-color-surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 2px 8px color-mix(in srgb, var(--k-color-primary) 26%, transparent);
+}
+
+.kayan-button--primary:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 6px 18px color-mix(in srgb, var(--k-color-primary) 32%, transparent);
+}
+
+.kayan-button--secondary {
+  background: var(--k-color-secondary);
+  border-color: color-mix(in srgb, var(--k-color-primary) 16%, var(--k-color-border));
+  color: var(--k-color-text);
+}
+
+.kayan-button--secondary:hover:not(:disabled) {
+  border-color: var(--k-color-primary-strong);
+}
+
+.kayan-button--outline {
+  background: var(--k-color-surface);
+  border-color: var(--k-color-border);
+  color: var(--k-color-text);
+}
+
+.kayan-button--outline:hover:not(:disabled) {
+  border-color: var(--k-color-primary-strong);
+  background: color-mix(in srgb, var(--k-color-secondary) 45%, var(--k-color-surface));
+}
+
+.kayan-button--ghost {
+  background: transparent;
+  color: var(--k-color-primary);
+}
+
+.kayan-button--ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--k-color-secondary) 55%, transparent);
+}
+
+.kayan-button--danger {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--k-color-danger) 90%, #fff 10%),
+    var(--k-color-danger)
+  );
+  color: #fff;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--k-color-danger) 28%, transparent);
+}
+
+.kayan-spinner-svg {
+  position: relative;
+  z-index: 1;
+  animation: kayan-spin 0.8s linear infinite;
+}
+
+@keyframes kayan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. KayanCard — Precision surface with pointer-tracked specular highlight
+   -------------------------------------------------------------------------- */
+.kayan-card {
+  position: relative;
+  background: var(--k-color-surface);
+  color: var(--k-color-text);
+  border-radius: var(--k-radius-lg);
+  border: 1px solid transparent;
+}
+
+.kayan-card--outlined {
+  border-color: var(--k-color-border);
+}
+
+.kayan-card--elevated {
+  border-color: color-mix(in srgb, var(--k-color-border) 75%, transparent);
+  box-shadow: var(--k-shadow-md);
+}
+
+.kayan-card--interactive,
+.kayan-card--elevated {
+  overflow: hidden;
+}
+
+.kayan-card--interactive::before,
+.kayan-card--elevated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--k-mx, 50%) var(--k-my, 50%),
+    color-mix(in srgb, var(--k-color-accent) 14%, transparent),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+}
+
+.kayan-card--interactive:hover::before,
+.kayan-card--elevated:hover::before {
+  opacity: 1;
+}
+
+.kayan-card--interactive {
+  border-color: var(--k-color-border);
+  cursor: pointer;
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 190ms ease,
+    box-shadow 190ms ease;
+}
+
+.kayan-card--interactive:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--k-color-primary-strong);
+  box-shadow: var(--k-shadow-md);
+}
+
+.kayan-card--padding-none {
+  padding: 0;
+}
+.kayan-card--padding-sm {
+  padding: var(--k-space-3);
+}
+.kayan-card--padding-md {
+  padding: var(--k-space-4);
+}
+.kayan-card--padding-lg {
+  padding: var(--k-space-6);
+}
+
+/* --------------------------------------------------------------------------
+   3. KayanField — Focus halo + semantic vector status icons
+   -------------------------------------------------------------------------- */
+.kayan-field {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--k-color-text);
+}
+
+.kayan-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.kayan-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kayan-field input {
+  width: 100%;
+  min-height: var(--k-touch-target-min);
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-md);
+  background: var(--k-color-surface);
+  color: var(--k-color-text);
+  padding-inline: 0.95rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.kayan-field--error input,
+.kayan-field--success input {
+  padding-inline-end: 2.5rem;
+}
+
+.kayan-field--sm input {
+  min-height: 38px;
+  font-size: 0.875rem;
+}
+
+.kayan-field--lg input {
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+.kayan-field input:focus {
+  border-color: var(--k-color-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-color-focus) 22%, transparent);
+}
+
+.kayan-field input[aria-invalid='true'] {
+  border-color: var(--k-color-danger);
+}
+
+.kayan-field input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-color-danger) 20%, transparent);
+}
+
+.kayan-field--success input {
+  border-color: var(--k-color-success);
+}
+
+.kayan-field__status-icon {
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.kayan-field__status-icon.is-error {
+  color: var(--k-color-danger);
+}
+
+.kayan-field__status-icon.is-success {
+  color: var(--k-color-success);
+}
+
+.kayan-field__message {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--k-color-text-muted);
+}
+
+.kayan-field__message.is-error {
+  color: var(--k-color-danger);
+  font-weight: 600;
+}
+
+.kayan-field__message.is-success {
+  color: var(--k-color-success);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. KayanStatePanel — Crisp vector emblems + refined architectural frame
+   -------------------------------------------------------------------------- */
+.kayan-state-panel {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-color-surface);
+  color: var(--k-color-text);
+}
+
+.kayan-state-panel h3,
+.kayan-state-panel p {
+  margin: 0;
+}
+
+.kayan-state-panel h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.kayan-state-panel p {
+  max-width: 34rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--k-color-text-muted);
+}
+
+.kayan-state-panel__icon {
+  display: grid;
+  place-items: center;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--k-color-secondary) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k-color-primary) 14%, transparent);
+  color: var(--k-color-primary);
+}
+
+.kayan-state-panel--error .kayan-state-panel__icon {
+  background: color-mix(in srgb, var(--k-color-danger) 14%, transparent);
+  border-color: color-mix(in srgb, var(--k-color-danger) 24%, transparent);
+  color: var(--k-color-danger);
+}
+
+.kayan-state-panel--success .kayan-state-panel__icon {
+  background: color-mix(in srgb, var(--k-color-success) 15%, transparent);
+  border-color: color-mix(in srgb, var(--k-color-success) 26%, transparent);
+  color: var(--k-color-success);
+}
+
+.kayan-state-panel--offline .kayan-state-panel__icon {
+  background: color-mix(in srgb, var(--k-color-warning) 16%, transparent);
+  border-color: color-mix(in srgb, var(--k-color-warning) 28%, transparent);
+  color: var(--k-color-warning);
+}
+
+.kayan-state-svg--spin {
+  animation: kayan-spin 0.95s linear infinite;
+}
+
+.kayan-state-panel__action {
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. KayanSkeleton — Architectural multi-part shimmer compositions
+   -------------------------------------------------------------------------- */
+.kayan-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--k-color-secondary) 85%, var(--k-color-surface)) 0%,
+    color-mix(in srgb, var(--k-color-surface-raised) 90%, #fff 10%) 50%,
+    color-mix(in srgb, var(--k-color-secondary) 85%, var(--k-color-surface)) 100%
+  );
+  background-size: 220% 100%;
+  animation: kayan-shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: var(--k-radius-sm);
+}
+
+.kayan-skeleton-card {
+  width: 100%;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--k-radius-md);
+  border: 1px solid var(--k-color-border);
+  background: var(--k-color-surface);
+}
+
+.kayan-skeleton-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.kayan-skeleton-card__meta {
+  flex: 1;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.kayan-skeleton-card__lines {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.kayan-skeleton-list {
+  width: 100%;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.kayan-skeleton-list__row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--k-radius-md);
+  border: 1px solid color-mix(in srgb, var(--k-color-border) 75%, transparent);
+  background: var(--k-color-surface);
+}
+
+.kayan-skeleton-text-group {
+  width: min(18rem, 100%);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.kayan-skeleton--avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+}
+
+.kayan-skeleton--avatar-sm {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kayan-skeleton--media {
+  width: 100%;
+  height: 3.75rem;
+  border-radius: var(--k-radius-sm);
+}
+
+.kayan-skeleton--line-lg {
+  width: 92%;
+  height: 0.72rem;
+}
+
+.kayan-skeleton--line-md {
+  width: 68%;
+  height: 0.72rem;
+}
+
+.kayan-skeleton--line-sm {
+  width: 44%;
+  height: 0.62rem;
+}
+
+@keyframes kayan-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. KayanAdaptiveNavigation — Gliding active indicator pill + arrow keys
+   -------------------------------------------------------------------------- */
+.kayan-adaptive-navigation {
+  position: relative;
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  background: color-mix(in srgb, var(--k-color-secondary) 55%, var(--k-color-surface));
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-lg);
+}
+
+.kayan-adaptive-navigation--rail {
+  flex-direction: column;
+}
+
+.kayan-adaptive-navigation--bottom {
+  width: 100%;
+  justify-content: space-around;
+}
+
+.kayan-adaptive-navigation__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: calc(var(--k-radius-lg) - 4px);
+  background: var(--k-color-surface);
+  border: 1px solid color-mix(in srgb, var(--k-color-primary) 20%, var(--k-color-border));
+  box-shadow: var(--k-shadow-sm);
+  pointer-events: none;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kayan-adaptive-navigation button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: calc(var(--k-radius-lg) - 4px);
+  background: transparent;
+  color: var(--k-color-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.kayan-adaptive-navigation button:hover {
+  color: var(--k-color-text);
+}
+
+.kayan-adaptive-navigation button.is-active {
+  color: var(--k-color-primary);
+  font-weight: 700;
+}
+
+.kayan-adaptive-navigation button:focus-visible {
+  outline: 2px solid var(--k-color-focus);
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   7. KayanSheet — Smooth slide entrance + backdrop fade + drag handle
+   -------------------------------------------------------------------------- */
+.kayan-sheet__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  background: rgb(11 20 13 / 0.48);
+  backdrop-filter: blur(6px);
+  animation: kayan-backdrop-in 180ms ease-out both;
+}
+
+.kayan-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--k-color-surface);
+  color: var(--k-color-text);
+  border-inline: 1px solid var(--k-color-border);
+  box-shadow: var(--k-shadow-lg);
+  min-width: min(26rem, 100vw);
+  max-width: 100vw;
+  animation: kayan-sheet-in-side 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kayan-sheet--end {
+  margin-inline-start: auto;
+}
+
+.kayan-sheet--start {
+  margin-inline-end: auto;
+}
+
+.kayan-sheet--bottom {
+  margin-top: auto;
+  width: 100%;
+  min-height: 14rem;
+  border-inline: 0;
+  border-top: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-xl) var(--k-radius-xl) 0 0;
+  animation: kayan-sheet-in-bottom 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kayan-sheet__handle {
+  width: 2.75rem;
+  height: 4px;
+  margin: 0.65rem auto -0.25rem;
+  border-radius: 999px;
+  background: var(--k-color-border);
+}
+
+.kayan-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--k-color-border);
+}
+
+.kayan-sheet__header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.kayan-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--k-radius-sm);
+  background: transparent;
+  color: var(--k-color-text-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.kayan-sheet__close:hover {
+  background: var(--k-color-secondary);
+  color: var(--k-color-text);
+}
+
+.kayan-sheet__content {
+  padding: 0.25rem 1.25rem 1.5rem;
+}
+
+@keyframes kayan-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kayan-sheet-in-side {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kayan-sheet-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. KayanMetricCard — Tabular numerals + trend sparkline
+   -------------------------------------------------------------------------- */
+.kayan-metric-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--k-color-surface);
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-lg);
+  color: var(--k-color-text);
+  transition: border-color 180ms ease;
+}
+
+.kayan-metric-card:hover {
+  border-color: color-mix(in srgb, var(--k-color-primary) 35%, var(--k-color-border));
+}
+
+.kayan-metric-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--k-color-text-muted);
+}
+
+.kayan-metric-card__icon {
+  display: inline-flex;
+  color: var(--k-color-primary);
+}
+
+.kayan-metric-card__value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kayan-metric-card strong {
+  font-size: var(--k-font-size-2xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kayan-metric-card__spark {
+  flex-shrink: 0;
+  color: var(--k-color-text-muted);
+  opacity: 0.75;
+}
+
+.kayan-metric-card--positive .kayan-metric-card__spark,
+.kayan-metric-card--positive .kayan-metric-card__change {
+  color: var(--k-color-success);
+}
+
+.kayan-metric-card--negative .kayan-metric-card__spark,
+.kayan-metric-card--negative .kayan-metric-card__change {
+  color: var(--k-color-danger);
+}
+
+.kayan-metric-card__change {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--k-color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. KayanSwipeConfirm — Real RTL-aware pointer drag track & snap thumb
+   -------------------------------------------------------------------------- */
+.kayan-swipe-confirm {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--k-color-secondary) 82%, var(--k-color-surface));
+  border: 1px solid var(--k-color-border);
+  color: var(--k-color-text);
+  user-select: none;
+  touch-action: pan-y;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.kayan-swipe-confirm__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(var(--k-swipe-p, 0) * 100%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--k-color-primary) 22%, transparent),
+    color-mix(in srgb, var(--k-color-accent) 26%, transparent)
+  );
+  pointer-events: none;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kayan-swipe-confirm.is-dragging .kayan-swipe-confirm__fill {
+  transition: none;
+}
+
+.kayan-swipe-confirm__label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--k-color-text-muted);
+  pointer-events: none;
+  padding-inline: 3.1rem;
+  transition: color 200ms ease;
+}
+
+.kayan-swipe-confirm__rail {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.kayan-swipe-confirm__thumb {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--k-color-primary);
+  color: var(--k-color-surface);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--k-color-primary) 35%, transparent);
+  cursor: grab;
+  margin-inline-start: calc(var(--k-thumb-pct, 0%) * 0.82);
+  transition:
+    margin-inline-start 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    transform 150ms ease;
+}
+
+[dir='rtl'] .kayan-swipe-confirm__thumb svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .kayan-swipe-confirm.is-confirmed .kayan-swipe-confirm__thumb svg {
+  transform: none;
+}
+
+.kayan-swipe-confirm.is-dragging .kayan-swipe-confirm__thumb {
+  cursor: grabbing;
+  transform: scale(1.05);
+  transition: transform 120ms ease;
+}
+
+.kayan-swipe-confirm.is-confirmed {
+  background: color-mix(in srgb, var(--k-color-success) 16%, var(--k-color-surface));
+  border-color: color-mix(in srgb, var(--k-color-success) 45%, transparent);
+}
+
+.kayan-swipe-confirm.is-confirmed .kayan-swipe-confirm__fill {
+  width: 100%;
+  background: color-mix(in srgb, var(--k-color-success) 14%, transparent);
+}
+
+.kayan-swipe-confirm.is-confirmed .kayan-swipe-confirm__label {
+  color: var(--k-color-success);
+}
+
+.kayan-swipe-confirm.is-confirmed .kayan-swipe-confirm__thumb {
+  background: var(--k-color-success);
+  cursor: default;
+  margin-inline-start: auto;
+}
+
+.kayan-swipe-confirm.is-disabled {
+  opacity: 0.55;
+}
+
+.kayan-swipe-confirm.is-disabled .kayan-swipe-confirm__thumb {
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   10. KayanAdaptiveGrid
+   -------------------------------------------------------------------------- */
+.kayan-adaptive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--k-grid-min, 220px), 100%), 1fr));
+}
+
+.kayan-adaptive-grid--sm {
+  gap: var(--k-space-2);
+}
+.kayan-adaptive-grid--md {
+  gap: var(--k-space-4);
+}
+.kayan-adaptive-grid--lg {
+  gap: var(--k-space-6);
+}
+
+/* --------------------------------------------------------------------------
+   11. Motion — KayanReveal, KayanPress (Magnetic), KayanStagger
+   -------------------------------------------------------------------------- */
+.kayan-reveal {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--k-reveal-delay, 0ms),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--k-reveal-delay, 0ms),
+    filter 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--k-reveal-delay, 0ms);
+}
+
+.kayan-reveal--down {
+  transform: translate3d(0, -18px, 0);
+}
+
+.kayan-reveal--scale {
+  transform: scale(0.94);
+}
+
+.kayan-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+.kayan-press {
+  position: relative;
+  display: inline-block;
+  transform: translate3d(var(--k-mag-x, 0px), var(--k-mag-y, 0px), 0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.kayan-press:hover:not(.is-disabled) {
+  transform: translate3d(var(--k-mag-x, 0px), var(--k-mag-y, 0px), 0) scale(1.015);
+}
+
+.kayan-press.is-pressed:not(.is-disabled),
+.kayan-press:active:not(.is-disabled) {
+  transform: translate3d(var(--k-mag-x, 0px), var(--k-mag-y, 0px), 0) scale(0.955);
+}
+
+.kayan-press.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.kayan-stagger__item {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--k-stagger-index, 0) * var(--k-stagger-step, 70ms));
+}
+
+.kayan-stagger.is-visible .kayan-stagger__item {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   12. Effects — KayanGlass, KayanGlow, KayanGradient, KayanMesh, Border, Tilt
+   -------------------------------------------------------------------------- */
+.kayan-glass {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--k-color-surface) 64%, transparent);
+  border: 1px solid color-mix(in srgb, var(--k-color-text) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 10px 28px rgb(0 0 0 / 0.08);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: var(--k-radius-lg);
+}
+
+.kayan-glass__refraction {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    180px circle at var(--k-mx, 50%) var(--k-my, 50%),
+    rgb(255 255 255 / 0.36),
+    transparent 68%
+  );
+  transition: opacity 220ms ease;
+}
+
+.kayan-glass:hover .kayan-glass__refraction {
+  opacity: 1;
+}
+
+.kayan-glass__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.kayan-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.kayan-glow::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  border-radius: 36%;
+  filter: blur(32px);
+  opacity: 0.34;
+  background: radial-gradient(
+    circle at var(--k-gx, 50%) var(--k-gy, 50%),
+    var(--k-glow-color, var(--k-color-primary)),
+    transparent 70%
+  );
+  transition: opacity 240ms ease;
+}
+
+.kayan-glow:hover::before {
+  opacity: 0.52;
+}
+
+.kayan-glow--primary {
+  --k-glow-color: var(--k-color-primary);
+}
+.kayan-glow--accent {
+  --k-glow-color: var(--k-color-accent);
+}
+.kayan-glow--success {
+  --k-glow-color: var(--k-color-success);
+}
+
+.kayan-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    132deg,
+    var(--k-color-primary) 0%,
+    var(--k-color-primary-strong) 54%,
+    var(--k-color-accent) 100%
+  );
+  color: var(--k-color-surface);
+  border-radius: var(--k-radius-xl);
+}
+
+.kayan-gradient__sweep {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.16) 50%,
+    transparent 62%
+  );
+  animation: kayan-gradient-sweep 6s ease-in-out infinite;
+}
+
+.kayan-gradient__inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes kayan-gradient-sweep {
+  0%,
+  100% {
+    transform: translateX(-28%);
+  }
+  50% {
+    transform: translateX(28%);
+  }
+}
+
+.kayan-mesh {
+  position: relative;
+  overflow: hidden;
+  background: var(--k-color-background);
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-xl);
+}
+
+.kayan-mesh__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.kayan-mesh__orb--a {
+  width: 62%;
+  aspect-ratio: 1;
+  top: -28%;
+  inset-inline-start: -12%;
+  background: radial-gradient(circle, var(--k-color-accent), transparent 68%);
+  animation: kayan-orb-drift-a 9s ease-in-out infinite alternate;
+}
+
+.kayan-mesh__orb--b {
+  width: 58%;
+  aspect-ratio: 1;
+  bottom: -30%;
+  inset-inline-end: -10%;
+  background: radial-gradient(circle, var(--k-color-primary-strong), transparent 68%);
+  animation: kayan-orb-drift-b 11s ease-in-out infinite alternate;
+}
+
+.kayan-mesh__inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes kayan-orb-drift-a {
+  to {
+    transform: translate3d(14%, 12%, 0) scale(1.08);
+  }
+}
+
+@keyframes kayan-orb-drift-b {
+  to {
+    transform: translate3d(-12%, -10%, 0) scale(1.1);
+  }
+}
+
+.kayan-animated-border {
+  padding: 1.5px;
+  border-radius: var(--k-radius-xl);
+  background: conic-gradient(
+    from var(--k-border-angle, 0deg),
+    var(--k-color-border) 0deg,
+    var(--k-color-primary) 75deg,
+    var(--k-color-accent) 130deg,
+    var(--k-color-border) 190deg,
+    var(--k-color-border) 360deg
+  );
+  animation: kayan-conic-spin 4.8s linear infinite;
+}
+
+.kayan-animated-border__content {
+  height: 100%;
+  background: var(--k-color-surface);
+  border-radius: calc(var(--k-radius-xl) - 1.5px);
+}
+
+@keyframes kayan-conic-spin {
+  to {
+    --k-border-angle: 360deg;
+  }
+}
+
+.kayan-tilt {
+  perspective: 960px;
+}
+
+.kayan-tilt__surface {
+  position: relative;
+  border-radius: var(--k-radius-lg);
+  overflow: hidden;
+  transform: rotateX(var(--k-rx, 0deg)) rotateY(var(--k-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.kayan-tilt.is-tilting .kayan-tilt__surface {
+  transition: transform 80ms linear;
+}
+
+.kayan-tilt__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--k-glare-x, 50%) var(--k-glare-y, 50%),
+    rgb(255 255 255 / 0.26),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+}
+
+.kayan-tilt.is-tilting .kayan-tilt__glare {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   13. RVIOS Patterns — Elevated Architectural Sections
+   -------------------------------------------------------------------------- */
+.rvios-hero,
+.rvios-product-showcase {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.25rem, 4cqi, 4rem);
+  align-items: center;
+  padding: clamp(0.75rem, 2.5cqi, 2.5rem) 0;
+}
+
+.rvios-hero__copy {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+.rvios-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--k-color-primary-strong);
+  font-weight: 700;
+}
+
+.rvios-hero h1 {
+  font-size: clamp(1.55rem, 4.6cqi, 3.5rem);
+  line-height: 1.18;
+  margin: 0.65rem 0 0.9rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.rvios-hero p,
+.rvios-product-showcase p {
+  font-size: clamp(0.95rem, 1.8cqi, 1.15rem);
+  line-height: 1.75;
+  color: var(--k-color-text-muted);
+  max-width: 36rem;
+}
+
+.rvios-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+
+.rvios-hero__signal {
+  min-width: 0;
+  min-height: 270px;
+  display: grid;
+  align-content: end;
+  gap: 0.6rem;
+  padding: 1.35rem;
+  border: 1px solid var(--k-color-border);
+  border-radius: var(--k-radius-xl);
+  background: var(--k-color-surface);
+  box-shadow: var(--k-shadow-md);
+  overflow: hidden;
+}
+
+.rvios-signal-orb {
+  position: relative;
+  width: clamp(104px, 24cqi, 168px);
+  aspect-ratio: 1;
+  margin: 0.35rem auto 0.75rem;
+  display: grid;
+  place-items: center;
+}
+
+.rvios-signal-orb__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--k-color-primary) 32%, transparent);
+  animation: kayan-spin 22s linear infinite;
+}
+
+.rvios-signal-orb__ring--inner {
+  inset: 16%;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--k-color-accent) 40%, transparent);
+  animation-direction: reverse;
+  animation-duration: 14s;
+}
+
+.rvios-signal-orb__core {
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--k-color-accent),
+    var(--k-color-primary) 55%,
+    color-mix(in srgb, var(--k-color-primary) 30%, transparent) 85%
+  );
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--k-color-primary) 32%, transparent);
+}
+
+.rvios-hero__signal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rvios-hero__signal-index {
+  font-family: var(--k-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--k-color-primary);
+}
+
+.rvios-hero__switcher {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.rvios-hero__switch-btn {
+  min-width: 32px;
+  min-height: 28px;
+  border: 1px solid var(--k-color-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--k-color-text-muted);
+  font-family: var(--k-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.rvios-hero__switch-btn.is-active {
+  background: var(--k-color-primary);
+  border-color: var(--k-color-primary);
+  color: var(--k-color-surface);
+}
+
+.rvios-hero__signal strong {
+  font-size: 1.25rem;
+}
+
+.rvios-hero__signal small {
+  color: var(--k-color-text-muted);
+  line-height: 1.6;
+}
+
+.rvios-service-rail {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-block: 1px solid var(--k-color-border);
+  padding: 1.5rem 0;
+  gap: 1.25rem;
+}
+
+.rvios-service-rail__tabs {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.rvios-service-rail button {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  text-align: start;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--k-color-text-muted);
+  padding: 0.95rem 1rem;
+  border-radius: var(--k-radius-md);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.rvios-service-rail button:hover {
+  color: var(--k-color-text);
+  background: color-mix(in srgb, var(--k-color-secondary) 40%, transparent);
+}
+
+.rvios-service-rail button.is-active {
+  background: var(--k-color-surface);
+  border-color: var(--k-color-border);
+  color: var(--k-color-text);
+  box-shadow: var(--k-shadow-sm);
+}
+
+.rvios-service-rail button span,
+.rvios-service-row__number {
+  font-family: var(--k-font-mono);
+  font-size: 0.8rem;
+  color: var(--k-color-primary);
+  font-weight: 700;
+}
+
+.rvios-service-rail__detail {
+  padding: 1.25rem 2.25rem;
+  animation: kayan-fade-slide 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes kayan-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rvios-service-rail__detail h2,
+.rvios-product-showcase h2 {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  margin: 0.55rem 0;
+  line-height: 1.2;
+}
+
+.rvios-trust-metrics {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.rvios-service-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rvios-service-item.is-selected {
+  border-color: var(--k-color-primary);
+  background: color-mix(in srgb, var(--k-color-secondary) 35%, var(--k-color-surface));
+}
+
+.rvios-service-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.rvios-service-row h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.rvios-service-row__arrow {
+  font-size: 1.25rem;
+  color: var(--k-color-primary);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rvios-service-item:hover .rvios-service-row__arrow {
+  transform: translate(-3px, -3px);
+}
+
+.rvios-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rvios-product-grid h3 {
+  font-size: 1.55rem;
+  margin: 1rem 0 0.45rem;
+}
+
+.rvios-product-grid p {
+  font-size: 0.96rem;
+  margin: 0 0 1.15rem;
+}
+
+.rvios-product-grid a {
+  color: var(--k-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rvios-product-grid a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rvios-product-mark {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.9rem;
+  background: var(--k-color-primary);
+  color: var(--k-color-surface);
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.rvios-product-mark--dark {
+  background: var(--k-color-text);
+  color: var(--k-color-surface);
+}
+
+.rvios-process-timeline {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.rvios-process-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  text-align: start;
+  padding: 0.95rem 0.75rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: var(--k-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.rvios-process-step:hover {
+  background: color-mix(in srgb, var(--k-color-secondary) 45%, transparent);
+}
+
+.rvios-process-step__rail {
+  display: block;
+  height: 3px;
+  width: 100%;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: var(--k-color-border);
+  transition: background-color 220ms ease;
+}
+
+.rvios-process-step.is-done .rvios-process-step__rail {
+  background: var(--k-color-primary);
+}
+
+.rvios-process-step.is-current {
+  background: var(--k-color-surface);
+  border-color: color-mix(in srgb, var(--k-color-primary) 26%, var(--k-color-border));
+  box-shadow: var(--k-shadow-sm);
+}
+
+.rvios-process-step__num {
+  font-family: var(--k-font-mono);
+  font-size: 0.82rem;
+  color: var(--k-color-primary);
+  font-weight: 700;
+}
+
+.rvios-process-step h3 {
+  margin: 0.25rem 0 0.15rem;
+  font-size: 1.05rem;
+}
+
+.rvios-process-step p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--k-color-text-muted);
+  line-height: 1.6;
+}
+
+.rvios-testimonial {
+  margin: 0;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--k-color-border);
+  background: var(--k-color-surface);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-sm);
+}
+
+.rvios-testimonial blockquote {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.rvios-testimonial figcaption {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--k-color-border);
+}
+
+.rvios-testimonial__author {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.rvios-testimonial figcaption span {
+  font-size: 0.9rem;
+  color: var(--k-color-text-muted);
+}
+
+.rvios-testimonial figcaption a {
+  color: var(--k-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rvios-testimonial figcaption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rvios-whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 46px;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1ea35f, #167c48);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(22 124 72 / 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.rvios-whatsapp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(22 124 72 / 0.36);
+}
+
+.rvios-whatsapp-cta__icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid rgb(255 255 255 / 0.38);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.rvios-whatsapp-cta__arrow {
+  transition: transform 180ms ease;
+}
+
+.rvios-whatsapp-cta:hover .rvios-whatsapp-cta__arrow {
+  transform: translate(-2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   14. Responsive & Reduced Motion
+   -------------------------------------------------------------------------- */
+@container (max-width: 580px) {
+  .rvios-hero,
+  .rvios-product-showcase,
+  .rvios-service-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvios-service-rail__detail {
+    padding: 1rem 0;
+  }
+  .rvios-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .rvios-hero,
+  .rvios-product-showcase,
+  .rvios-service-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvios-service-rail__detail {
+    padding: 1.15rem 0;
+  }
+  .rvios-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvios-hero h1 {
+    font-size: clamp(1.55rem, 6.5vw, 2.6rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .kayan-adaptive-navigation--auto {
+    width: 100%;
+    justify-content: space-around;
+  }
+  .kayan-adaptive-navigation--auto button span:last-child {
+    font-size: var(--k-font-size-xs);
+  }
+  .kayan-sheet--start,
+  .kayan-sheet--end {
+    width: 100%;
+    margin: 0 auto auto;
+    min-height: 55vh;
+  }
+  .kayan-sheet--bottom {
+    min-height: 40vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kayan-button,
+  .kayan-card,
+  .kayan-field input,
+  .kayan-reveal,
+  .kayan-press,
+  .kayan-stagger__item,
+  .kayan-adaptive-navigation__indicator,
+  .kayan-swipe-confirm__fill,
+  .kayan-swipe-confirm__thumb,
+  .kayan-tilt__surface {
+    transition: none;
+  }
+
+  .kayan-reveal,
+  .kayan-stagger__item {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .kayan-button:hover:not(:disabled),
+  .kayan-card--interactive:hover,
+  .kayan-press:hover:not(.is-disabled),
+  .kayan-tilt__surface {
+    transform: none;
+  }
+
+  .kayan-spinner-svg,
+  .kayan-state-svg--spin,
+  .kayan-skeleton,
+  .kayan-animated-border,
+  .kayan-gradient__sweep,
+  .kayan-mesh__orb,
+  .rvios-signal-orb__ring,
+  .kayan-sheet,
+  .kayan-sheet__backdrop {
+    animation: none;
+  }
+}

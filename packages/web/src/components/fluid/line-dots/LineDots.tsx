@@ -1,7 +1,7 @@
 "use client";
 
 import { useSpring } from "@kayan-ui/fluid-motion/react";
-import { type CSSProperties, type KeyboardEvent, type RefObject, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, type MutableRefObject, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { linePath, pointsOf } from "./line";
 import styles from "./LineDots.module.css";
 
@@ -26,13 +26,14 @@ function Dot({
 }: {
   i: number;
   value: number;
-  live: RefObject<number[]>;
+  live: MutableRefObject<number[]>;
   paint(): void;
   dot: (el: SVGCircleElement | null) => void;
 }) {
   useSpring(
     { v: value },
     ({ v }) => {
+      if (!live.current) return;
       live.current[i] = v;
       paint();
     },

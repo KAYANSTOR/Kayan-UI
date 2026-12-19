@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "npm run dev --workspace @kayan-ui/web-showcase",
     "build": "npm run build --workspace @kayan-ui/web-showcase",
-    "preview": "npm run preview --workspace @kayan-ui/web-showcase"
+    "preview": "npm run preview --workspace @kayan-ui/web-showcase",
+    "typecheck": "npm run typecheck --workspace @kayan-ui/web-showcase",
+    "lint": "npm run lint --workspace @kayan-ui/web-showcase",
+    "test:web": "npx --yes tsx --test showcase/web/src/catalog/catalogUtils.test.ts showcase/web/src/registry/webRegistry.test.ts"
   },
   "engines": {
     "node": ">=20"
@@ -23,5 +26,16 @@
       "glob": "^15.0.0",
       "minimatch": "^11.1.1"
     }
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-auto-height": "^8.6.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-class-names": "^8.6.0",
+    "embla-carousel-fade": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "three": "^0.187.0"
   }
 }

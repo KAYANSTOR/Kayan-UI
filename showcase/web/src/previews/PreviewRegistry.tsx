@@ -4,6 +4,8 @@ import { MOTION_EFFECTS_PREVIEW_IDS, MotionEffectsPreview } from './MotionEffect
 import { RVIOS_PREVIEW_IDS, RviosPreview } from './RviosPreviews';
 import { FLUID_PREVIEW_IDS, FluidPreview } from './FluidPreviews';
 import type { LabValues } from '../catalog/componentMeta';
+import { WEB_REGISTRY, type ResolvedWebEntry } from '../registry/webRegistry';
+import { buildItemHash } from '../routing/router';
 
 export const BOUND_PREVIEW_IDS = new Set<string>([
   ...CORE_PREVIEW_IDS,
@@ -13,7 +15,8 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 ]);
 
 export function hasRealPreview(id: string): boolean {
-  return BOUND_PREVIEW_IDS.has(id);
+  const entry = WEB_REGISTRY.byId.get(id);
+  return entry ? entry.previewStatus === 'live' : false;
 }
 
 class PreviewBoundary extends React.Component<
@@ -37,7 +40,7 @@ class PreviewBoundary extends React.Component<
       return (
         <div className="preview-unavailable" role="status">
           <strong>تعذّر تشغيل هذه المعاينة</strong>
-          <small>المكوّن نفسه متاح من رابط المصدر في الكتالوج.</small>
+          <small>المكوّن متاح للفحص من رابط المصدر في الكتالوج.</small>
         </div>
       );
     }
@@ -46,29 +49,63 @@ class PreviewBoundary extends React.Component<
 }
 
 export interface ComponentPreviewProps {
+  entry?: ResolvedWebEntry;
   id: string;
   mode?: 'card' | 'lab';
   lab?: LabValues;
   replayKey?: number;
 }
 
+/**
+ * Single unified entry point for all live web previews.
+ * Never duplicates a live component across alias IDs; honestly classifies
+ * re-exports and unimplemented catalog records.
+ */
 export function ComponentPreview({
+  entry,
   id,
   mode = 'card',
   lab,
   replayKey = 0,
 }: ComponentPreviewProps) {
-  if (!hasRealPreview(id)) {
+  const resolved = entry ?? WEB_REGISTRY.byId.get(id);
+
+  if (!resolved || resolved.previewStatus === 'registered-no-preview') {
     return (
-      <div className="preview-unavailable" role="status">
-        <strong>المعاينة غير متوفرة</strong>
-        <small>لم يُربط تنفيذ React حي لهذا السجل بعد.</small>
+      <div className="preview-unavailable" role="status" data-preview-state="registered-no-preview">
+        <strong>مسجل بلا معاينة</strong>
+        <small>هذا السجل موجود في كتالوج الويب دون قطعة React منفّذة ومربوطة حاليًا.</small>
+      </div>
+    );
+  }
+
+  if (resolved.previewStatus === 'alias-reexport') {
+    const canonicalEntry = resolved.canonicalId
+      ? WEB_REGISTRY.byId.get(resolved.canonicalId)
+      : undefined;
+    return (
+      <div className="preview-unavailable" role="status" data-preview-state="alias-reexport">
+        <strong>مسجل بلا معاينة مستقلة</strong>
+        <small>
+          إعادة تصدير من <code>packages/web/src/rvios.ts</code> تشير إلى التنفيذ الأصلي{' '}
+          <code>{resolved.canonicalId}</code> — لا تُكرَّر المعاينة الحية عبر معرّفين.
+        </small>
+        {resolved.canonicalId && (
+          <a
+            href={buildItemHash(resolved.canonicalId)}
+            className="preview-canonical-link"
+          >
+            افتح المعاينة الحية الأصلية ({canonicalEntry?.meta.titleAr ?? resolved.canonicalId})
+          </a>
+        )}
       </div>
     );
   }
 
   let content: React.ReactNode = null;
-  if (CORE_PREVIEW_IDS.has(id)) {
+  if (resolved.extensionRender) {
+    content = resolved.extensionRender({ mode, lab, replayKey });
+  } else if (CORE_PREVIEW_IDS.has(id)) {
     content = <CorePreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
   } else if (MOTION_EFFECTS_PREVIEW_IDS.has(id)) {
     content = <MotionEffectsPreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
@@ -76,6 +113,13 @@ export function ComponentPreview({
     content = <RviosPreview id={id} mode={mode} lab={lab} />;
   } else if (FLUID_PREVIEW_IDS.has(id)) {
     content = <FluidPreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
+  } else {
+    return (
+      <div className="preview-unavailable" role="status" data-preview-state="registered-no-preview">
+        <strong>مسجل بلا معاينة</strong>
+        <small>لم يُربط تطبيق React حي لهذا المعرّف.</small>
+      </div>
+    );
   }
 
   return <PreviewBoundary id={id}>{content}</PreviewBoundary>;
