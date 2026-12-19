@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-19",
+  "scope": "initial-read-only-audit",
+  "sources": [
+    {
+      "id": "kayan-flutter-uiux",
+      "repository": "https://github.com/KAYANSTOR/kayan-flutter-uiux",
+      "commit": "5513952f3471ea50dd4f98b58699a65532d4fd72",
+      "last_commit_at": "2026-12-06T07:56:51+03:00",
+      "file_count_observed": 25198,
+      "notes": "Private Flutter reference repository; read-only audit."
+    },
+    {
+      "id": "kayan-web-uiux",
+      "repository": "https://github.com/KAYANSTOR/kayan-web-uiux",
+      "commit": "a189dc02d22b2297bf470bd297a5a9a830eafef3",
+      "last_commit_at": "2026-12-06T05:16:51+00:00",
+      "file_count_observed": 2539,
+      "notes": "Private Web UI/UX reference repository; read-only audit."
+    }
+  ],
+  "summary": {
+    "source_units": 19,
+    "move_now": 0,
+    "merge_after_review": 9,
+    "rebuild": 5,
+    "archive_reference_only": 4,
+    "do_not_migrate": 1,
+    "component_candidates": 46,
+    "flutter_packages": 5,
+    "flutter_skills_observed": 80,
+    "web_vendor_packages": 2
+  },
+  "units": [
+    {
+      "id": "flutter-design-tokens",
+      "source": "kayan-flutter-uiux",
+      "source_path": "design_tokens/tokens.json",
+      "kind": "tokens",
+      "classification": "design-foundation",
+      "decision": "merge-after-review",
+      "target": "tokens/source/tokens.json",
+      "reason": "يحتوي أساس spacing وradius وmotion وbrand وtouch target، لكنه يحتاج توحيدًا مع Web وإضافة semantic themes.",
+      "follow_up": "توسيع schema ثم توليد CSS وDart من مصدر واحد."
+    },
+    {
+      "id": "web-theme-tokens",
+      "source": "kayan-web-uiux",
+      "source_path": "src/tokens/theme.css",
+      "kind": "tokens",
+      "classification": "design-foundation",
+      "decision": "merge-after-review",
+      "target": "tokens/source/tokens.json",
+      "reason": "يحتوي ألوانًا وظلالًا ومسافات وحركة وreduced-motion، لكنه يبدأ بثيم داكن واحد.",
+      "follow_up": "دمج القيم المتوافقة وإنشاء light/dark وbrand tokens دون نسخ CSS كمصدر حقيقة."
+    },
+    {
+      "id": "flutter-kayan-ui",
+      "source": "kayan-flutter-uiux",
+      "source_path": "packages/kayan_ui",
+      "kind": "platform-package",
+      "classification": "flutter-components",
+      "decision": "merge-after-review",
+      "target": "packages/flutter/kayan_ui",
+      "reason": "حزمة تنفيذية فعلية تحتوي KayanTokens وTheme ومكونات أساسية.",
+      "components": ["KayanButton", "KayanAsyncButton", "KayanCard", "KayanField", "KayanStatePanel", "KayanAdaptiveNavigation", "KayanSheet", "KayanSkeleton", "KayanMetricCard", "KayanSwipeConfirm", "KayanAdaptiveGrid"],
+      "quality": {"lib_dart_files": 2, "test_dart_files": 3},
+      "follow_up": "نقل بعد ربطها بالـ tokens المركزي وإضافة catalog records ومعرض."
+    },
+    {
+      "id": "flutter-kayan-motion",
+      "source": "kayan-flutter-uiux",
+      "source_path": "packages/kayan_motion",
+      "kind": "platform-package",
+      "classification": "motion",
+      "decision": "merge-after-review",
+      "target": "packages/flutter/kayan_motion",
+      "components": ["KayanMotion", "KayanPress", "KayanReveal", "kayanRoute", "KayanSpringValue", "KayanMorph", "KayanStagger", "KayanMagnetic", "KayanLottieAsset", "KayanRiveAsset"],
+      "quality": {"lib_dart_files": 4, "test_dart_files": 3},
+      "follow_up": "مراجعة reduced motion والأداء ثم ربط الحركات بتوكنز الحركة."
+    },
+    {
+      "id": "flutter-kayan-effects",
+      "source": "kayan-flutter-uiux",
+      "source_path": "packages/kayan_effects",
+      "kind": "platform-package",
+      "classification": "effects",
+      "decision": "merge-after-review",
+      "target": "packages/flutter/kayan_effects",
+      "components": ["KayanGlass", "KayanGlow", "KayanGradient", "KayanParticles", "KayanMesh", "KayanPerspective", "KayanAnimatedBorder", "KayanLiquidGlassLayer", "KayanLiquidGlassSurface", "KayanInteractiveTilt"],
+      "quality": {"lib_dart_files": 4, "test_dart_files": 4},
+      "follow_up": "فصل effects الاختيارية عن primitives، والتحقق من GPU fallback والتراخيص."
+    },
+    {
+      "id": "flutter-kayan-icons",
+      "source": "kayan-flutter-uiux",
+      "source_path": "packages/kayan_icons",
+      "kind": "platform-package",
+      "classification": "icons",
+      "decision": "merge-after-review",
+      "target": "packages/flutter/kayan_icons",
+      "quality": {"lib_dart_files": 1, "test_dart_files": 1},
+      "follow_up": "تحديد مصدر الأيقونات وترخيصها وإنشاء فهرس glyphs."
+    },
+    {
+      "id": "flutter-kayan-ai-ui",
+      "source": "kayan-flutter-uiux",
+      "source_path": "packages/kayan_ai_ui",
+      "kind": "platform-package",
+      "classification": "ai-components",
+      "decision": "merge-after-review",
+      "target": "packages/flutter/kayan_ai_ui",
+      "components": ["KayanAgentOrb", "KayanStreamingText", "KayanToolCard", "KayanFloatingAssistant", "KayanWaveform", "KayanAgentActivity", "KayanStreamingMarkdown", "KayanChatComposer", "KayanVoiceControls", "KayanVoiceRecorder"],
+      "quality": {"lib_dart_files": 6, "test_dart_files": 5},
+      "follow_up": "إبقاؤها طبقة اختيارية لا تدخل الحزمة الأساسية تلقائيًا."
+    },
+    {
+      "id": "flutter-showcase",
+      "source": "kayan-flutter-uiux",
+      "source_path": "apps/showcase",
+      "kind": "showcase",
+      "classification": "documentation-demo",
+      "decision": "merge-after-review",
+      "target": "showcase/flutter",
+      "reason": "يحتوي معاينات تفاعلية للمكونات والتأثيرات وواجهات AI.",
+      "follow_up": "نقله بعد إعادة ربطه بالحزم الجديدة والمعرض المركزي."
+    },
+    {
+      "id": "flutter-skills",
+      "source": "kayan-flutter-uiux",
+      "source_path": "skills/flutter",
+      "kind": "agent-skills",
+      "classification": "agent-knowledge",
+      "decision": "do-not-migrate",
+      "target": "external-kayan-skill-reference",
+      "reason": "تظل مهارات الوكيل خارج Kayan-UI حسب طلب المستخدم. لا يتم نسخها أو تعديلها هنا.",
+      "follow_up": "يمكن تسجيل رابط مرجعي فقط لاحقًا دون نقل المحتوى."
+    },
+    {
+      "id": "flutter-upstream",
+      "source": "kayan-flutter-uiux",
+      "source_path": "upstream",
+      "kind": "vendor-archive",
+      "classification": "reference-archive",
+      "decision": "archive-reference-only",
+      "target": "none",
+      "reason": "لقطات مصادر كبيرة وتراخيص مختلفة؛ لا تنقل إلى مكتبة التنفيذ.",
+      "follow_up": "يُرجع إليها عنصرًا عنصرًا فقط بعد فحص الترخيص."
+    },
+    {
+      "id": "flutter-catalogs-reports",
+      "source": "kayan-flutter-uiux",
+      "source_path": "catalogs, reports, docs",
+      "kind": "documentation-catalog",
+      "classification": "catalog-reference",
+      "decision": "merge-after-review",
+      "target": "docs and catalog",
+      "reason": "تحتوي فهارس ومراجعات وتراخيص مهمة لقرارات النقل.",
+      "follow_up": "تحويل ما يلزم إلى records مركزية بدل نسخ التقارير كاملة."
+    },
+    {
+      "id": "web-catalog",
+      "source": "kayan-web-uiux",
+      "source_path": "CATALOG.md,data/catalog.json,categories",
+      "kind": "catalog",
+      "classification": "catalog-reference",
+      "decision": "merge-after-review",
+      "target": "catalog/*.json",
+      "reason": "يحتوي توصيات React والأيقونات والحركة والرسوم والاختبار والوصولية.",
+      "follow_up": "تحويل الخيارات إلى سجلات dependency/source مع قرار افتراضي واحد لكل مجال."
+    },
+    {
+      "id": "web-theme-and-base",
+      "source": "kayan-web-uiux",
+      "source_path": "src/tokens,src/styles",
+      "kind": "styles",
+      "classification": "web-foundation",
+      "decision": "rebuild",
+      "target": "packages/web/src and generated tokens",
+      "reason": "القيم مفيدة لكن المخرجات الحالية مثال CSS وليست مكتبة React كاملة.",
+      "follow_up": "إعادة بناء طبقة Web من tokens لا نسخ ملفات CSS حرفيًا."
+    },
+    {
+      "id": "web-vanilla-examples",
+      "source": "kayan-web-uiux",
+      "source_path": "examples/vanilla",
+      "kind": "examples",
+      "classification": "documentation-demo",
+      "decision": "merge-after-review",
+      "target": "examples/react-app and showcase/web",
+      "reason": "أمثلة أصلية مفيدة لتحويلها إلى أمثلة React أو مرجع سلوك.",
+      "follow_up": "تحديد ما هو قابل لإعادة الاستخدام وما هو demo فقط."
+    },
+    {
+      "id": "web-react-3d-vendor",
+      "source": "kayan-web-uiux",
+      "source_path": "vendor/reactjs18-3d-portfolio",
+      "kind": "vendor-archive",
+      "classification": "reference-archive",
+      "decision": "archive-reference-only",
+      "target": "none",
+      "reason": "مشروع كامل طرف ثالث، وليس مكتبة Kayan.",
+      "follow_up": "استخراج patterns محددة فقط بعد فحص الترخيص والإسناد."
+    },
+    {
+      "id": "web-smoothui-vendor",
+      "source": "kayan-web-uiux",
+      "source_path": "vendor/smoothui",
+      "kind": "vendor-archive",
+      "classification": "reference-archive",
+      "decision": "archive-reference-only",
+      "target": "none",
+      "reason": "Vendor كبير يحتوي مكونات وskills؛ لا يُنسخ كاملًا إلى حزمة Kayan.",
+      "follow_up": "اختيار مكونات محددة فقط وإعادة بنائها أو نقلها مع attribution."
+    },
+    {
+      "id": "web-motion-docs",
+      "source": "kayan-web-uiux",
+      "source_path": "docs/motion-interactions,docs/motion.md",
+      "kind": "guidelines",
+      "classification": "motion",
+      "decision": "merge-after-review",
+      "target": "docs and catalog",
+      "reason": "تحتوي قواعد الحركة وreduced motion و3D وparallax والحالات التفاعلية.",
+      "follow_up": "تحويلها إلى قواعد قبول للمكونات وصفحات معرض."
+    },
+    {
+      "id": "web-license-and-source-audits",
+      "source": "kayan-web-uiux",
+      "source_path": "licenses,docs/source-audits,scripts/check-licenses.mjs",
+      "kind": "governance",
+      "classification": "provenance-license",
+      "decision": "merge-after-review",
+      "target": "catalog/sources.json and tools/check-licenses",
+      "reason": "ضرورية لتوثيق المصادر وعدم إدخال أصول أو كود غير مرخص.",
+      "follow_up": "إعادة صياغة الأداة لتعمل على بنية Kayan-UI الجديدة."
+    },
+    {
+      "id": "web-package-dependencies",
+      "source": "kayan-web-uiux",
+      "source_path": "package.json",
+      "kind": "dependencies",
+      "classification": "tooling-reference",
+      "decision": "rebuild",
+      "target": "packages/web/package.json and root workspace",
+      "reason": "القائمة واسعة ومناسبة للكتالوج، لكنها ليست كلها dependencies يجب تثبيتها في المكتبة.",
+      "follow_up": "اعتماد أقل مجموعة لازمة: React, Storybook, testing, accessibility ثم إضافة الباقي عند الحاجة."
+    }
+  ]
+}

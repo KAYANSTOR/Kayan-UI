@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "rules": {
+    "canonical_id": "lowercase-kebab-case",
+    "one_component_one_id": true,
+    "platform_variants_are_not_duplicates": true,
+    "vendor_code_is_not_a_kayan_component_until_reviewed": true
+  },
+  "categories": [
+    {
+      "id": "foundations",
+      "name_ar": "الأساسات",
+      "includes": ["tokens", "colors", "typography", "spacing", "radius", "shadows", "breakpoints", "themes"]
+    },
+    {
+      "id": "primitives",
+      "name_ar": "العناصر الأولية",
+      "includes": ["button", "icon-button", "text", "badge", "avatar", "divider", "spinner"]
+    },
+    {
+      "id": "forms",
+      "name_ar": "النماذج والإدخال",
+      "includes": ["input", "select", "checkbox", "radio", "switch", "slider", "date-picker", "form-validation"]
+    },
+    {
+      "id": "feedback",
+      "name_ar": "التغذية الراجعة",
+      "includes": ["alert", "toast", "snackbar", "progress", "skeleton", "empty-state", "error-state", "success-state"]
+    },
+    {
+      "id": "navigation",
+      "name_ar": "التنقل",
+      "includes": ["navbar", "sidebar", "tabs", "breadcrumbs", "pagination", "bottom-navigation", "command-palette"]
+    },
+    {
+      "id": "overlay",
+      "name_ar": "الطبقات والنوافذ",
+      "includes": ["modal", "dialog", "sheet", "popover", "tooltip", "context-menu", "drawer"]
+    },
+    {
+      "id": "data-display",
+      "name_ar": "عرض البيانات",
+      "includes": ["card", "table", "data-grid", "list", "metric-card", "chart", "timeline", "calendar"]
+    },
+    {
+      "id": "layout",
+      "name_ar": "التخطيط",
+      "includes": ["container", "grid", "stack", "adaptive-grid", "dashboard-layout", "split-view"]
+    },
+    {
+      "id": "motion",
+      "name_ar": "الحركة والتفاعلات",
+      "includes": ["transition", "reveal", "spring", "morph", "stagger", "gesture", "route-transition", "micro-interaction"]
+    },
+    {
+      "id": "effects",
+      "name_ar": "التأثيرات البصرية",
+      "includes": ["glass", "glow", "gradient", "particles", "mesh", "tilt", "magnetic", "shader", "3d"]
+    },
+    {
+      "id": "media-assets",
+      "name_ar": "الوسائط والأصول",
+      "includes": ["icons", "logos", "fonts", "illustrations", "lottie", "rive", "sounds", "images"]
+    },
+    {
+      "id": "ai-ui",
+      "name_ar": "واجهات الذكاء الاصطناعي",
+      "includes": ["agent-orb", "tool-card", "streaming-text", "chat-composer", "voice-controls", "activity"]
+    },
+    {
+      "id": "patterns",
+      "name_ar": "الأنماط والتدفقات",
+      "includes": ["auth", "onboarding", "settings", "checkout", "dashboard", "empty-product", "ai-chat"]
+    },
+    {
+      "id": "templates",
+      "name_ar": "القوالب",
+      "includes": ["marketing-page", "admin-dashboard", "mobile-shell", "profile", "detail-page"]
+    }
+  ]
+}

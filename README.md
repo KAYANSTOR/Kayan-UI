@@ -34,4 +34,4 @@
 
 المرحلة الحالية هي تأسيس الهيكل فقط. لم يتم نقل أي مكون من المستودعات القديمة بعد.
 
-راجع [الخطة التنفيذية](./docs/EXECUTION_PLAN_AR.md) و[المعمارية](./docs/ARCHITECTURE_AR.md) قبل إضافة أي محتوى.
+راجع [الخطة التنفيذية](./docs/EXECUTION_PLAN_AR.md)، و[المعمارية](./docs/ARCHITECTURE_AR.md)، و[تقرير جرد المستودعين](./docs/MIGRATION_INVENTORY_AR.md) قبل إضافة أي محتوى.
