@@ -78,3 +78,4 @@ class KayanStreamingMarkdown extends StatelessWidget {
 }
 export 'markdown_integration.dart' show KayanStreamingMarkdownView;
 export 'audio_integration.dart' show KayanAudioInput, KayanDeviceAudioInput, KayanVoiceSession;
+export 'voice_recorder.dart' show KayanVoiceRecorder;

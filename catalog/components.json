@@ -1472,6 +1472,76 @@
         "license": "Kayan proprietary plus dependency-specific licenses",
         "attribution_required": true
       }
+    },
+    {
+      "id": "particles",
+      "name": "Kayan Particles",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "active",
+        "reduced-motion"
+      ],
+      "variants": [
+        "host-controlled"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/particles.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "voice-recorder",
+      "name": "Kayan Voice Recorder",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "idle",
+        "active",
+        "reduced-motion"
+      ],
+      "variants": [
+        "host-controlled"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/voice_recorder.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     }
   ]
 }
