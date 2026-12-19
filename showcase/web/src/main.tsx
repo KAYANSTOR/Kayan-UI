@@ -4,9 +4,6 @@ import catalog from '../../../catalog/components.json';
 import {
   KayanAdaptiveGrid, KayanButton, KayanCard, KayanField, KayanMetricCard,
   KayanSkeleton, KayanStatePanel, KayanSwipeConfirm,
-  AreaMorph, CopyMorph, DotGrid, DonutMorph, IconMorph, LineDots,
-  MorphButton, MorphLoader, PillTabs, ProgressRing, SegmentedPicker,
-  SpringBars, SpringButton, SpringSwitch, StatCounter, TextReveal, WordCycle,
 } from '../../../packages/web/src';
 import '../../../tokens/generated/kayan.css';
 import '../../../packages/web/src/styles.css';
@@ -26,23 +23,6 @@ function Preview({ id }: { id: string }) {
   if (id === 'skeleton') return <KayanSkeleton variant="card" />;
   if (id === 'swipe-confirm') return <KayanSwipeConfirm />;
   if (id === 'adaptive-grid') return <KayanAdaptiveGrid><KayanCard>واحد</KayanCard><KayanCard>اثنان</KayanCard></KayanAdaptiveGrid>;
-  if (id === 'fluid-area-morph') return <AreaMorph label="الزيارات" values={[20, 34, 28, 52, 46, 70]} max={100} labels={['يناير', 'مارس', 'مايو']} />;
-  if (id === 'fluid-copy-morph') return <CopyMorph text="npm i @kayan-ui/fluid-motion" />;
-  if (id === 'fluid-dot-grid') return <DotGrid label="النشاط" values={[2, 4, 1, 5, 3, 4, 5, 2, 1, 4, 3, 5]} summary="نشاط آخر ١٢ يومًا" />;
-  if (id === 'fluid-donut-morph') return <DonutMorph label="الزيارات" parts={[{ label: 'مباشر', value: 420 }, { label: 'بحث', value: 260 }, { label: 'إحالة', value: 180 }]} />;
-  if (id === 'fluid-icon-morph') return <IconMorph on={false} off="M12 5v14M5 12h14" onIcon="M5 5l14 14M19 5L5 19" label="تبديل القائمة" />;
-  if (id === 'fluid-line-dots') return <LineDots label="الخط الزمني" values={[18, 30, 24, 48, 42, 64]} />;
-  if (id === 'fluid-morph-button') return <MorphButton>ابدأ الآن</MorphButton>;
-  if (id === 'fluid-morph-loader') return <MorphLoader label="جارٍ التحميل" />;
-  if (id === 'fluid-pill-tabs') return <PillTabs tabs={[{ id: 'all', label: 'الكل' }, { id: 'new', label: 'جديد' }]} value="all" onChange={() => undefined} />;
-  if (id === 'fluid-progress-ring') return <ProgressRing value={72} label="التقدم" />;
-  if (id === 'fluid-segmented-picker') return <SegmentedPicker options={[{ id: 'day', label: 'يوم' }, { id: 'week', label: 'أسبوع' }, { id: 'month', label: 'شهر' }]} value="week" onChange={() => undefined} />;
-  if (id === 'fluid-spring-bars') return <SpringBars values={[35, 62, 48, 82, 58]} />;
-  if (id === 'fluid-spring-button') return <SpringButton>تفاعل</SpringButton>;
-  if (id === 'fluid-spring-switch') return <SpringSwitch checked={false} onChange={() => undefined} label="الإشعارات" />;
-  if (id === 'fluid-stat-counter') return <StatCounter value={12480} label="عملية مكتملة" />;
-  if (id === 'fluid-text-reveal') return <TextReveal text="حركة هادئة، أثر واضح" />;
-  if (id === 'fluid-word-cycle') return <WordCycle words={['مرن', 'سريع', 'واضح']} />;
   if (id === 'adaptive-navigation') return <KayanButton variant="outline">تنقل متكيف</KayanButton>;
   if (id === 'sheet') return <KayanButton variant="secondary">فتح اللوحة</KayanButton>;
   return <div className="generic-preview"><span className="generic-orbit" /><span>{fluidIds.has(id) ? 'Fluid Motion' : 'Kayan UI'}</span></div>;
