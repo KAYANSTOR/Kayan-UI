@@ -110,7 +110,7 @@ export function SplashChoice({
             </span>
           </span>
         </Heading>
-        <div className={styles.picker} inert={!risen}>
+        <div className={styles.picker} inert={!risen ? "" : undefined}>
           <SegmentedPicker
             label={label}
             value={chosen ?? ""}

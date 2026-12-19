@@ -107,7 +107,7 @@ export function SplashShapes({
             />
           </span>
         </Heading>
-        <div className={styles.action} inert={stage !== "action"}>
+        <div className={styles.action} inert={stage !== "action" ? "" : undefined}>
           {children ?? (action ? <SpringButton onClick={onAction}>{action}</SpringButton> : null)}
         </div>
       </div>

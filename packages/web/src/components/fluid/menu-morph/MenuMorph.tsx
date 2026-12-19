@@ -93,7 +93,7 @@ export function MenuMorph({ open, onOpenChange, items, title, label = "Menu", si
             {title}
           </p>
         )}
-        <ul id={id} className={styles.items} inert={!open}>
+        <ul id={id} className={styles.items} inert={!open ? "" : undefined}>
           {items.map((item, i) => (
             <li
               key={item.label}

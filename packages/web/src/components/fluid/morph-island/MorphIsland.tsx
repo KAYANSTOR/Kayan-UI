@@ -57,10 +57,10 @@ export function MorphIsland({ label, closeLabel = "Close", children, width = 300
         if (e.key === "Escape") set(false);
       }}
     >
-      <button ref={trigger} type="button" aria-expanded={open} className={styles.trigger} inert={open} onClick={() => set(true)}>
+      <button ref={trigger} type="button" aria-expanded={open} className={styles.trigger} inert={open ? "" : undefined} onClick={() => set(true)}>
         {label}
       </button>
-      <div className={styles.panel} inert={!open} style={{ width: `min(${width}px, 100cqi)` }}>
+      <div className={styles.panel} inert={!open ? "" : undefined} style={{ width: `min(${width}px, 100cqi)` }}>
         <div className={styles.content}>{children}</div>
         <button ref={close} type="button" className={styles.close} onClick={() => set(false)}>
           {closeLabel}
