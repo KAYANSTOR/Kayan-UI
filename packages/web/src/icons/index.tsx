@@ -1,0 +1,4 @@
+import React from 'react';
+export type KayanIconName='arrow-up-right'|'check'|'spark'|'menu'|'close'|'chart'|'store'|'layers';
+const paths:Record<KayanIconName,string>={'arrow-up-right':'M5 19 19 5M8 5h11v11','check':'m5 12 4 4L19 6','spark':'m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8Z','menu':'M4 7h16M4 12h16M4 17h16','close':'M6 6l12 12M18 6 6 18','chart':'M5 19V9m7 10V5m7 14v-7','store':'M4 10h16v10H4zM3 10l2-6h14l2 6M8 14h8','layers':'m12 3 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4m-16 5 8 4 8-4'};
+export function KayanIcon({name,size=20,label}:{name:KayanIconName;size?:number;label?:string}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role={label?'img':undefined} aria-label={label} aria-hidden={label?undefined:true}><path d={paths[name]}/></svg>}

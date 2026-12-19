@@ -1,0 +1,4 @@
+import React from 'react';
+export function KayanReveal({children,className='',delay=0}: {children:React.ReactNode; className?:string; delay?:number}) { return <div className={`kayan-reveal ${className}`} style={{'--k-reveal-delay':`${delay}ms`} as React.CSSProperties}>{children}</div>; }
+export function KayanPress({children,className='',disabled=false}: {children:React.ReactNode; className?:string; disabled?:boolean}) { return <div className={`kayan-press ${disabled?'is-disabled':''} ${className}`}>{children}</div>; }
+export function KayanStagger({children,className=''}: {children:React.ReactNode; className?:string}) { return <div className={`kayan-stagger ${className}`}>{React.Children.map(children,(child,i)=><div style={{'--k-stagger-index':i} as React.CSSProperties}>{child}</div>)}</div>; }
