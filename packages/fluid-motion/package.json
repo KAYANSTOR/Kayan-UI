@@ -1,0 +1,21 @@
+{
+  "name": "@kayan-ui/fluid-motion",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kayan motion engine adapted from Fluid UI under the MIT license.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx",
+    "./theme.css": "./theme.css"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

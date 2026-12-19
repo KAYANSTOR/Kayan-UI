@@ -2190,6 +2190,1158 @@
         "license": "Unknown/Proprietary reference",
         "attribution_required": true
       }
+    },
+    {
+      "id": "fluid-shape-morph",
+      "name": "Kayan Shape Morph",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/shape-morph"
+      },
+      "showcase": "showcase/components/fluid/shape-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-icon-morph",
+      "name": "Kayan Icon Morph",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/icon-morph"
+      },
+      "showcase": "showcase/components/fluid/icon-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-menu-morph",
+      "name": "Kayan Menu Morph",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/menu-morph"
+      },
+      "showcase": "showcase/components/fluid/menu-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-morph-dialog",
+      "name": "Kayan Morph Dialog",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/morph-dialog"
+      },
+      "showcase": "showcase/components/fluid/morph-dialog",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-morph-button",
+      "name": "Kayan Morph Button",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/morph-button"
+      },
+      "showcase": "showcase/components/fluid/morph-button",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-copy-morph",
+      "name": "Kayan Copy Morph",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/copy-morph"
+      },
+      "showcase": "showcase/components/fluid/copy-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-morph-loader",
+      "name": "Kayan Morph Loader",
+      "kind": "component",
+      "category": "metamorph",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/morph-loader"
+      },
+      "showcase": "showcase/components/fluid/morph-loader",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-pet",
+      "name": "Kayan Pet",
+      "kind": "component",
+      "category": "characters",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/pet"
+      },
+      "showcase": "showcase/components/fluid/pet",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-bot",
+      "name": "Kayan Bot",
+      "kind": "component",
+      "category": "characters",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/bot"
+      },
+      "showcase": "showcase/components/fluid/bot",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-mascot",
+      "name": "Kayan Mascot",
+      "kind": "component",
+      "category": "characters",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/mascot"
+      },
+      "showcase": "showcase/components/fluid/mascot",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-segmented-picker",
+      "name": "Kayan Segmented Picker",
+      "kind": "component",
+      "category": "controls",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/segmented-picker"
+      },
+      "showcase": "showcase/components/fluid/segmented-picker",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-pill-tabs",
+      "name": "Kayan Pill Tabs",
+      "kind": "component",
+      "category": "controls",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/pill-tabs"
+      },
+      "showcase": "showcase/components/fluid/pill-tabs",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-spring-switch",
+      "name": "Kayan Spring Switch",
+      "kind": "component",
+      "category": "controls",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/spring-switch"
+      },
+      "showcase": "showcase/components/fluid/spring-switch",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-spring-button",
+      "name": "Kayan Spring Button",
+      "kind": "component",
+      "category": "controls",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/spring-button"
+      },
+      "showcase": "showcase/components/fluid/spring-button",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-morph-island",
+      "name": "Kayan Morph Island",
+      "kind": "component",
+      "category": "controls",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/morph-island"
+      },
+      "showcase": "showcase/components/fluid/morph-island",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-stat-counter",
+      "name": "Kayan Stat Counter",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/stat-counter"
+      },
+      "showcase": "showcase/components/fluid/stat-counter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-spring-bars",
+      "name": "Kayan Spring Bars",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/spring-bars"
+      },
+      "showcase": "showcase/components/fluid/spring-bars",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-area-morph",
+      "name": "Kayan Area Morph",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/area-morph"
+      },
+      "showcase": "showcase/components/fluid/area-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-spring-calendar",
+      "name": "Kayan Spring Calendar",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/spring-calendar"
+      },
+      "showcase": "showcase/components/fluid/spring-calendar",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-progress-ring",
+      "name": "Kayan Progress Ring",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/progress-ring"
+      },
+      "showcase": "showcase/components/fluid/progress-ring",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-rank-list",
+      "name": "Kayan Rank List",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/rank-list"
+      },
+      "showcase": "showcase/components/fluid/rank-list",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-dashboard",
+      "name": "Kayan Dashboard",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/dashboard"
+      },
+      "showcase": "showcase/components/fluid/dashboard",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-line-dots",
+      "name": "Kayan Line Dots",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/line-dots"
+      },
+      "showcase": "showcase/components/fluid/line-dots",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-donut-morph",
+      "name": "Kayan Donut Morph",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/donut-morph"
+      },
+      "showcase": "showcase/components/fluid/donut-morph",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-dot-grid",
+      "name": "Kayan Dot Grid",
+      "kind": "component",
+      "category": "data",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/dot-grid"
+      },
+      "showcase": "showcase/components/fluid/dot-grid",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-word-cycle",
+      "name": "Kayan Word Cycle",
+      "kind": "component",
+      "category": "text",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/word-cycle"
+      },
+      "showcase": "showcase/components/fluid/word-cycle",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-text-reveal",
+      "name": "Kayan Text Reveal",
+      "kind": "component",
+      "category": "text",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/text-reveal"
+      },
+      "showcase": "showcase/components/fluid/text-reveal",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-logo-wipe",
+      "name": "Kayan Logo Wipe",
+      "kind": "component",
+      "category": "transitions",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/logo-wipe"
+      },
+      "showcase": "showcase/components/fluid/logo-wipe",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-island-toast",
+      "name": "Kayan Island Toast",
+      "kind": "component",
+      "category": "transitions",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/island-toast"
+      },
+      "showcase": "showcase/components/fluid/island-toast",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-splash-choice",
+      "name": "Kayan Splash Choice",
+      "kind": "component",
+      "category": "splash",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/splash-choice"
+      },
+      "showcase": "showcase/components/fluid/splash-choice",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-splash-shapes",
+      "name": "Kayan Splash Shapes",
+      "kind": "component",
+      "category": "splash",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/splash-shapes"
+      },
+      "showcase": "showcase/components/fluid/splash-shapes",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "fluid-splash-dots",
+      "name": "Kayan Splash Dots",
+      "kind": "component",
+      "category": "splash",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "interactive",
+        "reduced-motion"
+      ],
+      "variants": [
+        "standard",
+        "custom-brand"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/components/fluid/splash-dots"
+      },
+      "showcase": "showcase/components/fluid/splash-dots",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "useFluid/fluidui",
+        "license": "MIT (Fluid UI)",
+        "attribution_required": true
+      }
     }
   ]
 }

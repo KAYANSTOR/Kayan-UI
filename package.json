@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": [
     "packages/web",
+    "packages/fluid-motion",
     "showcase/web"
   ],
   "scripts": {
