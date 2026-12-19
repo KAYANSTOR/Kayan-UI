@@ -11,3 +11,5 @@ build/
 .pub-cache/
 coverage/
 .tmp/
+storybook-static/
+.storybook/*.log

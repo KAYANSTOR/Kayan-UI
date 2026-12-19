@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:kayan_ui/kayan_ui.dart';
+
+void main() => runApp(const KayanShowcaseApp());
+
+class KayanShowcaseApp extends StatefulWidget {
+  const KayanShowcaseApp({super.key});
+  @override State<KayanShowcaseApp> createState() => _KayanShowcaseAppState();
+}
+
+class _KayanShowcaseAppState extends State<KayanShowcaseApp> {
+  ThemeMode mode = ThemeMode.light;
+  bool rtl = false;
+  bool webReference = false;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    themeMode: mode,
+    theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: webReference ? const Color(0xFF7C5CFF) : const Color(0xFF1F3B22)), useMaterial3: true, fontFamily: 'Tajawal'),
+    darkTheme: ThemeData.dark(useMaterial3: true).copyWith(colorScheme: ColorScheme.fromSeed(seedColor: webReference ? const Color(0xFF7C5CFF) : const Color(0xFF1F3B22), brightness: Brightness.dark)),
+    home: Directionality(textDirection: rtl ? TextDirection.rtl : TextDirection.ltr, child: ShowcaseHome(onModeChanged: (value) => setState(() => mode = value), onRtlChanged: (value) => setState(() => rtl = value), onBrandChanged: (value) => setState(() => webReference = value), mode: mode, rtl: rtl, webReference: webReference)),
+  );
+}
+
+class ShowcaseHome extends StatelessWidget {
+  const ShowcaseHome({super.key, required this.onModeChanged, required this.onRtlChanged, required this.onBrandChanged, required this.mode, required this.rtl, required this.webReference});
+  final ValueChanged<ThemeMode> onModeChanged;
+  final ValueChanged<bool> onRtlChanged;
+  final ValueChanged<bool> onBrandChanged;
+  final ThemeMode mode;
+  final bool rtl;
+  final bool webReference;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Kayan UI Showcase'), actions: [IconButton(tooltip: 'Toggle dark mode', onPressed: () => onModeChanged(mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark), icon: Icon(mode == ThemeMode.dark ? Icons.light_mode : Icons.dark_mode)), IconButton(tooltip: 'Toggle RTL', onPressed: () => onRtlChanged(!rtl), icon: const Icon(Icons.format_textdirection_r_to_l))]),
+    body: CustomScrollView(slivers: [SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Foundation components', style: Theme.of(context).textTheme.headlineSmall), const SizedBox(height: 8), Text('Browse components, variants, states, properties, brands and modes.', style: Theme.of(context).textTheme.bodyMedium), const SizedBox(height: 16), Row(children: [const Text('Brand'), const SizedBox(width: 12), DropdownButton<bool>(value: webReference, items: const [DropdownMenuItem(value: false, child: Text('Kayan Default')), DropdownMenuItem(value: true, child: Text('Web Reference'))], onChanged: (value) { if (value != null) onBrandChanged(value); })])])), SliverPadding(padding: const EdgeInsets.all(20), sliver: SliverList(delegate: SliverChildListDelegate([const ButtonGallery(), const SizedBox(height: 24), const CardGallery(), const SizedBox(height: 24), const FieldGallery(), const SizedBox(height: 24), const StateGallery(), const SizedBox(height: 24), const SkeletonGallery()]))) ]),
+  );
+}
+
+class GallerySection extends StatelessWidget {
+  const GallerySection({super.key, required this.title, required this.child});
+  final String title; final Widget child;
+  @override Widget build(BuildContext context) => KayanCard(variant: KayanCardVariant.outlined, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.titleLarge), const SizedBox(height: 16), child]));
+}
+
+class ButtonGallery extends StatelessWidget { const ButtonGallery({super.key}); @override Widget build(BuildContext context) => GallerySection(title: 'Button · variants and states', child: Wrap(spacing: 8, runSpacing: 12, children: [for (final v in KayanButtonVariant.values) KayanButton(label: v.name, variant: v), const KayanButton(label: 'Loading', loading: true), const KayanButton(label: 'Disabled', onPressed: null)])); }
+class CardGallery extends StatelessWidget { const CardGallery({super.key}); @override Widget build(BuildContext context) => GallerySection(title: 'Card · surfaces', child: Column(children: [for (final v in KayanCardVariant.values) Padding(padding: const EdgeInsets.only(bottom: 8), child: KayanCard(variant: v, onTap: v == KayanCardVariant.interactive ? () {} : null, child: Text('${v.name} card')))])); }
+class FieldGallery extends StatelessWidget { const FieldGallery({super.key}); @override Widget build(BuildContext context) => GallerySection(title: 'Field · validation states', child: const Column(children: [KayanField(label: 'Default', hint: 'Enter a value'), SizedBox(height: 16), KayanField(label: 'Error', error: 'Please enter a valid value.'), SizedBox(height: 16), KayanField(label: 'Success', success: 'Looks good.'), SizedBox(height: 16), KayanField(label: 'Disabled', enabled: false)])); }
+class StateGallery extends StatelessWidget { const StateGallery({super.key}); @override Widget build(BuildContext context) => GallerySection(title: 'State panel · system states', child: Column(children: [for (final state in KayanState.values) Padding(padding: const EdgeInsets.only(bottom: 20), child: SizedBox(height: 150, child: KayanStatePanel(state: state)))])); }
+class SkeletonGallery extends StatelessWidget { const SkeletonGallery({super.key}); @override Widget build(BuildContext context) => GallerySection(title: 'Skeleton · loading placeholders', child: const Column(children: [KayanSkeleton(variant: KayanSkeletonVariant.avatar), SizedBox(height: 12), KayanSkeleton(variant: KayanSkeletonVariant.text), SizedBox(height: 12), KayanSkeleton(variant: KayanSkeletonVariant.list), SizedBox(height: 12), KayanSkeleton(variant: KayanSkeletonVariant.card)])); }
