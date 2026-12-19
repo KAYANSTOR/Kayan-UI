@@ -14,12 +14,8 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@oxc-parser/binding-linux-arm64-gnu": "^0.155.0",
-    "@oxc-resolver/binding-linux-arm64-gnu": "^11.21.2",
-    "@rolldown/binding-linux-arm64-gnu": "^1.5.1",
-    "@rollup/rollup-linux-arm64-gnu": "^4.53.3",
-    "@types/react-dom": "^19.3.0",
-    "lightningcss-linux-arm64-gnu": "^1.33.0"
+    "oxc-parser": "^0.155.0",
+    "oxc-resolver": "^11.25.0"
   },
   "overrides": {
     "@kayan-ui/web-showcase": {
