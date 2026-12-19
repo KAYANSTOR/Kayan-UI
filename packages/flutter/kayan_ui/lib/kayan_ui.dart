@@ -107,3 +107,27 @@ class KayanSkeleton extends StatelessWidget {
 }
 
 enum KayanSkeletonVariant { text, avatar, card, list }
+
+
+class KayanAdaptiveNavigation extends StatelessWidget {
+  const KayanAdaptiveNavigation({super.key, required this.items, required this.activeId, this.onChanged, this.mode = KayanNavigationMode.auto});
+  final List<KayanNavigationItem> items; final String activeId; final ValueChanged<String>? onChanged; final KayanNavigationMode mode;
+  @override Widget build(BuildContext context) => NavigationBar(selectedIndex: items.indexWhere((item) => item.id == activeId).clamp(0, items.length - 1), onDestinationSelected: (index) => onChanged?.call(items[index].id), destinations: [for (final item in items) NavigationDestination(icon: item.icon ?? const Icon(Icons.circle_outlined), label: item.label)]);
+}
+class KayanNavigationItem { const KayanNavigationItem({required this.id, required this.label, this.icon}); final String id, label; final Widget? icon; }
+enum KayanNavigationMode { auto, rail, bottom }
+
+class KayanSheet extends StatelessWidget {
+  const KayanSheet({super.key, required this.title, required this.child, this.onClose});
+  final String title; final Widget child; final VoidCallback? onClose;
+  @override Widget build(BuildContext context) => SafeArea(child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(title, style: Theme.of(context).textTheme.titleLarge), IconButton(tooltip: 'Close', onPressed: onClose ?? () => Navigator.of(context).pop(), icon: const Icon(Icons.close))]), const SizedBox(height: 12), child])));
+  static Future<T?> show<T>(BuildContext context, {required String title, required Widget child}) => showModalBottomSheet<T>(context: context, isScrollControlled: true, builder: (_) => KayanSheet(title: title, child: child));
+}
+
+class KayanMetricCard extends StatelessWidget { const KayanMetricCard({super.key, required this.label, required this.value, this.change, this.trend = KayanMetricTrend.neutral, this.icon}); final String label; final String value; final String? change; final KayanMetricTrend trend; final Widget? icon; @override Widget build(BuildContext context) { final color = trend == KayanMetricTrend.positive ? Colors.green : trend == KayanMetricTrend.negative ? Theme.of(context).colorScheme.error : Theme.of(context).colorScheme.onSurfaceVariant; return Card(child: Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(label), if (icon != null) icon!]), const SizedBox(height: 8), Text(value, style: Theme.of(context).textTheme.headlineMedium), if (change != null) Text('${trend == KayanMetricTrend.positive ? '↑' : trend == KayanMetricTrend.negative ? '↓' : '•'} $change', style: TextStyle(color: color, fontWeight: FontWeight.w600))]))); } }
+enum KayanMetricTrend { positive, negative, neutral }
+
+class KayanSwipeConfirm extends StatefulWidget { const KayanSwipeConfirm({super.key, this.label = 'Slide to confirm', this.confirmLabel = 'Confirmed', this.onConfirm, this.enabled = true}); final String label, confirmLabel; final VoidCallback? onConfirm; final bool enabled; @override State<KayanSwipeConfirm> createState() => _KayanSwipeConfirmState(); }
+class _KayanSwipeConfirmState extends State<KayanSwipeConfirm> { bool confirmed = false; @override Widget build(BuildContext context) => Container decoration: BoxDecoration(color: confirmed ? Colors.green.withValues(alpha: .15) : Theme.of(context).colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(999)), padding: const EdgeInsets.all(4), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(confirmed ? widget.confirmLabel : widget.label)), IconButton(onPressed: !widget.enabled || confirmed ? null : () { setState(() => confirmed = true); widget.onConfirm?.call(); }, icon: Icon(confirmed ? Icons.check : Icons.arrow_forward))])); }
+
+class KayanAdaptiveGrid extends StatelessWidget { const KayanAdaptiveGrid({super.key, required this.children, this.minItemWidth = 220, this.spacing = 16}); final List<Widget> children; final double minItemWidth, spacing; @override Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) { final columns = (constraints.maxWidth / (minItemWidth + spacing)).floor().clamp(1, 12).toInt(); return GridView.count(crossAxisCount: columns, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisSpacing: spacing, mainAxisSpacing: spacing, children: children); }); }

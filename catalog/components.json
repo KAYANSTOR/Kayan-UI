@@ -9,70 +9,405 @@
       "name": "Kayan Button",
       "kind": "component",
       "category": "primitives",
-      "platforms": ["web", "flutter"],
+      "platforms": [
+        "web",
+        "flutter"
+      ],
       "status": "review",
-      "states": ["default", "hover", "focus", "pressed", "disabled", "loading"],
-      "variants": ["primary", "secondary", "outline", "ghost", "danger"],
-      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
-      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/button.dart", "web": "packages/web/src/components/button"},
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "loading"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/button.dart",
+        "web": "packages/web/src/components/button"
+      },
       "showcase": "showcase/components/button",
-      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     },
     {
       "id": "card",
       "name": "Kayan Card",
       "kind": "component",
       "category": "data-display",
-      "platforms": ["web", "flutter"],
+      "platforms": [
+        "web",
+        "flutter"
+      ],
       "status": "review",
-      "states": ["default", "hover", "focused", "selected", "disabled"],
-      "variants": ["standard", "outlined", "elevated", "interactive"],
-      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
-      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/card.dart", "web": "packages/web/src/components/card"},
+      "states": [
+        "default",
+        "hover",
+        "focused",
+        "selected",
+        "disabled"
+      ],
+      "variants": [
+        "standard",
+        "outlined",
+        "elevated",
+        "interactive"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/card.dart",
+        "web": "packages/web/src/components/card"
+      },
       "showcase": "showcase/components/card",
-      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     },
     {
       "id": "field",
       "name": "Kayan Field",
       "kind": "component",
       "category": "forms",
-      "platforms": ["web", "flutter"],
+      "platforms": [
+        "web",
+        "flutter"
+      ],
       "status": "review",
-      "states": ["empty", "filled", "focused", "disabled", "loading", "error", "success"],
-      "variants": ["text", "password", "search", "multiline"],
-      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
-      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/field.dart", "web": "packages/web/src/components/field"},
+      "states": [
+        "empty",
+        "filled",
+        "focused",
+        "disabled",
+        "loading",
+        "error",
+        "success"
+      ],
+      "variants": [
+        "text",
+        "password",
+        "search",
+        "multiline"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/field.dart",
+        "web": "packages/web/src/components/field"
+      },
       "showcase": "showcase/components/field",
-      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     },
     {
       "id": "state-panel",
       "name": "Kayan State Panel",
       "kind": "component",
       "category": "feedback",
-      "platforms": ["web", "flutter"],
+      "platforms": [
+        "web",
+        "flutter"
+      ],
       "status": "review",
-      "states": ["loading", "empty", "error", "success", "offline"],
-      "variants": ["compact", "standard", "illustrated"],
-      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
-      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/state_panel.dart", "web": "packages/web/src/components/state-panel"},
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "offline"
+      ],
+      "variants": [
+        "compact",
+        "standard",
+        "illustrated"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/state_panel.dart",
+        "web": "packages/web/src/components/state-panel"
+      },
       "showcase": "showcase/components/state-panel",
-      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     },
     {
       "id": "skeleton",
       "name": "Kayan Skeleton",
       "kind": "component",
       "category": "feedback",
-      "platforms": ["web", "flutter"],
+      "platforms": [
+        "web",
+        "flutter"
+      ],
       "status": "review",
-      "states": ["loading", "reduced-motion"],
-      "variants": ["text", "avatar", "card", "list"],
-      "supports": {"rtl": true, "dark": true, "light": true, "reduced_motion": true, "keyboard": true},
-      "implementations": {"flutter": "packages/flutter/kayan_ui/lib/skeleton.dart", "web": "packages/web/src/components/skeleton"},
+      "states": [
+        "loading",
+        "reduced-motion"
+      ],
+      "variants": [
+        "text",
+        "avatar",
+        "card",
+        "list"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/skeleton.dart",
+        "web": "packages/web/src/components/skeleton"
+      },
       "showcase": "showcase/components/skeleton",
-      "provenance": {"type": "adapted", "source_id": "kayan-flutter-uiux:kayan_ui", "license": "Kayan proprietary", "attribution_required": false}
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "adaptive-navigation",
+      "name": "Kayan Adaptive Navigation",
+      "kind": "component",
+      "category": "navigation",
+      "platforms": [
+        "web",
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "active",
+        "disabled"
+      ],
+      "variants": [
+        "auto",
+        "rail",
+        "bottom"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/adaptive_navigation.dart",
+        "web": "packages/web/src/components/adaptive-navigation.ts"
+      },
+      "showcase": "showcase/components/adaptive-navigation",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "sheet",
+      "name": "Kayan Sheet",
+      "kind": "component",
+      "category": "overlay",
+      "platforms": [
+        "web",
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "closed",
+        "open",
+        "dismissible"
+      ],
+      "variants": [
+        "start",
+        "end",
+        "bottom"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/sheet.dart",
+        "web": "packages/web/src/components/sheet.ts"
+      },
+      "showcase": "showcase/components/sheet",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "metric-card",
+      "name": "Kayan Metric Card",
+      "kind": "component",
+      "category": "data-display",
+      "platforms": [
+        "web",
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "loading",
+        "interactive"
+      ],
+      "variants": [
+        "standard",
+        "positive",
+        "negative",
+        "neutral"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/metric_card.dart",
+        "web": "packages/web/src/components/metric-card.ts"
+      },
+      "showcase": "showcase/components/metric-card",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "swipe-confirm",
+      "name": "Kayan Swipe Confirm",
+      "kind": "component",
+      "category": "forms",
+      "platforms": [
+        "web",
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "ready",
+        "confirmed",
+        "disabled"
+      ],
+      "variants": [
+        "default",
+        "confirmed",
+        "disabled"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/swipe_confirm.dart",
+        "web": "packages/web/src/components/swipe-confirm.ts"
+      },
+      "showcase": "showcase/components/swipe-confirm",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
+    },
+    {
+      "id": "adaptive-grid",
+      "name": "Kayan Adaptive Grid",
+      "kind": "component",
+      "category": "layout",
+      "platforms": [
+        "web",
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "empty",
+        "populated",
+        "responsive"
+      ],
+      "variants": [
+        "auto",
+        "fixed"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ui/lib/adaptive_grid.dart",
+        "web": "packages/web/src/components/adaptive-grid.ts"
+      },
+      "showcase": "showcase/components/adaptive-grid",
+      "provenance": {
+        "type": "kayan-original",
+        "source_id": "kayan-flutter-uiux:kayan_ui",
+        "license": "Kayan proprietary",
+        "attribution_required": false
+      }
     }
   ]
 }

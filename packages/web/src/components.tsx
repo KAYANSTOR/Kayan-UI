@@ -79,3 +79,61 @@ export function KayanStatePanel({ state, title, description, action }: { state: 
 export function KayanSkeleton({ variant = 'text', width, height }: { variant?: 'text' | 'avatar' | 'card' | 'list'; width?: string | number; height?: string | number }) {
   return <span className={`kayan-skeleton kayan-skeleton--${variant}`} style={{ width, height }} aria-label="Loading" role="status" />;
 }
+
+
+export interface KayanAdaptiveNavigationProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
+  items: Array<{ id: string; label: string; icon?: React.ReactNode }>;
+  activeId: string;
+  onChange?: (id: string) => void;
+  mode?: 'auto' | 'rail' | 'bottom';
+}
+export function KayanAdaptiveNavigation({ items, activeId, onChange, mode = 'auto', className = '', ...props }: KayanAdaptiveNavigationProps) {
+  return <nav aria-label="Primary navigation" className={`kayan-adaptive-navigation kayan-adaptive-navigation--${mode} ${className}`} {...props}>
+    {items.map(item => <button key={item.id} type="button" className={item.id === activeId ? 'is-active' : ''} aria-current={item.id === activeId ? 'page' : undefined} onClick={() => onChange?.(item.id)}>
+      {item.icon && <span aria-hidden="true">{item.icon}</span>}<span>{item.label}</span>
+    </button>)}
+  </nav>;
+}
+
+export interface KayanSheetProps extends React.HTMLAttributes<HTMLDivElement> {
+  open: boolean;
+  title?: string;
+  onClose?: () => void;
+  side?: 'start' | 'end' | 'bottom';
+}
+export function KayanSheet({ open, title, onClose, side = 'end', children, className = '', ...props }: KayanSheetProps) {
+  if (!open) return null;
+  return <div className="kayan-sheet__backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose?.(); }}>
+    <section className={`kayan-sheet kayan-sheet--${side} ${className}`} role="dialog" aria-modal="true" aria-label={title} {...props}>
+      <header className="kayan-sheet__header">{title && <h2>{title}</h2>}<button type="button" aria-label="Close" onClick={onClose}>×</button></header>
+      <div className="kayan-sheet__content">{children}</div>
+    </section>
+  </div>;
+}
+
+export interface KayanMetricCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  label: string;
+  value: React.ReactNode;
+  change?: React.ReactNode;
+  trend?: 'positive' | 'negative' | 'neutral';
+  icon?: React.ReactNode;
+}
+export function KayanMetricCard({ label, value, change, trend = 'neutral', icon, className = '', ...props }: KayanMetricCardProps) {
+  return <div className={`kayan-metric-card kayan-metric-card--${trend} ${className}`} {...props}><div className="kayan-metric-card__top"><span>{label}</span>{icon && <span aria-hidden="true">{icon}</span>}</div><strong>{value}</strong>{change && <span className="kayan-metric-card__change">{trend === 'positive' ? '↑' : trend === 'negative' ? '↓' : '•'} {change}</span>}</div>;
+}
+
+export interface KayanSwipeConfirmProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  label?: string;
+  confirmLabel?: string;
+  onConfirm?: () => void;
+  disabled?: boolean;
+}
+export function KayanSwipeConfirm({ label = 'Slide to confirm', confirmLabel = 'Confirmed', onConfirm, disabled = false, className = '', ...props }: KayanSwipeConfirmProps) {
+  const [confirmed, setConfirmed] = React.useState(false);
+  return <div className={`kayan-swipe-confirm${confirmed ? ' is-confirmed' : ''} ${className}`} {...props}><span>{confirmed ? confirmLabel : label}</span><button type="button" disabled={disabled || confirmed} aria-label={confirmed ? confirmLabel : label} onClick={() => { setConfirmed(true); onConfirm?.(); }}>→</button></div>;
+}
+
+export interface KayanAdaptiveGridProps extends React.HTMLAttributes<HTMLDivElement> { minItemWidth?: string; gap?: 'sm' | 'md' | 'lg'; }
+export function KayanAdaptiveGrid({ minItemWidth = '220px', gap = 'md', className = '', style, ...props }: KayanAdaptiveGridProps) {
+  return <div className={`kayan-adaptive-grid kayan-adaptive-grid--${gap} ${className}`} style={{ '--k-grid-min': minItemWidth, ...style } as React.CSSProperties} {...props} />;
+}

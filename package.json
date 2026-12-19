@@ -1,11 +1,19 @@
 {
   "name": "kayan-ui",
   "private": true,
-  "workspaces": ["packages/web", "showcase/web"],
+  "workspaces": [
+    "packages/web",
+    "showcase/web"
+  ],
   "scripts": {
     "storybook": "npm run storybook --workspace @kayan-ui/web-showcase",
     "build:storybook": "npm run build --workspace @kayan-ui/web-showcase",
     "test:web": "npm run test --workspace @kayan-ui/web-showcase"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/react-dom": "^19.3.0"
+  }
 }

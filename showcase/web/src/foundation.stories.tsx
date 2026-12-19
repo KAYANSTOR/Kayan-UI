@@ -1,6 +1,7 @@
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { fn } from '@storybook/test';
-import { KayanButton, KayanCard, KayanField, KayanSkeleton, KayanStatePanel } from '../../../packages/web/src';
+import { KayanButton, KayanCard, KayanField, KayanSkeleton, KayanStatePanel, KayanAdaptiveNavigation, KayanSheet, KayanMetricCard, KayanSwipeConfirm, KayanAdaptiveGrid } from '../../../packages/web/src';
 
 const meta = { title: 'Foundation', parameters: { layout: 'centered' } } satisfies Meta;
 export default meta;
@@ -20,3 +21,10 @@ export const StatePanelAll = { render: () => <div style={{display:'grid',gap:'1r
 
 export const Skeleton: StoryObj<typeof KayanSkeleton> = { render: args => <KayanSkeleton {...args} />, args: { variant: 'card' }, argTypes: { variant: { control: 'select', options: ['text','avatar','card','list'] }, width: { control: 'text' }, height: { control: 'text' } }, tags: ['autodocs'] };
 export const SkeletonSet = { render: () => <div style={{display:'grid',gap:'1rem'}}><KayanSkeleton variant="avatar" /><KayanSkeleton variant="text" /><KayanSkeleton variant="list" /><KayanSkeleton variant="card" /></div>, tags: ['autodocs'] };
+
+
+export const AdaptiveNavigation = { render: () => <KayanAdaptiveNavigation items={[{id:'home',label:'Home',icon:'⌂'},{id:'reports',label:'Reports',icon:'▤'},{id:'settings',label:'Settings',icon:'⚙'}]} activeId="home" mode="auto" />, tags: ['autodocs'] };
+export const Sheet = { render: () => { const [open, setOpen] = React.useState(false); return <><KayanButton onClick={() => setOpen(true)}>Open sheet</KayanButton><KayanSheet open={open} title="Quick actions" onClose={() => setOpen(false)}><p>Reusable overlay content with keyboard and dismissal semantics.</p><KayanButton onClick={() => setOpen(false)}>Done</KayanButton></KayanSheet></>; }, tags: ['autodocs'] };
+export const MetricCard = { render: () => <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1rem'}}><KayanMetricCard label="Revenue" value="$24,560" change="12.4%" trend="positive" /><KayanMetricCard label="Tickets" value="184" change="4.1%" trend="negative" /><KayanMetricCard label="Latency" value="120ms" change="Stable" /></div>, tags: ['autodocs'] };
+export const SwipeConfirm = { render: () => <KayanSwipeConfirm onConfirm={fn()} />, tags: ['autodocs'] };
+export const AdaptiveGrid = { render: () => <KayanAdaptiveGrid minItemWidth="180px">{['One','Two','Three','Four'].map(item => <KayanCard key={item} variant="outlined"><strong>{item}</strong><p style={{marginBottom:0}}>Responsive grid item.</p></KayanCard>)}</KayanAdaptiveGrid>, tags: ['autodocs'] };
