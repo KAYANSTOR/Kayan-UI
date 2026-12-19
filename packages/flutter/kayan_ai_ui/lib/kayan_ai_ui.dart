@@ -76,3 +76,5 @@ class KayanStreamingMarkdown extends StatelessWidget {
   final String text, statusLabel; final bool streaming;
   @override Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [SelectableText(text), if (streaming) Semantics(label: statusLabel, liveRegion: true, child: const LinearProgressIndicator())]);
 }
+export 'markdown_integration.dart' show KayanStreamingMarkdownView;
+export 'audio_integration.dart' show KayanAudioInput, KayanDeviceAudioInput, KayanVoiceSession;

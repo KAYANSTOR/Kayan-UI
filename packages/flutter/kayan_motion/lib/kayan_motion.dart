@@ -66,3 +66,5 @@ class _KayanPressState extends State<KayanPress> {
 }
 
 export 'advanced.dart' show KayanSpringValue, KayanMorph, KayanStagger, KayanMagnetic;
+export 'lottie_asset.dart' show KayanLottieAsset;
+export 'rive_asset.dart' show KayanRiveAsset;

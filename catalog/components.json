@@ -1262,6 +1262,216 @@
         "license": "Kayan proprietary",
         "attribution_required": false
       }
+    },
+    {
+      "id": "lottie-asset",
+      "name": "Kayan Lottie Asset",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/lottie_asset.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "rive-asset",
+      "name": "Kayan Rive Asset",
+      "kind": "component",
+      "category": "motion",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_motion/lib/rive_asset.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_motion",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "liquid-glass-layer",
+      "name": "Kayan Liquid Glass Layer",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/liquid_glass.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "liquid-glass-surface",
+      "name": "Kayan Liquid Glass Surface",
+      "kind": "effect",
+      "category": "effects",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_effects/lib/liquid_glass.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_effects",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "streaming-markdown-view",
+      "name": "Kayan Streaming Markdown View",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/markdown_integration.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
+    },
+    {
+      "id": "voice-session",
+      "name": "Kayan Voice Session",
+      "kind": "component",
+      "category": "ai-ui",
+      "platforms": [
+        "flutter"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "disabled",
+        "reduced-motion"
+      ],
+      "variants": [
+        "optional-integration"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "flutter": "packages/flutter/kayan_ai_ui/lib/audio_integration.dart"
+      },
+      "showcase": "showcase/flutter",
+      "provenance": {
+        "type": "adapted",
+        "source_id": "kayan-flutter-uiux:kayan_ai_ui",
+        "license": "Kayan proprietary plus dependency-specific licenses",
+        "attribution_required": true
+      }
     }
   ]
 }

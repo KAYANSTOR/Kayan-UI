@@ -32,3 +32,4 @@ class KayanGradient extends StatelessWidget {
 
 export 'advanced.dart' show KayanMesh, KayanPerspective, KayanAnimatedBorder;
 export 'interactive_tilt.dart' show KayanInteractiveTilt;
+export 'liquid_glass.dart' show KayanLiquidGlassLayer, KayanLiquidGlassSurface;

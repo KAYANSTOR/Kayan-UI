@@ -7,3 +7,5 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  lottie: 3.8.2
+  rive: 0.14.11

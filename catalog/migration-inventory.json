@@ -109,7 +109,7 @@
       },
       "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
       "migration_status": "implemented-review",
-      "implementation_note": "KayanMotion core plus FadeScale, Reveal, Press, SpringValue, Morph, Stagger, Magnetic; Lottie/Rive pending external dependency review."
+      "implementation_note": "KayanMotion core and all motion wrappers migrated; Lottie/Rive are optional dependencies pending Flutter and asset/license verification."
     },
     {
       "id": "flutter-kayan-effects",
@@ -137,7 +137,7 @@
       },
       "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
       "migration_status": "implemented-review",
-      "implementation_note": "KayanGlass, Glow, Gradient, Mesh, Perspective, AnimatedBorder, InteractiveTilt; Particles and liquid glass pending final API/license/GPU review."
+      "implementation_note": "Core effects, advanced effects, interactive tilt, mesh shader, and liquid-glass wrapper migrated; GPU/Impeller verification remains."
     },
     {
       "id": "flutter-kayan-icons",
@@ -181,7 +181,7 @@
       },
       "follow_up": "Run Flutter analyze/test when SDK is available, then review remaining external integrations.",
       "migration_status": "implemented-review",
-      "implementation_note": "Host-controlled AI UI primitives migrated without network, microphone, Markdown package, or upload side effects; optional integrations remain pending."
+      "implementation_note": "Core host-controlled AI UI plus optional Markdown/audio integrations migrated; permissions, platform setup, and dependency tests remain."
     },
     {
       "id": "flutter-showcase",
@@ -328,5 +328,5 @@
       "follow_up": "اعتماد أقل مجموعة لازمة: React, Storybook, testing, accessibility ثم إضافة الباقي عند الحاجة."
     }
   ],
-  "last_reviewed_at": "2026-12-19T03:49:00+03:00"
+  "last_reviewed_at": "2026-12-19T03:50:00+03:00"
 }
