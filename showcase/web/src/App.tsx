@@ -1,7 +1,6 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   KayanButton,
-  KayanField,
   KayanIcon,
   KayanSheet,
   KayanStatePanel,
@@ -23,6 +22,10 @@ import {
   useHashRoute,
 } from './routing/router';
 import { CatalogCard } from './components/CatalogCard';
+import {
+  GalleryMotionProvider,
+  useGalleryMotionControls,
+} from './components/GalleryMotionContext';
 import { ThemeToggle } from './components/ThemeToggle';
 import { applyThemeMode, type ThemeMode } from './utils/themeTransition';
 import { ItemDetailPage } from './pages/ItemDetailPage';
@@ -36,6 +39,9 @@ import { Phase4Workbench } from './phase4/Phase4Workbench';
 import { ShapesEffectsLab } from './phase4/ShapesEffectsLab';
 import { MotionLabWorkbench } from './phase5';
 import { AgentsWorkbench } from './phase6/AgentsWorkbench';
+import { TemplatesWorkbench } from './phase7/TemplatesWorkbench';
+import { DesignSystemsGallery } from './phase8/DesignSystemsGallery';
+import { LOCAL_INTAKE_BY_SECTION } from './intake/localIntakeRegistry';
 
 const LazyThreeDWorkbench = React.lazy(() => import('./phase6/ThreeDWorkbench'));
 import {
@@ -49,6 +55,79 @@ import {
   type PersistedStudioState,
 } from './studio/brandStudioStorage';
 
+function GalleryMotionToolbar() {
+  const { globalPaused, prefersReducedMotion, toggleGlobalPaused, replayAll } =
+    useGalleryMotionControls();
+  const effectivePaused = globalPaused || prefersReducedMotion;
+
+  return (
+    <div
+      className="exp-motion-bar"
+      role="group"
+      aria-label="التحكم في التشغيل التلقائي لمعاينات المعرض"
+    >
+      <button
+        type="button"
+        className={`exp-chip-btn${effectivePaused ? ' is-paused' : ''}`}
+        onClick={toggleGlobalPaused}
+        aria-pressed={effectivePaused}
+        disabled={prefersReducedMotion}
+        title={
+          prefersReducedMotion
+            ? 'تقليل الحركة مفعّل على مستوى النظام'
+            : globalPaused
+              ? 'تشغيل الحركات التلقائية في البطاقات'
+              : 'إيقاف الحركات التلقائية مؤقتًا'
+        }
+        data-testid="gallery-motion-toggle"
+      >
+        {effectivePaused ? (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d="M3 1.9L10.2 6L3 10.1V1.9Z" />
+          </svg>
+        ) : (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.8" />
+            <rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.8" />
+          </svg>
+        )}
+        <span>
+          {prefersReducedMotion
+            ? 'تقليل الحركة'
+            : globalPaused
+              ? 'تشغيل الحركات'
+              : 'إيقاف الحركات'}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        className="exp-chip-btn exp-chip-btn--icon"
+        onClick={replayAll}
+        aria-label="إعادة تشغيل جميع معاينات الحركة المرئية"
+        title="إعادة تشغيل المعاينات المرئية"
+        data-testid="gallery-motion-replay"
+      >
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M13 8a5 5 0 1 1-1.35-3.4" />
+          <path d="M13 2.5v3h-3" />
+        </svg>
+        <span>إعادة</span>
+      </button>
+    </div>
+  );
+}
+
 export function App() {
   const { route, navigate } = useHashRoute();
   const [query, setQuery] = useState('');
@@ -57,6 +136,7 @@ export function App() {
   const [readiness, setReadiness] = useState<'all' | 'live' | 'no-preview'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [dark, setDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem('kayan-showcase-mode') === 'dark';
@@ -114,6 +194,24 @@ export function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (route.view !== 'gallery') return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (searchInputRef.current) {
+        event.preventDefault();
+        searchInputRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [route.view]);
 
   const handleChangeMode = (nextMode: ThemeMode) => {
     setDark(nextMode === 'dark');
@@ -195,7 +293,14 @@ export function App() {
       },
     ];
     for (const sec of WEB_REGISTRY.sections) {
-      if (!sec.implemented && sec.id !== 'fonts' && sec.id !== 'three-d') continue;
+      if (
+        !sec.implemented &&
+        sec.id !== 'fonts' &&
+        sec.id !== 'three-d' &&
+        sec.id !== 'design-systems'
+      ) {
+        continue;
+      }
       items.push({
         id: sec.id,
         labelAr: shortTitles[sec.id] ?? sec.titleAr,
@@ -203,7 +308,9 @@ export function App() {
           ? String(sec.count).padStart(2, '0')
           : sec.id === 'three-d'
             ? '3D'
-            : 'مختبر',
+            : sec.id === 'design-systems'
+              ? '03'
+              : 'مختبر',
       });
     }
     return items;
@@ -289,10 +396,10 @@ export function App() {
         تخطي إلى المحتوى الرئيسي
       </a>
 
-      {/* Floating Glass Pill Header (Fluid UI inspired, Kayan branded) */}
-      <header className="fl-header">
+      {/* Floating Translucent Pill Header (Explore rhythm on Gallery, Kayan branded) */}
+      <header className={`fl-header${isGalleryRoute ? ' fl-header--explore' : ''}`}>
         <div className="fl-header__wrap">
-          <div className="fl-bar">
+          <div className={`fl-bar${isGalleryRoute ? ' fl-bar--explore' : ''}`}>
             <a className="fl-brand" href={buildGalleryHash('all')}>
               <span className="fl-brand__mark" aria-hidden="true">
                 K
@@ -344,18 +451,10 @@ export function App() {
               <ThemeToggle dark={dark} onChangeMode={handleChangeMode} />
 
               <a
-                href={buildGalleryHash('all')}
+                href={buildStudioHash()}
                 className="fl-cta"
-                onClick={(e) => {
-                  if (route.view === 'gallery') {
-                    e.preventDefault();
-                    document.getElementById('catalog-content')?.scrollIntoView({
-                      behavior: 'smooth',
-                    });
-                  }
-                }}
               >
-                ابدأ الاستكشاف
+                فتح الاستوديو
               </a>
 
               <button
@@ -374,8 +473,9 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Docs/Components Shell with Sticky Sidebar */}
-      <main id="main-content" className="fl-shell">
+      {/* Main Shell: Full-Width Explore Canvas on Gallery route; Two-Column Docs Shell elsewhere */}
+      <main id="main-content" className={`fl-shell${isGalleryRoute ? ' fl-shell--explore' : ''}`}>
+        {!isGalleryRoute && (
         <aside className="fl-sidebar" aria-label="أقسام المعرض وقائمة العناصر">
           <nav className="fl-sidebar__nav">
             <div className="fl-sidebar__group">
@@ -414,7 +514,8 @@ export function App() {
             <div className="fl-sidebar__group">
               <p className="fl-sidebar__heading">الأقسام ({GALLERY_SECTIONS.length})</p>
               {WEB_REGISTRY.sections.map((sec) => {
-                const isStandaloneLab = sec.id === 'fonts' || sec.id === 'three-d';
+                const isStandaloneLab =
+                  sec.id === 'fonts' || sec.id === 'three-d' || sec.id === 'design-systems';
                 return (
                   <button
                     key={sec.id}
@@ -430,9 +531,11 @@ export function App() {
                         ? String(sec.count).padStart(2, '0')
                         : sec.id === 'three-d'
                           ? 'مختبر 3D'
-                          : isStandaloneLab
-                            ? 'مختبر'
-                            : 'قريبًا'}
+                          : sec.id === 'design-systems'
+                            ? '03 أنظمة'
+                            : isStandaloneLab
+                              ? 'مختبر'
+                              : 'قريبًا'}
                     </span>
                   </button>
                 );
@@ -474,6 +577,7 @@ export function App() {
             ))}
           </nav>
         </aside>
+        )}
 
         <div className="fl-content" id="catalog-content" key={route.view + (route.view === 'item' ? route.itemId : '')}>
           {appliedGalleryTheme && route.view !== 'studio' && (
@@ -505,294 +609,327 @@ export function App() {
           ) : route.view === 'item' ? (
             <ItemDetailPage itemId={route.itemId} />
           ) : (
-            <>
-              {/* Organized Category Tabs Bar directly beneath top header bar */}
-              <div className="fl-cat-tabs-dock" role="region" aria-label="تبويبات فئات المعرض">
-                <div
-                  className="fl-cat-tabs"
-                  role="tablist"
-                  aria-label="تصفية المعرض حسب الفئة"
-                  data-testid="gallery-category-tabs"
-                >
-                  {categoryTabs.map((tab, idx) => {
-                    const isSelected = activeSection === tab.id;
-                    return (
+            <GalleryMotionProvider>
+              <div className="exp-gallery-shell">
+                {/* Explore Controls Hierarchy (Row 1: Filter chips + motion controls + count) */}
+                <div className="exp-controls-row" role="region" aria-label="تصفية المعرض والتحكم بالحركة">
+                  <div className="exp-controls-row__start">
+                    {selectedSectionInfo?.id !== 'fonts' &&
+                      selectedSectionInfo?.id !== 'three-d' &&
+                      selectedSectionInfo?.id !== 'design-systems' && (
+                        <>
+                          <div className="exp-filter-chip">
+                            <label htmlFor="kind-filter" className="exp-filter-chip__label">
+                              النوع
+                            </label>
+                            <select
+                              id="kind-filter"
+                              value={kind}
+                              onChange={(e) => setKind(e.target.value)}
+                              aria-label="النوع"
+                            >
+                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              {kindOptions.map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.labelAr} ({opt.count})
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="exp-filter-chip">
+                            <label htmlFor="status-filter" className="exp-filter-chip__label">
+                              الاعتماد
+                            </label>
+                            <select
+                              id="status-filter"
+                              value={status}
+                              onChange={(e) => setStatus(e.target.value)}
+                              aria-label="الاعتماد"
+                            >
+                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              {statusOptions.map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.labelAr} ({opt.count})
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="exp-filter-chip">
+                            <label htmlFor="readiness-filter" className="exp-filter-chip__label">
+                              المعاينة
+                            </label>
+                            <select
+                              id="readiness-filter"
+                              value={readiness}
+                              onChange={(e) =>
+                                setReadiness(e.target.value as 'all' | 'live' | 'no-preview')
+                              }
+                              aria-label="المعاينة"
+                            >
+                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              <option value="live">
+                                معاينة حية ({WEB_REGISTRY.stats.livePreviewCount})
+                              </option>
+                              <option value="no-preview">
+                                بلا معاينة (
+                                {WEB_REGISTRY.stats.aliasReexportCount +
+                                  WEB_REGISTRY.stats.registeredNoPreviewCount}
+                                )
+                              </option>
+                            </select>
+                          </div>
+                        </>
+                      )}
+
+                    <span className="exp-controls-divider" aria-hidden="true" />
+                    <GalleryMotionToolbar />
+                  </div>
+
+                  <div className="exp-controls-row__end" aria-live="polite">
+                    <h1 className="exp-inline-title">{pageHeadingTitle}</h1>
+                    <span className="exp-inline-sep" aria-hidden="true">·</span>
+                    <span className="exp-count-text">
+                      <strong className="emb-tabular">{filteredEntries.length}</strong> من{' '}
+                      <span className="emb-tabular">{WEB_REGISTRY.stats.totalWebRecords}</span> عنصر
+                    </span>
+                    {hasAnyFilter && (
                       <button
-                        key={tab.id}
                         type="button"
-                        role="tab"
-                        aria-selected={isSelected}
-                        tabIndex={isSelected ? 0 : -1}
-                        className={`fl-cat-tab${isSelected ? ' is-active' : ''}`}
-                        onClick={() => selectSection(tab.id)}
-                        onKeyDown={(e) => handleCategoryTabKeyDown(e, idx)}
-                        data-testid={`gallery-tab-${tab.id}`}
+                        className="exp-reset-link"
+                        onClick={resetFilters}
                       >
-                        <span>{tab.labelAr}</span>
-                        <span className="fl-cat-tab__count emb-tabular" dir="ltr">
-                          {tab.badge}
-                        </span>
+                        إعادة ضبط
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <header className="fl-hero">
-                <h1 className="fl-hero__title">{pageHeadingTitle}</h1>
-                <p className="fl-hero__subtitle">{pageHeadingSub}</p>
-
-                <div className="fl-hero__stats" aria-label="إحصائيات المعرض">
-                  <span>
-                    <strong className="emb-tabular">{WEB_REGISTRY.stats.totalWebRecords}</strong> سجل ويب حقيقي
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    <strong className="emb-tabular">{WEB_REGISTRY.stats.livePreviewCount}</strong> معاينة حية فريدة
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    <strong className="emb-tabular">
-                      {WEB_REGISTRY.stats.implementedSectionCount}/{GALLERY_SECTIONS.length}
-                    </strong>{' '}
-                    قسم منفّذ
-                  </span>
-                </div>
-              </header>
-
-              {/* Compact Frosted Search & Filter Dock (hidden on standalone Typography / 3D Labs) */}
-              {selectedSectionInfo?.id !== 'fonts' && selectedSectionInfo?.id !== 'three-d' && (
-              <div className="fl-filter-dock" role="region" aria-label="أدوات البحث والتصفية">
-                <div className="fl-filter-dock__search">
-                  <KayanField
-                    type="search"
-                    label="بحث عربي موحّد"
-                    placeholder="ابحث بالاسم أو المعرّف أو كلمات بديلة: أزرار، زجاج، انتظار…"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </div>
-
-                <div className="fl-filter-dock__selects">
-                  <div className="toolbar__select">
-                    <label htmlFor="kind-filter">النوع</label>
-                    <select
-                      id="kind-filter"
-                      value={kind}
-                      onChange={(e) => setKind(e.target.value)}
-                    >
-                      <option value="all">
-                        الكل ({WEB_REGISTRY.stats.totalWebRecords})
-                      </option>
-                      {kindOptions.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.labelAr} ({opt.count})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="toolbar__select">
-                    <label htmlFor="status-filter">الاعتماد</label>
-                    <select
-                      id="status-filter"
-                      value={status}
-                      onChange={(e) => setStatus(e.target.value)}
-                    >
-                      <option value="all">
-                        الكل ({WEB_REGISTRY.stats.totalWebRecords})
-                      </option>
-                      {statusOptions.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.labelAr} ({opt.count})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="toolbar__select">
-                    <label htmlFor="readiness-filter">المعاينة</label>
-                    <select
-                      id="readiness-filter"
-                      value={readiness}
-                      onChange={(e) =>
-                        setReadiness(e.target.value as 'all' | 'live' | 'no-preview')
-                      }
-                    >
-                      <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
-                      <option value="live">
-                        معاينة حية ({WEB_REGISTRY.stats.livePreviewCount})
-                      </option>
-                      <option value="no-preview">
-                        بلا معاينة (
-                        {WEB_REGISTRY.stats.aliasReexportCount +
-                          WEB_REGISTRY.stats.registeredNoPreviewCount}
-                        )
-                      </option>
-                    </select>
+                    )}
                   </div>
                 </div>
 
-                <div className="fl-filter-dock__status" aria-live="polite">
-                  <span>
-                    عرض <strong>{filteredEntries.length}</strong> من{' '}
-                    <strong>{WEB_REGISTRY.stats.totalWebRecords}</strong> عنصر ضمن{' '}
-                    <strong>{groupedSections.length}</strong>{' '}
-                    {groupedSections.length === 1 ? 'قسم' : 'أقسام'}
-                  </span>
-                  {hasAnyFilter && (
-                    <button
-                      type="button"
-                      className="reset-filters-btn"
-                      onClick={resetFilters}
-                    >
-                      إعادة ضبط التصفية
-                    </button>
-                  )}
-                </div>
-              </div>
-              )}
-
-              {selectedSectionInfo?.id === 'fonts' ? (
-                <TypographyLab />
-              ) : selectedSectionInfo?.id === 'three-d' ? (
-                <Suspense
-                  fallback={
-                    <div className="p6-3d-lazy-fallback" role="status" aria-live="polite">
-                      جارٍ تحميل مختبر ثلاثي الأبعاد عند الطلب فقط…
-                    </div>
-                  }
-                >
-                  <LazyThreeDWorkbench />
-                </Suspense>
-              ) : selectedSectionInfo && !selectedSectionInfo.implemented ? (
-                <div className="catalog__empty" data-testid="unimplemented-section-panel">
-                  <KayanStatePanel
-                    state="empty"
-                    title={`${selectedSectionInfo.titleAr} — قسم غير منفّذ حاليًا`}
-                    description={selectedSectionInfo.emptyNoticeAr}
-                    action={
-                      <KayanButton
-                        variant="secondary"
-                        onClick={() => selectSection('all')}
-                      >
-                        استعراض جميع الأقسام المنفّذة
-                      </KayanButton>
-                    }
-                  />
-                </div>
-              ) : groupedSections.length === 0 ? (
-                <div className="catalog__empty">
-                  <KayanStatePanel
-                    state="empty"
-                    title="لا توجد نتائج مطابقة"
-                    description="جرّب كلمة بحث أخرى أو أعد ضبط فلاتر النوع والحالة."
-                    action={
-                      <KayanButton variant="secondary" onClick={resetFilters}>
-                        إعادة ضبط التصفية
-                      </KayanButton>
-                    }
-                  />
-                </div>
-              ) : (
-                <div className="sections-stack">
-                  {groupedSections.map((group) => {
-                    const useTwoCol =
-                      group.section.id === 'sections-templates' ||
-                      group.section.id === 'agents' ||
-                      group.section.id === 'icons' ||
-                      group.items.length <= 2;
-
-                    return (
-                      <section
-                        key={group.section.id}
-                        id={`section-${group.section.id}`}
-                        className="fl-section"
-                        aria-labelledby={`group-heading-${group.section.id}`}
-                      >
-                        <header className="fl-section__header">
-                          <h2 id={`group-heading-${group.section.id}`}>
-                            <span>{group.section.titleAr}</span>
-                            <sup className="fl-section__count" dir="ltr">
-                              {String(group.items.length).padStart(2, '0')}
-                            </sup>
-                          </h2>
-                          <p>{group.section.subtitleAr}</p>
-                        </header>
-
-                        {activeSection === 'icons' && group.section.id === 'icons' && (
-                          <IconsWorkbench />
-                        )}
-
-                        {activeSection === 'states-loading' &&
-                          group.section.id === 'states-loading' && <UiStatesLab />}
-
-                        {activeSection === 'components' &&
-                          group.section.id === 'components' && (
-                            <Phase4Workbench context="gallery" defaultGroup="components" />
-                          )}
-
-                        {activeSection === 'tabs-cards' &&
-                          group.section.id === 'tabs-cards' && (
-                            <Phase4Workbench context="gallery" defaultGroup="tabs-cards" />
-                          )}
-
-                        {activeSection === 'motion' && group.section.id === 'motion' && (
-                          <MotionLabWorkbench />
-                        )}
-
-                        {activeSection === 'shapes-effects' &&
-                          group.section.id === 'shapes-effects' && <ShapesEffectsLab />}
-
-                        {activeSection === 'agents' && group.section.id === 'agents' && (
-                          <AgentsWorkbench />
-                        )}
-
-                        {activeSection === 'all' &&
-                          !hasSearchOrAttributeFilter &&
-                          (group.section.id === 'icons' ||
-                            group.section.id === 'states-loading' ||
-                            group.section.id === 'components' ||
-                            group.section.id === 'tabs-cards' ||
-                            group.section.id === 'motion' ||
-                            group.section.id === 'shapes-effects' ||
-                            group.section.id === 'agents') && (
-                            <div className="p3-section-launch">
-                              <span>
-                                {group.section.id === 'icons'
-                                  ? 'مختبر المرحلة 03: مكتبة الأيقونات (8 تصنيفات + نسخ SVG/React + عكس RTL الاتجاهي)'
-                                  : group.section.id === 'states-loading'
-                                    ? 'مختبر المرحلة 03: حالات الواجهة الـ 15 ومحاكي الإلغاء وإعادة المحاولة'
-                                    : group.section.id === 'components'
-                                      ? 'مختبر المرحلة 04: المكوّنات المشتركة وضوابط المخطط ومنظومة الجدول والفلاتر والتأكيد بالسحب'
-                                      : group.section.id === 'tabs-cards'
-                                        ? 'مختبر المرحلة 04: البطاقات الخمس والتبويبات الموحّدة بلوحة المفاتيح وحفظ الأنماط'
-                                        : group.section.id === 'motion'
-                                          ? 'مختبر المرحلة 05: الحركات والتفاعلات (Fluid / G02-G03 / V07-V08 / سجل الـ 126 مقطعًا)'
-                                          : group.section.id === 'agents'
-                                            ? 'مختبر المرحلة 06: الوكيل العائم، بطاقة الوكيل المضمّنة بالحالات الخمس، والمكتب المشترك الواحد'
-                                            : 'مختبر المرحلة 04: الأشكال الهندسية والعضوية وأقنعة SVG والفواصل والمؤثرات السبعة'}
-                              </span>
-                              <button
-                                type="button"
-                                className="p3-launch-btn"
-                                onClick={() => selectSection(group.section.id)}
-                              >
-                                فتح المختبر الكامل ↗
-                              </button>
-                            </div>
-                          )}
-
-                        <div
-                          className={`catalog-grid${useTwoCol ? ' catalog-grid--two' : ''}`}
+                {/* Row 2: Clean Category Tabs Strip */}
+                <div className="exp-cat-bar" role="region" aria-label="تبويبات فئات المعرض">
+                  <div
+                    className="exp-cat-tabs"
+                    role="tablist"
+                    aria-label="تصفية المعرض حسب الفئة"
+                    data-testid="gallery-category-tabs"
+                  >
+                    {categoryTabs.map((tab, idx) => {
+                      const isSelected = activeSection === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isSelected}
+                          tabIndex={isSelected ? 0 : -1}
+                          className={`exp-cat-tab${isSelected ? ' is-active' : ''}`}
+                          onClick={() => selectSection(tab.id)}
+                          onKeyDown={(e) => handleCategoryTabKeyDown(e, idx)}
+                          data-testid={`gallery-tab-${tab.id}`}
                         >
-                          {group.items.map((entry) => (
-                            <CatalogCard key={entry.record.id} entry={entry} />
-                          ))}
-                        </div>
-                      </section>
-                    );
-                  })}
+                          <span>{tab.labelAr}</span>
+                          <span className="exp-cat-tab__count emb-tabular" dir="ltr">
+                            {tab.badge}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Row 3: Full-Width Sleek Search Bar (hidden only on standalone Labs) */}
+                {selectedSectionInfo?.id !== 'fonts' &&
+                  selectedSectionInfo?.id !== 'three-d' &&
+                  selectedSectionInfo?.id !== 'design-systems' && (
+                    <div className="exp-search-wrap" role="search" aria-label="البحث في المعرض">
+                      <label htmlFor="gallery-search-input" className="exp-sr-only">
+                        بحث عربي موحّد
+                      </label>
+                      <span className="exp-search-icon" aria-hidden="true">
+                        <KayanIcon name="search" size={17} strokeWidth={2} />
+                      </span>
+                      <input
+                        ref={searchInputRef}
+                        id="gallery-search-input"
+                        type="search"
+                        className="exp-search-input"
+                        placeholder="ابحث بالاسم أو المعرّف أو الوظيفة: أزرار، زجاج، تبويبات، انتظار…"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                      />
+                      {query.trim() !== '' ? (
+                        <button
+                          type="button"
+                          className="exp-search-clear"
+                          onClick={() => {
+                            setQuery('');
+                            searchInputRef.current?.focus();
+                          }}
+                          aria-label="مسح البحث"
+                        >
+                          مسح
+                        </button>
+                      ) : (
+                        <span className="exp-search-hint" aria-hidden="true">
+                          اضغط <kbd>/</kbd> للبحث
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                {selectedSectionInfo && (
+                  <p className="exp-section-lead">{pageHeadingSub}</p>
+                )}
+
+                {selectedSectionInfo?.id === 'fonts' ? (
+                  <TypographyLab />
+                ) : selectedSectionInfo?.id === 'three-d' ? (
+                  <Suspense
+                    fallback={
+                      <div className="p6-3d-lazy-fallback" role="status" aria-live="polite">
+                        جارٍ تحميل مختبر ثلاثي الأبعاد عند الطلب فقط…
+                      </div>
+                    }
+                  >
+                    <LazyThreeDWorkbench />
+                  </Suspense>
+                ) : selectedSectionInfo?.id === 'design-systems' ? (
+                  <DesignSystemsGallery />
+                ) : selectedSectionInfo && !selectedSectionInfo.implemented ? (
+                  <div className="catalog__empty" data-testid="unimplemented-section-panel">
+                    <KayanStatePanel
+                      state="empty"
+                      title={`${selectedSectionInfo.titleAr} — قسم غير منفّذ حاليًا`}
+                      description={selectedSectionInfo.emptyNoticeAr}
+                      action={
+                        <KayanButton
+                          variant="secondary"
+                          onClick={() => selectSection('all')}
+                        >
+                          استعراض جميع الأقسام المنفّذة
+                        </KayanButton>
+                      }
+                    />
+                  </div>
+                ) : groupedSections.length === 0 ? (
+                  <div className="catalog__empty">
+                    <KayanStatePanel
+                      state="empty"
+                      title="لا توجد نتائج مطابقة"
+                      description="جرّب كلمة بحث أخرى أو أعد ضبط فلاتر النوع والحالة."
+                      action={
+                        <KayanButton variant="secondary" onClick={resetFilters}>
+                          إعادة ضبط التصفية
+                        </KayanButton>
+                      }
+                    />
+                  </div>
+                ) : (
+                  <div className="exp-sections-stack">
+                    {(() => {
+                      let runningCardIndex = 0;
+                      return groupedSections.map((group) => {
+                        const hasFullWorkbench =
+                          group.section.id === 'icons' ||
+                          group.section.id === 'states-loading' ||
+                          group.section.id === 'components' ||
+                          group.section.id === 'tabs-cards' ||
+                          group.section.id === 'motion' ||
+                          group.section.id === 'shapes-effects' ||
+                          group.section.id === 'agents' ||
+                          group.section.id === 'sections-templates';
+
+                        return (
+                          <section
+                            key={group.section.id}
+                            id={`section-${group.section.id}`}
+                            className="exp-section"
+                            aria-labelledby={`group-heading-${group.section.id}`}
+                          >
+                            <header className="exp-section__header">
+                              <div className="exp-section__title-wrap">
+                                <h2 id={`group-heading-${group.section.id}`}>
+                                  <span>{group.section.titleAr}</span>
+                                  <span className="exp-section__count emb-tabular" dir="ltr">
+                                    {String(group.items.length).padStart(2, '0')}
+                                  </span>
+                                </h2>
+                                <p>{group.section.subtitleAr}</p>
+                              </div>
+
+                              {activeSection === 'all' &&
+                                !hasSearchOrAttributeFilter &&
+                                hasFullWorkbench && (
+                                  <button
+                                    type="button"
+                                    className="exp-section__lab-link"
+                                    onClick={() => selectSection(group.section.id)}
+                                  >
+                                    <span>فتح المختبر الكامل</span>
+                                    <KayanIcon name="arrow-up-right" size={14} />
+                                  </button>
+                                )}
+                            </header>
+
+                            {activeSection === 'icons' && group.section.id === 'icons' && (
+                              <IconsWorkbench />
+                            )}
+
+                            {activeSection === 'states-loading' &&
+                              group.section.id === 'states-loading' && <UiStatesLab />}
+
+                            {activeSection === 'components' &&
+                              group.section.id === 'components' && (
+                                <Phase4Workbench context="gallery" defaultGroup="components" />
+                              )}
+
+                            {activeSection === 'tabs-cards' &&
+                              group.section.id === 'tabs-cards' && (
+                                <Phase4Workbench context="gallery" defaultGroup="tabs-cards" />
+                              )}
+
+                            {activeSection === 'motion' && group.section.id === 'motion' && (
+                              <MotionLabWorkbench />
+                            )}
+
+                            {activeSection === 'shapes-effects' &&
+                              group.section.id === 'shapes-effects' && <ShapesEffectsLab />}
+
+                            {activeSection === 'agents' && group.section.id === 'agents' && (
+                              <AgentsWorkbench />
+                            )}
+
+                            {activeSection === 'sections-templates' &&
+                              group.section.id === 'sections-templates' && <TemplatesWorkbench />}
+
+                            <div className="exp-grid">
+                              {group.items.map((entry) => {
+                                const currentIndex = runningCardIndex++;
+                                return (
+                                  <CatalogCard
+                                    key={entry.record.id}
+                                    entry={entry}
+                                    cardIndex={currentIndex}
+                                  />
+                                );
+                              })}
+                              {!hasSearchOrAttributeFilter &&
+                                (LOCAL_INTAKE_BY_SECTION.get(group.section.id) ?? []).map((entry) => {
+                                  const currentIndex = runningCardIndex++;
+                                  return (
+                                    <CatalogCard
+                                      key={entry.record.id}
+                                      entry={entry}
+                                      cardIndex={currentIndex}
+                                    />
+                                  );
+                                })}
+                            </div>
+                          </section>
+                        );
+                      });
+                    })()}
 
                   {activeSection === 'all' &&
                     !hasSearchOrAttributeFilter &&
@@ -803,19 +940,21 @@ export function App() {
                       >
                         <div className="unimplemented-banner__head">
                           <h3 id="unimplemented-sections-heading">
-                            أقسام الكتالوج المحجوزة ({unimplementedSections.length} من ١١)
+                            مختبرات المعرض المستقلة ({unimplementedSections.length} من ١١)
                           </h3>
                           <p>
-                            مختبر الخطوط (المرحلة 03) ومختبر ثلاثي الأبعاد بالتحميل الكسول (المرحلة
-                            06) متاحان محليًا للمعاينة الآن؛ بينما يبقى قسم أنظمة التصميم محجوزًا
-                            للمرحلة 08.
+                            مختبر الخطوط (المرحلة 03)، ومختبر ثلاثي الأبعاد بالتحميل الكسول
+                            (المرحلة 06)، وأنظمة التصميم الجاهزة الثلاثة (المرحلة 08) متاحة جميعًا
+                            للمعاينة المباشرة مع الحفاظ على سجل الكتالوج المركزي دون تعديل.
                           </p>
                         </div>
                         <div className="unimplemented-grid">
                           {unimplementedSections.map((sec) => {
                             const isFontsLab = sec.id === 'fonts';
                             const isThreeDLab = sec.id === 'three-d';
-                            const hasStandaloneLab = isFontsLab || isThreeDLab;
+                            const isDesignSystemsLab = sec.id === 'design-systems';
+                            const hasStandaloneLab =
+                              isFontsLab || isThreeDLab || isDesignSystemsLab;
                             return (
                               <div key={sec.id} className="unimplemented-card">
                                 <div className="unimplemented-card__top">
@@ -836,7 +975,9 @@ export function App() {
                                     ? 'مختبر خطوط Tajawal وIBM Plex Mono والبدائل المعتمدة متاح للمعاينة الآن (دون سجلات خطوط مستقلة في الكتالوج المركزي بعد).'
                                     : isThreeDLab
                                       ? 'مختبر المشاهد ثلاثية الأبعاد (عارض المنتج الدوّار + مشهد المكتب المشترك) يُحمّل بشكل كسول عند الفتح فقط مع بديل ثابت لغياب WebGL وتقليل الحركة.'
-                                      : sec.emptyNoticeAr}
+                                      : isDesignSystemsLab
+                                        ? 'ثلاثة أنظمة تصميم قابلة لإعادة الاستخدام (كيان الأساسي، التجارة، لوحات البيانات) على نفس المكوّنات مع خيار «نسخ النظام» قبل التعديل.'
+                                        : sec.emptyNoticeAr}
                                 </p>
                                 {hasStandaloneLab && (
                                   <button
@@ -844,7 +985,11 @@ export function App() {
                                     className="p3-launch-btn"
                                     onClick={() => selectSection(sec.id)}
                                   >
-                                    {isThreeDLab ? 'فتح مختبر ثلاثي الأبعاد ↗' : 'فتح مختبر الخطوط ↗'}
+                                    {isThreeDLab
+                                      ? 'فتح مختبر ثلاثي الأبعاد ↗'
+                                      : isDesignSystemsLab
+                                        ? 'فتح أنظمة التصميم ↗'
+                                        : 'فتح مختبر الخطوط ↗'}
                                   </button>
                                 )}
                               </div>
@@ -855,7 +1000,8 @@ export function App() {
                     )}
                 </div>
               )}
-            </>
+              </div>
+            </GalleryMotionProvider>
           )}
         </div>
       </main>
@@ -1013,7 +1159,8 @@ export function App() {
               </span>
             </button>
             {WEB_REGISTRY.sections.map((sec) => {
-              const isStandaloneLab = sec.id === 'fonts' || sec.id === 'three-d';
+              const isStandaloneLab =
+                sec.id === 'fonts' || sec.id === 'three-d' || sec.id === 'design-systems';
               return (
                 <button
                   key={sec.id}
@@ -1029,9 +1176,11 @@ export function App() {
                       ? sec.count
                       : sec.id === 'three-d'
                         ? 'مختبر 3D'
-                        : isStandaloneLab
-                          ? 'مختبر'
-                          : 'غير منفّذ'}
+                        : sec.id === 'design-systems'
+                          ? '03 أنظمة'
+                          : isStandaloneLab
+                            ? 'مختبر'
+                            : 'غير منفّذ'}
                   </span>
                 </button>
               );

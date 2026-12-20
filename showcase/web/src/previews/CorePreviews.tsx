@@ -16,6 +16,7 @@ import {
   type KayanState,
 } from '../../../../packages/web/src';
 import type { LabValues } from '../catalog/componentMeta';
+import type { PreviewDemoState } from '../components/galleryMotionModel';
 
 export const CORE_PREVIEW_IDS = new Set([
   'button',
@@ -35,6 +36,7 @@ interface CorePreviewProps {
   mode: 'card' | 'lab';
   lab?: LabValues;
   replayKey?: number;
+  demo?: PreviewDemoState;
 }
 
 function SheetPreview({ side }: { side: 'start' | 'end' | 'bottom' }) {
@@ -71,13 +73,27 @@ function SheetPreview({ side }: { side: 'start' | 'end' | 'bottom' }) {
   );
 }
 
-function AdaptiveNavPreview({ mode }: { mode: 'auto' | 'rail' | 'bottom' }) {
-  const [activeId, setActiveId] = useState('overview');
+const NAV_IDS = ['overview', 'store', 'stats'] as const;
+
+function AdaptiveNavPreview({
+  mode,
+  cardDemoTick,
+}: {
+  mode: 'auto' | 'rail' | 'bottom';
+  cardDemoTick?: number;
+}) {
+  const [userIndex, setUserIndex] = useState<number | null>(null);
+  const autoIndex = cardDemoTick !== undefined ? cardDemoTick % NAV_IDS.length : 0;
+  const activeId = NAV_IDS[userIndex !== null ? userIndex : autoIndex];
+
   return (
     <KayanAdaptiveNavigation
       mode={mode}
       activeId={activeId}
-      onChange={setActiveId}
+      onChange={(nextId) => {
+        const idx = NAV_IDS.indexOf(nextId as (typeof NAV_IDS)[number]);
+        if (idx >= 0) setUserIndex(idx);
+      }}
       aria-label="معاينة التنقّل المتكيّف"
       items={[
         { id: 'overview', label: 'الرئيسية', icon: <KayanIcon name="layers" size={16} /> },
@@ -88,13 +104,18 @@ function AdaptiveNavPreview({ mode }: { mode: 'auto' | 'rail' | 'bottom' }) {
   );
 }
 
-export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewProps) {
+export function CorePreview({ id, mode, lab = {}, replayKey = 0, demo }: CorePreviewProps) {
   const [clicks, setClicks] = useState(0);
+  const cardTick = mode === 'card' ? (demo?.tick ?? 0) : 0;
+  const cardActive = mode === 'card' && Boolean(demo?.active);
 
   if (id === 'button') {
     const variant = (lab.variant as KayanButtonVariant) ?? 'primary';
     const size = (lab.size as KayanButtonSize) ?? 'md';
-    const loading = Boolean(lab.loading);
+    const loading =
+      mode === 'lab'
+        ? Boolean(lab.loading)
+        : cardActive && cardTick % 2 === 1;
     const disabled = Boolean(lab.disabled);
     const fullWidth = Boolean(lab.fullWidth);
     return (
@@ -107,7 +128,11 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
           fullWidth={fullWidth}
           onClick={() => setClicks((c) => c + 1)}
         >
-          {clicks > 0 && mode === 'lab' ? `تم الحفظ (${clicks})` : 'حفظ التغييرات'}
+          {clicks > 0 && mode === 'lab'
+            ? `تم الحفظ (${clicks})`
+            : loading
+              ? 'جارٍ الحفظ…'
+              : 'حفظ التغييرات'}
         </KayanButton>
       </div>
     );
@@ -128,7 +153,11 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
   }
 
   if (id === 'field') {
-    const feedback = (lab.feedback as string) ?? 'hint';
+    const demoFeedbackOrder = ['hint', 'success', 'error'] as const;
+    const feedback =
+      mode === 'lab'
+        ? ((lab.feedback as string) ?? 'hint')
+        : demoFeedbackOrder[cardTick % demoFeedbackOrder.length];
     const fieldSize = (lab.fieldSize as 'sm' | 'md' | 'lg') ?? 'md';
     const type = (lab.type as string) ?? 'email';
     const disabled = Boolean(lab.disabled);
@@ -149,7 +178,11 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
   }
 
   if (id === 'state-panel') {
-    const state = (lab.state as KayanState) ?? 'success';
+    const demoStates: KayanState[] = ['success', 'loading', 'empty', 'error'];
+    const state =
+      mode === 'lab'
+        ? ((lab.state as KayanState) ?? 'success')
+        : demoStates[cardTick % demoStates.length];
     const copy: Record<KayanState, [string, string]> = {
       loading: ['جارٍ تجهيز البيانات', 'نحضّر محتوى الصفحة الآن.'],
       empty: ['لا توجد عناصر بعد', 'ستظهر السجلات هنا بمجرد إضافتها.'],
@@ -178,7 +211,7 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
     const navMode = (lab.mode as 'auto' | 'rail' | 'bottom') ?? 'auto';
     return (
       <div className="preview-full-width preview-center">
-        <AdaptiveNavPreview mode={navMode} />
+        <AdaptiveNavPreview mode={navMode} cardDemoTick={mode === 'card' ? cardTick : undefined} />
       </div>
     );
   }
@@ -211,7 +244,10 @@ export function CorePreview({ id, mode, lab = {}, replayKey = 0 }: CorePreviewPr
   if (id === 'swipe-confirm') {
     const disabled = Boolean(lab.disabled);
     return (
-      <div className="preview-full-width" key={replayKey}>
+      <div
+        className={`preview-full-width${cardActive ? ' preview-swipe-demo' : ''}`}
+        key={`${replayKey}-${mode === 'card' ? (demo?.replayNonce ?? 0) : 0}`}
+      >
         <KayanSwipeConfirm
           label="اسحب للتأكيد الحرج"
           confirmLabel="تم التأكيد بنجاح"

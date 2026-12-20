@@ -6,6 +6,12 @@ import { FLUID_PREVIEW_IDS, FluidPreview } from './FluidPreviews';
 import type { LabValues } from '../catalog/componentMeta';
 import { WEB_REGISTRY, type ResolvedWebEntry } from '../registry/webRegistry';
 import { buildItemHash } from '../routing/router';
+import type { PreviewDemoState } from '../components/galleryMotionModel';
+import {
+  LOCAL_INTAKE_BY_ID,
+  LocalIntakePreview,
+  hasLocalIntakePreview,
+} from '../intake/localIntakeRegistry';
 
 export const BOUND_PREVIEW_IDS = new Set<string>([
   ...CORE_PREVIEW_IDS,
@@ -15,7 +21,7 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 ]);
 
 export function hasRealPreview(id: string): boolean {
-  const entry = WEB_REGISTRY.byId.get(id);
+  const entry = WEB_REGISTRY.byId.get(id) ?? LOCAL_INTAKE_BY_ID.get(id);
   return entry ? entry.previewStatus === 'live' : false;
 }
 
@@ -54,6 +60,7 @@ export interface ComponentPreviewProps {
   mode?: 'card' | 'lab';
   lab?: LabValues;
   replayKey?: number;
+  demo?: PreviewDemoState;
 }
 
 /**
@@ -67,8 +74,9 @@ export function ComponentPreview({
   mode = 'card',
   lab,
   replayKey = 0,
+  demo,
 }: ComponentPreviewProps) {
-  const resolved = entry ?? WEB_REGISTRY.byId.get(id);
+  const resolved = entry ?? WEB_REGISTRY.byId.get(id) ?? LOCAL_INTAKE_BY_ID.get(id);
 
   if (!resolved || resolved.previewStatus === 'registered-no-preview') {
     return (
@@ -106,13 +114,17 @@ export function ComponentPreview({
   if (resolved.extensionRender) {
     content = resolved.extensionRender({ mode, lab, replayKey });
   } else if (CORE_PREVIEW_IDS.has(id)) {
-    content = <CorePreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
+    content = <CorePreview id={id} mode={mode} lab={lab} replayKey={replayKey} demo={demo} />;
   } else if (MOTION_EFFECTS_PREVIEW_IDS.has(id)) {
-    content = <MotionEffectsPreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
+    content = (
+      <MotionEffectsPreview id={id} mode={mode} lab={lab} replayKey={replayKey} demo={demo} />
+    );
   } else if (RVIOS_PREVIEW_IDS.has(id)) {
-    content = <RviosPreview id={id} mode={mode} lab={lab} />;
+    content = <RviosPreview id={id} mode={mode} lab={lab} demo={demo} />;
   } else if (FLUID_PREVIEW_IDS.has(id)) {
-    content = <FluidPreview id={id} mode={mode} lab={lab} replayKey={replayKey} />;
+    content = <FluidPreview id={id} mode={mode} lab={lab} replayKey={replayKey} demo={demo} />;
+  } else if (hasLocalIntakePreview(id)) {
+    content = <LocalIntakePreview id={id} mode={mode} demo={demo} />;
   } else {
     return (
       <div className="preview-unavailable" role="status" data-preview-state="registered-no-preview">

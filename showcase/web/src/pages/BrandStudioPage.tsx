@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { KayanButton, KayanIcon } from '../../../../packages/web/src';
 import {
   APPLICATION_SCOPES,
@@ -37,9 +37,11 @@ import {
 import { BrandPreviewSandbox } from '../studio/BrandPreviewSandbox';
 import { Phase4Workbench } from '../phase4/Phase4Workbench';
 import { KayanKeyboardTabs } from '../phase4/SharedTabs';
+import { PageComposerWorkbench } from '../phase8/PageComposerWorkbench';
+import { FinalReviewWorkbench } from '../phase9/FinalReviewWorkbench';
 
 type EditorTabId = 'raw' | 'roles' | 'assignments' | 'export';
-type StudioSectionTab = 'brand' | 'components';
+type StudioSectionTab = 'brand' | 'components' | 'composer' | 'intake';
 
 interface BrandStudioPageProps {
   persisted: PersistedStudioState;
@@ -95,7 +97,38 @@ export function BrandStudioPage({
   const comparisonTheme =
     workspace.themes.find((t) => t.id !== activeTheme.id) ?? null;
 
-  const [studioSection, setStudioSection] = useState<StudioSectionTab>('brand');
+  const [studioSection, setStudioSection] = useState<StudioSectionTab>(() => {
+    if (typeof window !== 'undefined') {
+      const q = window.location.hash.split('?')[1] ?? '';
+      const tabParam = new URLSearchParams(q).get('tab');
+      if (
+        tabParam === 'composer' ||
+        tabParam === 'components' ||
+        tabParam === 'brand' ||
+        tabParam === 'intake'
+      ) {
+        return tabParam;
+      }
+    }
+    return 'brand';
+  });
+
+  useEffect(() => {
+    const onHash = () => {
+      const q = window.location.hash.split('?')[1] ?? '';
+      const tabParam = new URLSearchParams(q).get('tab');
+      if (
+        tabParam === 'composer' ||
+        tabParam === 'components' ||
+        tabParam === 'brand' ||
+        tabParam === 'intake'
+      ) {
+        setStudioSection(tabParam);
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   const [tab, setTab] = useState<EditorTabId>('raw');
   const [previewMode, setPreviewMode] = useState<ThemeMode>(globalDark ? 'dark' : 'light');
   const [undoStack, setUndoStack] = useState<StudioWorkspaceState[]>([]);
@@ -536,8 +569,17 @@ export function BrandStudioPage({
             },
             {
               id: 'components',
-              labelAr: '٢. مخصّص المكوّنات والأنماط المحفوظة (المرحلة 04)',
-              badge: 'جديد',
+              labelAr: '٢. مخصّص المكوّنات (المرحلة 04)',
+              content: null,
+            },
+            {
+              id: 'composer',
+              labelAr: '٣. مؤلّف الصفحات وأنظمة التصميم (المرحلة 08)',
+              content: null,
+            },
+            {
+              id: 'intake',
+              labelAr: '٤. المراجعة النهائية واستقبال المراجع (المرحلة 09)',
               content: null,
             },
           ]}
@@ -551,7 +593,11 @@ export function BrandStudioPage({
         </div>
       )}
 
-      {studioSection === 'components' ? (
+      {studioSection === 'intake' ? (
+        <FinalReviewWorkbench />
+      ) : studioSection === 'composer' ? (
+        <PageComposerWorkbench previewMode={previewMode} />
+      ) : studioSection === 'components' ? (
         <div
           className="p4-studio-scoped-wrap"
           data-studio-mode={previewMode}

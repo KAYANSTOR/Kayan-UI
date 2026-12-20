@@ -10,6 +10,7 @@ import {
   RVIOSWhatsAppCta,
 } from '../../../../packages/web/src';
 import type { LabValues } from '../catalog/componentMeta';
+import type { PreviewDemoState } from '../components/galleryMotionModel';
 
 export const RVIOS_PREVIEW_IDS = new Set([
   'rvios-hero',
@@ -26,16 +27,22 @@ interface RviosPreviewProps {
   id: string;
   mode: 'card' | 'lab';
   lab?: LabValues;
+  demo?: PreviewDemoState;
 }
 
-export function RviosPreview({ id, mode, lab = {} }: RviosPreviewProps) {
+export function RviosPreview({ id, mode, lab = {}, demo }: RviosPreviewProps) {
   const [railIndex, setRailIndex] = useState<number>(
     lab.active !== undefined ? Number(lab.active) : 0,
   );
+  const [userPickedRail, setUserPickedRail] = useState(false);
   const [heroNote, setHeroNote] = useState<string | null>(null);
 
   const activeRail =
-    mode === 'lab' && lab.active !== undefined ? Number(lab.active) : railIndex;
+    mode === 'lab' && lab.active !== undefined
+      ? Number(lab.active)
+      : mode === 'card' && !userPickedRail && demo
+        ? demo.tick % 4
+        : railIndex;
 
   if (id === 'rvios-hero') {
     return (
@@ -59,7 +66,13 @@ export function RviosPreview({ id, mode, lab = {} }: RviosPreviewProps) {
   if (id === 'rvios-service-rail') {
     return (
       <div className={mode === 'card' ? 'rvios-stage rvios-stage--compact' : 'rvios-stage'}>
-        <RVIOSServiceRail active={activeRail} onChange={setRailIndex} />
+        <RVIOSServiceRail
+          active={activeRail}
+          onChange={(idx) => {
+            setUserPickedRail(true);
+            setRailIndex(idx);
+          }}
+        />
       </div>
     );
   }
@@ -106,7 +119,14 @@ export function RviosPreview({ id, mode, lab = {} }: RviosPreviewProps) {
 
   if (id === 'rvios-testimonial') {
     return (
-      <div className={mode === 'card' ? 'rvios-stage rvios-stage--compact' : 'rvios-stage'}>
+      <div
+        className={mode === 'card' ? 'rvios-stage rvios-stage--compact' : 'rvios-stage'}
+        onClick={(e) => {
+          if (mode === 'card' && (e.target as HTMLElement).closest('a')) {
+            e.preventDefault();
+          }
+        }}
+      >
         <RVIOSTestimonial />
       </div>
     );
@@ -114,10 +134,13 @@ export function RviosPreview({ id, mode, lab = {} }: RviosPreviewProps) {
 
   if (id === 'rvios-whatsapp-cta') {
     return (
-      <RVIOSWhatsAppCta
-        href="#catalog"
-        label="راسلنا على واتساب"
-      />
+      <div
+        onClick={(e) => {
+          if (mode === 'card') e.preventDefault();
+        }}
+      >
+        <RVIOSWhatsAppCta href="#catalog" label="راسلنا على واتساب" />
+      </div>
     );
   }
 

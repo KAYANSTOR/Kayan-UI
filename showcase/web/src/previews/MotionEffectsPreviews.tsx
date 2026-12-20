@@ -15,6 +15,7 @@ import {
   type KayanIconName,
 } from '../../../../packages/web/src';
 import type { LabValues } from '../catalog/componentMeta';
+import type { PreviewDemoState } from '../components/galleryMotionModel';
 
 export const MOTION_EFFECTS_PREVIEW_IDS = new Set([
   'reveal',
@@ -36,6 +37,7 @@ interface MotionEffectsPreviewProps {
   mode: 'card' | 'lab';
   lab?: LabValues;
   replayKey?: number;
+  demo?: PreviewDemoState;
 }
 
 export function MotionEffectsPreview({
@@ -43,9 +45,13 @@ export function MotionEffectsPreview({
   mode,
   lab = {},
   replayKey = 0,
+  demo,
 }: MotionEffectsPreviewProps) {
   const [localReplay, setLocalReplay] = useState(0);
-  const effectiveKey = `${replayKey}-${localReplay}`;
+  const demoNonce = mode === 'card' ? (demo?.replayNonce ?? 0) : 0;
+  const cardTick = mode === 'card' ? (demo?.tick ?? 0) : 0;
+  const cardActive = mode === 'card' && Boolean(demo?.active);
+  const effectiveKey = `${replayKey}-${localReplay}-${demoNonce}`;
 
   if (id === 'reveal') {
     const delay = typeof lab.delay === 'number' ? lab.delay : 0;
@@ -59,7 +65,7 @@ export function MotionEffectsPreview({
             </p>
           </KayanCard>
         </KayanReveal>
-        {mode === 'card' && (
+        {mode === 'card' && !demo && (
           <button
             type="button"
             className="preview-mini-action"
@@ -74,15 +80,18 @@ export function MotionEffectsPreview({
 
   if (id === 'press') {
     const disabled = Boolean(lab.disabled);
+    const demoPressed = cardActive && cardTick % 2 === 1;
     return (
-      <KayanPress disabled={disabled}>
-        <KayanCard variant="outlined" padding="md" className="preview-press-card">
-          <strong>{disabled ? 'تأثير الضغط معطّل' : 'اضغط أو مرّر المؤشر'}</strong>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
-            استجابة انكماش خفيفة للأسطح التفاعلية
-          </p>
-        </KayanCard>
-      </KayanPress>
+      <div className="preview-press-demo-wrap" data-demo-pressed={demoPressed ? 'true' : undefined}>
+        <KayanPress disabled={disabled}>
+          <KayanCard variant="outlined" padding="md" className="preview-press-card">
+            <strong>{disabled ? 'تأثير الضغط معطّل' : 'اضغط أو مرّر المؤشر'}</strong>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
+              استجابة انكماش خفيفة للأسطح التفاعلية
+            </p>
+          </KayanCard>
+        </KayanPress>
+      </div>
     );
   }
 
@@ -100,7 +109,7 @@ export function MotionEffectsPreview({
             ٠٣ · التحقق والاعتماد
           </KayanCard>
         </KayanStagger>
-        {mode === 'card' && (
+        {mode === 'card' && !demo && (
           <button
             type="button"
             className="preview-mini-action"
@@ -125,7 +134,11 @@ export function MotionEffectsPreview({
   }
 
   if (id === 'glow') {
-    const tone = (lab.tone as 'primary' | 'accent' | 'success') ?? 'primary';
+    const tones = ['primary', 'accent', 'success'] as const;
+    const tone =
+      mode === 'lab'
+        ? ((lab.tone as 'primary' | 'accent' | 'success') ?? 'primary')
+        : tones[cardTick % tones.length];
     return (
       <div className="preview-glow-stage">
         <KayanGlow tone={tone}>
@@ -171,15 +184,18 @@ export function MotionEffectsPreview({
   }
 
   if (id === 'interactive-tilt') {
+    const tiltPhase = cardActive ? String(cardTick % 4) : undefined;
     return (
-      <KayanTilt>
-        <KayanCard variant="elevated" padding="md">
-          <strong>ميلان ثلاثي الأبعاد</strong>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
-            مرّر المؤشر لمعاينة المنظور اللطيف
-          </p>
-        </KayanCard>
-      </KayanTilt>
+      <div className="preview-tilt-demo-wrap" data-demo-tilt={tiltPhase}>
+        <KayanTilt>
+          <KayanCard variant="elevated" padding="md">
+            <strong>ميلان ثلاثي الأبعاد</strong>
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
+              مرّر المؤشر لمعاينة المنظور اللطيف
+            </p>
+          </KayanCard>
+        </KayanTilt>
+      </div>
     );
   }
 

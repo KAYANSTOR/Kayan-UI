@@ -19,7 +19,10 @@ import {
   buildDirectItemUrl,
   buildGalleryHash,
   buildItemHash,
+  buildStudioHash,
 } from '../routing/router';
+import { queueComponentForStudioComposer } from '../phase8/designSystemsModel';
+import { LOCAL_INTAKE_BY_ID } from '../intake/localIntakeRegistry';
 
 interface ItemDetailPageProps {
   itemId: string;
@@ -52,7 +55,8 @@ async function copyTextSafe(text: string): Promise<boolean> {
 }
 
 export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPageProps) {
-  const entry: ResolvedWebEntry | undefined = registry.byId.get(itemId);
+  const entry: ResolvedWebEntry | undefined =
+    registry.byId.get(itemId) ?? LOCAL_INTAKE_BY_ID.get(itemId);
   const [lab, setLab] = useState<LabValues>({});
   const [replayKey, setReplayKey] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -193,6 +197,16 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
               <span>نسخ الرابط</span>
             )}
           </KayanButton>
+          {previewStatus === 'live' && (
+            <a
+              href={`${buildStudioHash()}?tab=composer`}
+              className="route-btn-link route-btn-link--sm"
+              data-testid="item-add-to-composer"
+              onClick={() => queueComponentForStudioComposer(record.id)}
+            >
+              إضافة لمؤلّف الصفحات ↗
+            </a>
+          )}
           <a href={buildGalleryHash(entry.section)} className="route-btn-link route-btn-link--ghost route-btn-link--sm">
             العودة للقسم
           </a>

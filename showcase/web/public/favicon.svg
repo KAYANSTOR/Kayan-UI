@@ -1,1 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#12251b"/><path d="M18 48V16h8v13l14-13h10L34 31l17 17H40L26 34v14z" fill="#b8ef8a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Kayan UI App Icon">
+  <defs>
+    <!-- Deep obsidian-teal glass backdrop -->
+    <linearGradient id="kayan-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f29" />
+      <stop offset="52%" stop-color="#0a1620" />
+      <stop offset="100%" stop-color="#071217" />
+    </linearGradient>
+
+    <!-- Soft ambient internal refraction glow -->
+    <radialGradient id="kayan-glow-sky" cx="28%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48" />
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="kayan-glow-mint" cx="78%" cy="82%" r="58%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Rear frosted glass plate -->
+    <linearGradient id="kayan-plate-fill" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#bae6fd" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04" />
+    </linearGradient>
+
+    <linearGradient id="kayan-plate-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+      <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.28" />
+    </linearGradient>
+
+    <!-- Top specular glass dome sheen -->
+    <linearGradient id="kayan-sheen" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Kayan K vertical glass pillar -->
+    <linearGradient id="kayan-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#e0f2fe" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.72" />
+    </linearGradient>
+
+    <!-- Kayan K upper sky crystal wing -->
+    <linearGradient id="kayan-upper-wing" x1="15%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.96" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.82" />
+    </linearGradient>
+
+    <!-- Kayan K lower emerald crystal leg -->
+    <linearGradient id="kayan-lower-leg" x1="10%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.94" />
+      <stop offset="55%" stop-color="#34d399" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.82" />
+    </linearGradient>
+
+    <!-- Outer squircle specular rim -->
+    <linearGradient id="kayan-outer-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.24" />
+    </linearGradient>
+
+    <!-- Soft drop shadow for layered glass elevation -->
+    <filter id="kayan-glass-shadow" x="-16%" y="-16%" width="132%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#02080d" flood-opacity="0.46" />
+    </filter>
+  </defs>
+
+  <!-- Base rounded squircle icon container -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kayan-bg)" />
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kayan-glow-sky)" />
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#kayan-glow-mint)" />
+
+  <!-- Upper curved glass light reflection -->
+  <path
+    d="M128 18 H384 C446 18 494 66 494 128 V186 C418 228 338 248 256 248 C174 248 94 228 18 186 V128 C18 66 66 18 128 18 Z"
+    fill="url(#kayan-sheen)"
+  />
+
+  <!-- Mid-layer floating translucent frosted glass frame -->
+  <rect
+    x="74"
+    y="74"
+    width="364"
+    height="364"
+    rx="74"
+    fill="url(#kayan-plate-fill)"
+    stroke="url(#kayan-plate-rim)"
+    stroke-width="3"
+    filter="url(#kayan-glass-shadow)"
+  />
+
+  <!-- Subtle diagonal glass refraction facet inside the frosted plate -->
+  <path
+    d="M148 76 H364 C403 76 436 109 436 148 V224 L134 398 C100 385 76 352 76 314 V148 C76 109 109 76 148 76 Z"
+    fill="#ffffff"
+    fill-opacity="0.045"
+  />
+
+  <!-- Foreground sculpted Kayan "K" translucent glass monogram -->
+  <g filter="url(#kayan-glass-shadow)">
+    <!-- Lower emerald glass wing (behind upper wing at nexus for depth) -->
+    <path
+      d="M212 246 L276 236 L378 366 C388 378 379 394 364 394 H302 C291 394 281 389 274 380 L204 288 C197 278 201 248 212 246 Z"
+      fill="url(#kayan-lower-leg)"
+      stroke="#d1fae5"
+      stroke-opacity="0.55"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Upper sky-cyan crystal wing -->
+    <path
+      d="M206 266 L300 132 C307 123 317 118 328 118 H378 C392 118 400 134 391 146 L278 286 C267 299 248 302 234 294 L210 280 C203 276 202 271 206 266 Z"
+      fill="url(#kayan-upper-wing)"
+      stroke="#e0f2fe"
+      stroke-opacity="0.65"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Primary frosted-white vertical K pillar -->
+    <rect
+      x="134"
+      y="118"
+      width="68"
+      height="276"
+      rx="26"
+      fill="url(#kayan-stem)"
+      stroke="#ffffff"
+      stroke-opacity="0.82"
+      stroke-width="2.5"
+    />
+
+    <!-- Specular refractive prism highlight at the crystal intersection -->
+    <path
+      d="M202 246 L252 214 L276 254 L232 288 Z"
+      fill="#ffffff"
+      fill-opacity="0.34"
+    />
+  </g>
+
+  <!-- Crisp outer beveled glass rim -->
+  <rect
+    x="18"
+    y="18"
+    width="476"
+    height="476"
+    rx="110"
+    fill="none"
+    stroke="url(#kayan-outer-rim)"
+    stroke-width="4"
+  />
+</svg>
