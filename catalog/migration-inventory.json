@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-22",
   "scope": "initial-read-only-audit",
   "sources": [
     {
@@ -18,10 +18,20 @@
       "last_commit_at": "2026-12-06T05:16:51+00:00",
       "file_count_observed": 2539,
       "notes": "Private Web UI/UX reference repository; read-only audit."
+    },
+    {
+      "id": "guanmo-ai/ui-moments",
+      "repository": "https://github.com/guanmo-ai/ui-moments",
+      "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
+      "last_commit_at": "2026-11-28T07:19:58+00:00",
+      "license": "MIT (project); third-party licenses recorded by upstream",
+      "file_count_observed": 674,
+      "examples_observed": 325,
+      "notes": "Static release generated from source main; included as a separate reference gallery to preserve all original visuals and interactions. Not a canonical Kayan component package."
     }
   ],
   "summary": {
-    "source_units": 19,
+    "source_units": 20,
     "move_now": 0,
     "merge_after_review": 9,
     "rebuild": 5,
@@ -30,7 +40,8 @@
     "component_candidates": 46,
     "flutter_packages": 5,
     "flutter_skills_observed": 80,
-    "web_vendor_packages": 2
+    "web_vendor_packages": 2,
+    "reference_gallery_examples": 325
   },
   "units": [
     {
@@ -351,7 +362,19 @@
       "target": "packages/web/package.json and root workspace",
       "reason": "القائمة واسعة ومناسبة للكتالوج، لكنها ليست كلها dependencies يجب تثبيتها في المكتبة.",
       "follow_up": "اعتماد أقل مجموعة لازمة: React, Storybook, testing, accessibility ثم إضافة الباقي عند الحاجة."
+    },
+    {
+      "id": "ui-moments-reference-gallery",
+      "source": "guanmo-ai/ui-moments",
+      "source_path": "_site/",
+      "kind": "interactive-reference-gallery",
+      "classification": "external-reference-gallery",
+      "decision": "embed-static-release",
+      "target": "showcase/web/public/ui-moments/",
+      "examples": 325,
+      "reason": "Preserve the source designs, motion, interactions, and existing third-party license notices exactly instead of reducing or re-theming 325 examples. Keep these examples visibly separate from Kayan canonical components.",
+      "follow_up": "If individual examples are later promoted into canonical Kayan packages, review each one for duplicates, source license, semantic-token mapping, accessibility, tests, and per-component documentation first."
     }
   ],
-  "last_reviewed_at": "2026-12-19T03:50:00+03:00"
+  "last_reviewed_at": "2026-12-22"
 }

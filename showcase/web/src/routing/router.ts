@@ -5,6 +5,7 @@ export type AppRoute =
   | { view: 'gallery'; section: GallerySectionId | 'all' }
   | { view: 'embla' }
   | { view: 'atheros' }
+  | { view: 'ui-moments' }
   | { view: 'item'; itemId: string };
 
 const VALID_SECTION_IDS = new Set<string>(GALLERY_SECTIONS.map((s) => s.id));
@@ -28,6 +29,10 @@ export function parseHashRoute(hashInput: string): AppRoute {
 
   if (normalizedPath === '/atheros' || normalizedPath.startsWith('/atheros/')) {
     return { view: 'atheros' };
+  }
+
+  if (normalizedPath === '/ui-moments' || normalizedPath.startsWith('/ui-moments/')) {
+    return { view: 'ui-moments' };
   }
 
   if (normalizedPath.startsWith('/item/')) {
@@ -63,6 +68,10 @@ export function buildEmblaHash(): string {
 
 export function buildAtherosHash(): string {
   return '#/atheros';
+}
+
+export function buildUiMomentsHash(): string {
+  return '#/ui-moments';
 }
 
 export function buildItemHash(itemId: string): string {

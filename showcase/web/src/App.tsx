@@ -18,6 +18,7 @@ import {
   buildEmblaHash,
   buildGalleryHash,
   buildItemHash,
+  buildUiMomentsHash,
   useHashRoute,
 } from './routing/router';
 import { CatalogCard } from './components/CatalogCard';
@@ -28,6 +29,7 @@ import {
 import { ThemeToggle } from './components/ThemeToggle';
 import { applyThemeMode, type ThemeMode } from './utils/themeTransition';
 import { ItemDetailPage } from './pages/ItemDetailPage';
+import { UiMomentsGalleryPage } from './pages/UiMomentsGalleryPage';
 import { EmblaShowcasePage } from './embla';
 import { AtherosShowcasePage } from './atheros';
 import { IconsWorkbench } from './phase3/IconsWorkbench';
@@ -420,6 +422,7 @@ export function App() {
   const isItemRoute = route.view === 'item';
   const isEmblaRoute = route.view === 'embla';
   const isAtherosRoute = route.view === 'atheros';
+  const isUiMomentsRoute = route.view === 'ui-moments';
 
   const pageHeadingTitle = selectedSectionInfo
     ? selectedSectionInfo.titleAr
@@ -476,6 +479,13 @@ export function App() {
               >
                 Atheros
               </a>
+              <a
+                href={buildUiMomentsHash()}
+                className={`fl-nav__link${isUiMomentsRoute ? ' is-active' : ''}`}
+                aria-current={isUiMomentsRoute ? 'page' : undefined}
+              >
+                UI Moments · 325
+              </a>
             </nav>
 
             <div className="fl-bar__actions">
@@ -525,6 +535,14 @@ export function App() {
               >
                 <span>قوالب Atheros التفاعلية</span>
                 <span className="fl-sidebar__meta">08</span>
+              </a>
+              <a
+                href={buildUiMomentsHash()}
+                className={`fl-sidebar__item${isUiMomentsRoute ? ' is-active' : ''}`}
+                aria-current={isUiMomentsRoute ? 'page' : undefined}
+              >
+                <span>معرض UI Moments الأصلي</span>
+                <span className="fl-sidebar__meta">325</span>
               </a>
             </div>
 
@@ -601,6 +619,8 @@ export function App() {
             <EmblaShowcasePage />
           ) : route.view === 'atheros' ? (
             <AtherosShowcasePage />
+          ) : route.view === 'ui-moments' ? (
+            <UiMomentsGalleryPage />
           ) : route.view === 'item' ? (
             <ItemDetailPage itemId={route.itemId} />
           ) : (
@@ -1167,6 +1187,14 @@ export function App() {
             >
               <span>قوالب Atheros التفاعلية</span>
               <span className="mobile-drawer__meta">08 قوالب</span>
+            </a>
+            <a
+              href={buildUiMomentsHash()}
+              className={`mobile-drawer__link${isUiMomentsRoute ? ' is-active' : ''}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span>معرض UI Moments الأصلي</span>
+              <span className="mobile-drawer__meta">325 مثالًا</span>
             </a>
           </div>
 

@@ -65,6 +65,15 @@
       "version": "1.13.0",
       "status": "reviewed",
       "notes": "Official Material UI package used by Flutter 3.50.3 migration; replaces deprecated package:flutter/material.dart imports."
+    },
+    {
+      "id": "guanmo-ai/ui-moments",
+      "type": "external-reference-gallery",
+      "repository": "https://github.com/guanmo-ai/ui-moments",
+      "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
+      "license": "MIT for UI Moments project code; third-party licenses preserved in the bundled credits and notices",
+      "status": "embedded-reference-gallery",
+      "notes": "325 original interactive examples (144 featured + 181 additional) are served from showcase/web/public/ui-moments as the upstream static release so their designs and interactions remain unchanged. This reference gallery is distinct from canonical Kayan components and has no Flutter port."
     }
   ]
 }

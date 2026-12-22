@@ -8,7 +8,7 @@ import {
   computeOrderProgress,
   computeTokenBudget,
 } from './AtherosWorkspaceAndCommerce';
-import { buildAtherosHash, parseHashRoute } from '../routing/router';
+import { buildAtherosHash, buildUiMomentsHash, parseHashRoute } from '../routing/router';
 
 test('ATHEROS_CATALOG exposes all 8 requested template slugs with unique IDs', () => {
   assert.equal(ATHEROS_CATALOG.length, 8);
@@ -56,4 +56,10 @@ test('router parses and builds #/atheros route cleanly alongside existing routes
   assert.deepEqual(parseHashRoute('#/atheros'), { view: 'atheros' });
   assert.deepEqual(parseHashRoute('#/embla'), { view: 'embla' });
   assert.deepEqual(parseHashRoute('#/studio'), { view: 'gallery', section: 'all' });
+});
+
+test('router exposes the full UI Moments reference gallery as a separate route', () => {
+  assert.equal(buildUiMomentsHash(), '#/ui-moments');
+  assert.deepEqual(parseHashRoute('#/ui-moments'), { view: 'ui-moments' });
+  assert.deepEqual(parseHashRoute('#/ui-moments/'), { view: 'ui-moments' });
 });
