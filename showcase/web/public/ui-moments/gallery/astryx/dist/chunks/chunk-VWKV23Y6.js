@@ -1,0 +1,1 @@
+var o="data-astryx-edge-comp",n={keTefX:"x1kftj4p",k71WvV:"x92e2el",$$css:!0},p={inset:t=>[n,{"--x-126w13d":(e=>typeof e=="number"?e+"px":e??void 0)(`calc(-1 * ${t})`),"--x-4drmnv":(e=>typeof e=="number"?e+"px":e??void 0)(`calc(-1 * ${t})`)}]};export{o as a,p as b};

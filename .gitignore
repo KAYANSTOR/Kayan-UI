@@ -4,6 +4,7 @@
 !.env.example
 node_modules/
 dist/
+!showcase/web/public/ui-moments/**/dist/
 build/
 .dart_tool/
 .flutter-plugins

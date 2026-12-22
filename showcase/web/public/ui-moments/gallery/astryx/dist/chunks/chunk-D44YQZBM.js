@@ -1,0 +1,1 @@
+import{l as e}from"./chunk-U5VURGU5.js";import{G as t}from"./chunk-CWHCMDFD.js";function i(){return typeof navigator<"u"&&typeof navigator.vibrate=="function"}function s(n){return i()?navigator.vibrate([...e[n].value]):!1}var u=t("gestures/haptics/label-id",1);export{i as a,s as b};

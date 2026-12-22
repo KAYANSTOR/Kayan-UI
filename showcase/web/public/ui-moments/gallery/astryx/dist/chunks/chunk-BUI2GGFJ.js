@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-ETBJOIAV.js";import{a as p}from"./chunk-CWHCMDFD.js";import{b as n}from"./chunk-6DHFEWGX.js";var o=n(p(),1);var e=t("InputGroupContext",1,null);e.displayName="InputGroupContext";function u(){return(0,o.use)(e)}export{e as a,u as b};

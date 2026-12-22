@@ -1,0 +1,1 @@
+import{i as e}from"./chunk-DZKPKNK4.js";import{a as u}from"./chunk-CWHCMDFD.js";import{b as o}from"./chunk-6DHFEWGX.js";var r=o(u(),1);function i({containerRef:t}){return(0,r.useMemo)(()=>e(()=>t.current),[t])}export{i as a};

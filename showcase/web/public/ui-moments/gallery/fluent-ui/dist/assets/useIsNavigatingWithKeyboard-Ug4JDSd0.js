@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-WkwZ5CU-.js";import{Wn as t}from"./Label-CAKuJkfl.js";import{t as n}from"./useKeyborgRef-BF6DPxDt.js";var r=e(t(),1);function i(){let e=n();return r.useCallback(()=>e.current?.isNavigatingWithKeyboard()??!1,[e])}export{i as t};

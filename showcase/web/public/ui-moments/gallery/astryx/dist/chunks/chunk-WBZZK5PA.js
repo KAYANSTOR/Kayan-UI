@@ -1,0 +1,1 @@
+var o="data-astryx-layer-root",r={[o]:""};function e(t){return t.closest(`[${o}]`)}function n(t){return t.hasAttribute(o)}function s(t){return t.querySelector(`[${o}]`)!=null}export{r as a,e as b,n as c,s as d};

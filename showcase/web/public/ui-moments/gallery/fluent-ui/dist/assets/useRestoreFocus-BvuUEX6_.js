@@ -1,0 +1,1 @@
+import{Yt as e,ct as t,ht as n,ut as r}from"./Label-CAKuJkfl.js";function i(){return t(r),n({restorer:{type:e.Target}})}function a(){return t(r),n({restorer:{type:e.Source}})}export{i as n,a as t};

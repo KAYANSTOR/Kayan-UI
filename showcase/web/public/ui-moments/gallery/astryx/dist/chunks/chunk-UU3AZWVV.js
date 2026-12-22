@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-CWHCMDFD.js";import{b as o}from"./chunk-6DHFEWGX.js";var n=o(r(),1);function u(e){let t=(0,n.useRef)(e);return f(t,e),t}function f(e,t){(0,n.useInsertionEffect)(()=>{e.current=t})}export{u as a,f as b};

@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-CWHCMDFD.js";import{b as n}from"./chunk-6DHFEWGX.js";var t=n(o(),1),r=class extends t.Component{getSnapshotBeforeUpdate(e){return Object.is(e.value,this.props.value)||this.props.onBeforeChange(e.value),null}componentDidUpdate(){}render(){return null}};export{r as a};

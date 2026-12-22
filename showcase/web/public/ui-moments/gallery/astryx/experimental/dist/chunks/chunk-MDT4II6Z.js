@@ -1,0 +1,1 @@
+import{m as o}from"./chunk-LMPTFCID.js";import{b as u}from"./chunk-JCJ7XCT3.js";import{c as i}from"./chunk-DCANE7XH.js";var t=i(u(),1);function c({icon:n,...r}){return(0,t.jsx)(o,{...r,icon:n,isIconOnly:!0})}c.displayName="IconButton";export{c as a};
