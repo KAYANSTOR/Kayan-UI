@@ -107,7 +107,6 @@ const EXTRA_CATEGORY_LABELS_AR: Record<string, string> = {
   text: 'حركة النصوص',
   transitions: 'الانتقالات والتنبيهات',
   splash: 'شاشات البداية',
-  'external-reference': 'مرجع UI Moments',
 };
 
 const STATUS_LABELS_AR: Record<string, string> = {

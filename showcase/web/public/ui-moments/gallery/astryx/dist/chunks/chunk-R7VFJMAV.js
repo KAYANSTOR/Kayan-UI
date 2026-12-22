@@ -1,1 +1,0 @@
-import{a as n}from"./chunk-RKO2HL3B.js";import{a as i}from"./chunk-CWHCMDFD.js";import{b as a}from"./chunk-6DHFEWGX.js";var t=a(i(),1);function m(){let o=(0,t.use)(n);return(0,t.useMemo)(()=>{let e=new Intl.ListFormat(o.locale,{type:"conjunction",style:"narrow"});return r=>e.format(r)},[o.locale])}export{m as a};

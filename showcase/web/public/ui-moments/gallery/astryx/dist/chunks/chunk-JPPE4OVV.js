@@ -1,1 +1,0 @@
-function o(e,t){Object.getOwnPropertyDescriptor(e.ownerDocument.defaultView?.HTMLInputElement.prototype??HTMLInputElement.prototype,"value")?.set?.call(e,t),e.dispatchEvent(new Event("input",{bubbles:!0}))}export{o as a};

@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-WkwZ5CU-.js";import{Wn as t}from"./Label-CAKuJkfl.js";var n=e(t(),1);function r(e){return typeof e==`object`&&!!e&&!Array.isArray(e)&&!n.isValidElement(e)}var i=n.createContext(void 0),a=i.Provider;function o(){return n.useContext(i)??{}}export{o as n,r,a as t};

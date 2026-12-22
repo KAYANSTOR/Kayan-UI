@@ -1,1 +1,0 @@
-function o(){if(typeof navigator>"u")return!1;let t="userAgentData"in navigator?navigator.userAgentData:null;if(t&&typeof t=="object"&&"platform"in t){let n=t.platform,a=typeof n=="string"?n.trim():"";if(a!==""&&a.toLowerCase()!=="unknown")return/mac/i.test(a)}return/Mac|iPhone|iPad|iPod/.test(navigator.platform??"")}export{o as a};

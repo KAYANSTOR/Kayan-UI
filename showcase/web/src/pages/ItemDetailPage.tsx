@@ -178,7 +178,6 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
       className="item-page"
       data-item-id={record.id}
       data-preview-status={previewStatus}
-      data-reference-only={entry.referenceOnly ? 'true' : 'false'}
       aria-labelledby="item-page-title"
     >
       <nav className="item-page__breadcrumb" aria-label="مسار التنقل">
@@ -205,12 +204,6 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
             <span className={`status-text status-text--${record.status}`}>
               {getStatusLabelAr(record.status)}
             </span>
-            {entry.referenceOnly && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="status-text status-text--reference">مرجع خارجي · غير canonical</span>
-              </>
-            )}
             <span aria-hidden="true">·</span>
             <span className={`readiness-note readiness-note--${previewStatus}`}>
               {getPreviewStatusLabelAr(previewStatus)}
@@ -268,7 +261,7 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
         </div>
       </header>
 
-      {!entry.referenceOnly && <section
+      <section
         className="item-approval-bar"
         aria-label="اعتماد العنصر من الموقع"
         data-testid="item-approval-bar"
@@ -304,7 +297,7 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
             );
           })}
         </div>
-      </section>}
+      </section>
 
       <div className="item-cockpit" data-testid="item-cockpit">
         <section className="inspector__block item-cockpit__stage-panel" aria-labelledby="item-preview-heading">
@@ -367,15 +360,11 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
           <div className="inspector__block-head">
             <h2 id="item-lab-heading">الحالات والخصائص التفاعلية</h2>
             <span className="inspector__muted-note">
-              {entry.referenceOnly ? 'توافق المصدر غير مدقق في Kayan' : 'الخصائص المدعومة فعليًا'}
+              الخصائص المدعومة فعليًا
             </span>
           </div>
 
-          {entry.referenceOnly ? (
-            <p className="inspector__empty-note">
-              هذه معاينة للمصدر الأصلي فقط؛ لم يُقيّم توافقها مع واجهات Kayan أو دعم RTL ولوحة المفاتيح.
-            </p>
-          ) : previewStatus !== 'live' ? (
+          {previewStatus !== 'live' ? (
             <p className="inspector__empty-note">
               لا تتوفر عناصر تحكم حيّة لأن هذا السجل مصنّف كـ «{getPreviewStatusLabelAr(previewStatus)}».
             </p>
@@ -493,10 +482,8 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
             ) : (
               <div className="code-unavailable" role="status">
                 <p>
-                  {entry.referenceOnly
-                    ? 'هذه معاينة مرجعية من UI Moments وليست عينة استخدام لمكوّن Kayan؛ لا تتوفر شيفرة Kayan قابلة للنسخ.'
-                    : <>لا تتوفر عينة كود قابلة للنسخ لهذا السجل لأنه{' '}
-                      <strong>{getPreviewStatusLabelAr(previewStatus)}</strong>.</>}
+                  لا تتوفر عينة كود قابلة للنسخ لهذا السجل لأنه{' '}
+                  <strong>{getPreviewStatusLabelAr(previewStatus)}</strong>.
                   {canonicalId && (
                     <>
                       {' '}

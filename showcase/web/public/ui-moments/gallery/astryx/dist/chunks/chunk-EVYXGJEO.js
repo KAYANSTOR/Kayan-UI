@@ -1,1 +1,0 @@
-import{b as e}from"./chunk-CKVSO2IY.js";import{a as r}from"./chunk-CWHCMDFD.js";import{b as n}from"./chunk-6DHFEWGX.js";var t=n(r(),1);var o=e("InteractiveRoleContext",1,null);o.displayName="InteractiveRoleContext";function a(){return(0,t.use)(o)}export{o as a,a as b};

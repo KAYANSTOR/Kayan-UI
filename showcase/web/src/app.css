@@ -19756,11 +19756,6 @@ body.overflow-hidden {
   font-weight: 700;
 }
 
-.status-text--reference {
-  color: var(--fl-accent-pill);
-  font-weight: 700;
-}
-
 .exp-card:not(.exp-card--mobile-compact) .exp-card__footer {
   flex-direction: column;
   align-items: stretch;
@@ -20426,6 +20421,7 @@ body.overflow-hidden {
     grid-template-columns: 1fr;
   }
 }
+
 
 
 

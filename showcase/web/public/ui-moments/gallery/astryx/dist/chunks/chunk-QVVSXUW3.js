@@ -1,1 +1,0 @@
-import{j as e,n as r}from"./chunk-QRIBLO43.js";import{a as o}from"./chunk-CWHCMDFD.js";import{b as t}from"./chunk-6DHFEWGX.js";var s=t(o(),1);function f(){return(0,s.useEffect)(()=>r(),[]),e}export{f as a};
