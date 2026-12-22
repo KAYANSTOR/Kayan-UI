@@ -8,7 +8,7 @@ import {
   KayanStatePanel,
 } from '../../../../packages/web/src';
 import { ComponentPreview } from '../previews/PreviewRegistry';
-import { buildItemHash, buildStudioHash } from '../routing/router';
+import { buildItemHash } from '../routing/router';
 import {
   ARTIFACT_TAXONOMY,
   DEMO_COMMERCE_PRODUCTS,
@@ -459,11 +459,6 @@ export function TemplatesWorkbench() {
             المظهر وحده مع الحفاظ على المحتوى وحالة السلة والحقول، ويمكن نسخ أي قسم منفردًا دون
             نسخ الصفحة كاملة.
           </p>
-        </div>
-        <div className="p7-header__actions">
-          <a href={buildStudioHash()} className="p3-launch-btn">
-            فتح مؤلّف الصفحات في الاستوديو ↗
-          </a>
         </div>
       </header>
 

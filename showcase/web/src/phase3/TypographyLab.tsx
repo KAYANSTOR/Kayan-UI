@@ -6,6 +6,7 @@ import {
   BLOCKED_FONT_REFERENCES,
   DEFAULT_TYPOGRAPHY_STATE,
   NUMERAL_SPECIMEN_ROWS,
+  SITE_FONT_INVENTORY,
   buildTypographyCssSnippet,
   clampWeightToFont,
   type ApprovedFontId,
@@ -364,9 +365,56 @@ export function TypographyLab() {
         </div>
       </div>
 
+      {/* Extracted Project Font Stacks Matrix */}
+      <div className="p3-site-fonts-box" data-testid="extracted-site-fonts-matrix">
+        <div className="p3-site-fonts-box__head">
+          <div>
+            <h3>الخطوط المستخرجة من المشاريع المرجعية (4 مواقع)</h3>
+            <p>
+              توثيق فعلي لخطوط العناوين والمتن والبيانات من المشاريع الأربعة؛ اضغط «تجربة» لتطبيق خط
+              المشروع المفتوح المصدر مباشرة على منصة المعاينة أعلاه.
+            </p>
+          </div>
+        </div>
+        <div className="p3-site-fonts-grid">
+          {SITE_FONT_INVENTORY.map((site) => (
+            <div key={site.siteId} className="p3-site-font-card">
+              <div className="p3-site-font-card__top">
+                <div>
+                  <strong>{site.projectNameAr}</strong>
+                  <small dir="ltr">{site.domain}</small>
+                </div>
+                <button
+                  type="button"
+                  className={`p3-chip${state.fontId === site.tryFontId ? ' is-active' : ''}`}
+                  onClick={() => handleSelectFont(site.tryFontId)}
+                >
+                  تجربة ({APPROVED_FONTS.find((f) => f.id === site.tryFontId)?.familyLabel})
+                </button>
+              </div>
+              <dl className="p3-site-font-card__specs">
+                <div>
+                  <dt>العناوين</dt>
+                  <dd dir="ltr">{site.displayFont}</dd>
+                </div>
+                <div>
+                  <dt>المتن</dt>
+                  <dd dir="ltr">{site.bodyFont}</dd>
+                </div>
+                <div>
+                  <dt>الأرقام والمساند</dt>
+                  <dd dir="ltr">{site.monoOrAccentFont}</dd>
+                </div>
+              </dl>
+              <p className="p3-site-font-card__note">{site.weightsNoteAr}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Blocked / Unverified Fonts Notice */}
       <div className="p3-trademark-box" role="note" aria-label="خطوط محجوبة غير مثبّتة">
-        <h3>خطوط محجوبة بانتظار توثيق الحقوق (G14 — لم تُثبّت)</h3>
+        <h3>خطوط محجوبة بانتظار توثيق الحقوق (لم تُثبّت)</h3>
         <div className="p3-blocked-grid">
           {BLOCKED_FONT_REFERENCES.map((font) => (
             <div key={font.id} className="p3-trademark-row">

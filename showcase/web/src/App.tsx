@@ -18,7 +18,6 @@ import {
   buildEmblaHash,
   buildGalleryHash,
   buildItemHash,
-  buildStudioHash,
   useHashRoute,
 } from './routing/router';
 import { CatalogCard } from './components/CatalogCard';
@@ -29,7 +28,6 @@ import {
 import { ThemeToggle } from './components/ThemeToggle';
 import { applyThemeMode, type ThemeMode } from './utils/themeTransition';
 import { ItemDetailPage } from './pages/ItemDetailPage';
-import { BrandStudioPage } from './pages/BrandStudioPage';
 import { EmblaShowcasePage } from './embla';
 import { AtherosShowcasePage } from './atheros';
 import { IconsWorkbench } from './phase3/IconsWorkbench';
@@ -42,18 +40,27 @@ import { AgentsWorkbench } from './phase6/AgentsWorkbench';
 import { TemplatesWorkbench } from './phase7/TemplatesWorkbench';
 import { DesignSystemsGallery } from './phase8/DesignSystemsGallery';
 import { LOCAL_INTAKE_BY_SECTION } from './intake/localIntakeRegistry';
+import { SITE_EXTRACTED_BY_SECTION } from './siteShowcase/siteExtractedRegistry';
+import { MOTION_PRIMITIVES_BY_SECTION } from './motionPrimitives/motionPrimitivesRegistry';
+import {
+  loadApprovalOverrides,
+  setItemApprovalStatus,
+  subscribeApprovalOverrides,
+  toggleApprovedStatus,
+  withApprovalOverrides,
+  type ApprovalOverridesMap,
+} from './catalog/approvalStore';
+import { RepoImporterCard } from './repoImporter/RepoImporterCard';
+import {
+  importedRecordToResolvedEntry,
+  loadImportedComponents,
+  removeImportedComponentById,
+  saveImportedComponents,
+  subscribeImportedComponents,
+  type ImportedComponentRecord,
+} from './repoImporter/repoImporterModel';
 
 const LazyThreeDWorkbench = React.lazy(() => import('./phase6/ThreeDWorkbench'));
-import {
-  buildScopedCssVariables,
-  resolveBrandTokens,
-  type AppliedScopeSnapshot,
-} from './studio/brandStudioModel';
-import {
-  loadStudioPersistedState,
-  saveStudioPersistedState,
-  type PersistedStudioState,
-} from './studio/brandStudioStorage';
 
 function GalleryMotionToolbar() {
   const { globalPaused, prefersReducedMotion, toggleGlobalPaused, replayAll } =
@@ -142,13 +149,19 @@ export function App() {
     return window.localStorage.getItem('kayan-showcase-mode') === 'dark';
   });
 
-  const [studioPersisted, setStudioPersisted] = useState<PersistedStudioState>(() =>
-    loadStudioPersistedState(),
+  const [approvals, setApprovals] = useState<ApprovalOverridesMap>(() =>
+    loadApprovalOverrides(),
+  );
+  const [importedItems, setImportedItems] = useState<ImportedComponentRecord[]>(() =>
+    loadImportedComponents(),
   );
 
   const activeSection: GallerySectionId | 'all' =
     route.view === 'gallery' ? route.section : 'all';
   const activeItemId = route.view === 'item' ? route.itemId : null;
+
+  useEffect(() => subscribeApprovalOverrides(setApprovals), []);
+  useEffect(() => subscribeImportedComponents(setImportedItems), []);
 
   useEffect(() => {
     applyThemeMode(dark ? 'dark' : 'light');
@@ -160,28 +173,20 @@ export function App() {
     }
   }, [route.view, activeItemId]);
 
-  const appliedGalleryTheme =
-    studioPersisted.appliedScope?.scope === 'gallery'
-      ? studioPersisted.appliedScope
-      : null;
+  const handleToggleApprove = (
+    itemId: string,
+    baseStatus: string,
+    currentStatus: string,
+  ) => {
+    const nextStatus = toggleApprovedStatus(currentStatus);
+    const updated = setItemApprovalStatus(itemId, nextStatus, baseStatus);
+    setApprovals(updated);
+  };
 
-  const galleryRootStyle = useMemo(() => {
-    if (!appliedGalleryTheme) return undefined;
-    const resolved = resolveBrandTokens({
-      theme: appliedGalleryTheme.theme,
-      mode: dark ? 'dark' : 'light',
-      pageId: 'gallery-root',
-    });
-    return buildScopedCssVariables(resolved) as unknown as React.CSSProperties;
-  }, [appliedGalleryTheme, dark]);
-
-  const handleApplyScope = (snapshot: AppliedScopeSnapshot | null) => {
-    const next: PersistedStudioState = {
-      ...studioPersisted,
-      appliedScope: snapshot,
-    };
-    saveStudioPersistedState(next);
-    setStudioPersisted(next);
+  const handleRemoveImported = (itemId: string) => {
+    const updated = removeImportedComponentById(importedItems, itemId);
+    saveImportedComponents(updated);
+    setImportedItems(updated);
   };
 
   useEffect(() => {
@@ -217,9 +222,41 @@ export function App() {
     setDark(nextMode === 'dark');
   };
 
+  const importedIdSet = useMemo(
+    () => new Set(importedItems.map((item) => item.id)),
+    [importedItems],
+  );
+
+  const importedEntries = useMemo(
+    () => importedItems.map((item) => importedRecordToResolvedEntry(item)),
+    [importedItems],
+  );
+
+  const baseStatusById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const entry of WEB_REGISTRY.entries) {
+      map.set(entry.record.id, entry.record.status);
+    }
+    for (const entry of importedEntries) {
+      map.set(entry.record.id, entry.record.status);
+    }
+    return map;
+  }, [importedEntries]);
+
+  const effectiveEntries = useMemo(
+    () => withApprovalOverrides([...WEB_REGISTRY.entries, ...importedEntries], approvals),
+    [importedEntries, approvals],
+  );
+
+  const totalEffectiveRecords = effectiveEntries.length;
+  const effectiveLiveCount = useMemo(
+    () => effectiveEntries.filter((e) => e.previewStatus === 'live').length,
+    [effectiveEntries],
+  );
+
   const kindOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const entry of WEB_REGISTRY.entries) {
+    for (const entry of effectiveEntries) {
       counts.set(entry.record.kind, (counts.get(entry.record.kind) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([id, count]) => ({
@@ -227,11 +264,11 @@ export function App() {
       labelAr: getKindLabelAr(id),
       count,
     }));
-  }, []);
+  }, [effectiveEntries]);
 
   const statusOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const entry of WEB_REGISTRY.entries) {
+    for (const entry of effectiveEntries) {
       counts.set(entry.record.status, (counts.get(entry.record.status) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([id, count]) => ({
@@ -239,18 +276,18 @@ export function App() {
       labelAr: getStatusLabelAr(id),
       count,
     }));
-  }, []);
+  }, [effectiveEntries]);
 
   const filteredEntries = useMemo(
     () =>
-      filterWebEntries(WEB_REGISTRY.entries, {
+      filterWebEntries(effectiveEntries, {
         query,
         section: activeSection,
         kind,
         status,
         readiness,
       }),
-    [query, activeSection, kind, status, readiness],
+    [effectiveEntries, query, activeSection, kind, status, readiness],
   );
 
   const hasSearchOrAttributeFilter =
@@ -264,8 +301,8 @@ export function App() {
   );
 
   const sidebarGroups = useMemo(
-    () => groupEntriesByGallerySection(WEB_REGISTRY.entries, false),
-    [],
+    () => groupEntriesByGallerySection(effectiveEntries, false),
+    [effectiveEntries],
   );
 
   const selectedSectionInfo = useMemo(
@@ -285,16 +322,22 @@ export function App() {
     const shortTitles: Partial<Record<GallerySectionId, string>> = {
       'sections-templates': 'الأقسام والقوالب',
     };
+    const sectionCounts = new Map<GallerySectionId, number>();
+    for (const entry of effectiveEntries) {
+      sectionCounts.set(entry.section, (sectionCounts.get(entry.section) ?? 0) + 1);
+    }
     const items: Array<{ id: GallerySectionId | 'all'; labelAr: string; badge: string }> = [
       {
         id: 'all',
         labelAr: 'الكل',
-        badge: String(WEB_REGISTRY.stats.totalWebRecords),
+        badge: String(totalEffectiveRecords),
       },
     ];
     for (const sec of WEB_REGISTRY.sections) {
+      const liveSectionCount = sectionCounts.get(sec.id) ?? sec.count;
+      const isImpl = sec.implemented || liveSectionCount > 0;
       if (
-        !sec.implemented &&
+        !isImpl &&
         sec.id !== 'fonts' &&
         sec.id !== 'three-d' &&
         sec.id !== 'design-systems'
@@ -304,8 +347,8 @@ export function App() {
       items.push({
         id: sec.id,
         labelAr: shortTitles[sec.id] ?? sec.titleAr,
-        badge: sec.implemented
-          ? String(sec.count).padStart(2, '0')
+        badge: isImpl
+          ? String(liveSectionCount).padStart(2, '0')
           : sec.id === 'three-d'
             ? '3D'
             : sec.id === 'design-systems'
@@ -314,7 +357,7 @@ export function App() {
       });
     }
     return items;
-  }, []);
+  }, [effectiveEntries, totalEffectiveRecords]);
 
   const selectSection = (sectionId: GallerySectionId | 'all') => {
     navigate(buildGalleryHash(sectionId));
@@ -375,7 +418,6 @@ export function App() {
 
   const isGalleryRoute = route.view === 'gallery';
   const isItemRoute = route.view === 'item';
-  const isStudioRoute = route.view === 'studio';
   const isEmblaRoute = route.view === 'embla';
   const isAtherosRoute = route.view === 'atheros';
 
@@ -384,14 +426,10 @@ export function App() {
     : 'مكوّنات كيان';
   const pageHeadingSub = selectedSectionInfo
     ? selectedSectionInfo.subtitleAr
-    : `${WEB_REGISTRY.stats.totalWebRecords} عنصرًا تفاعليًا على مصدر بيانات واحد. افتح «عرض ↗» على أي عنصر لمعاينة المختبر والخصائص والشيفرة.`;
+    : `${totalEffectiveRecords} عنصرًا تفاعليًا على مصدر بيانات واحد. افتح «عرض ↗» على أي عنصر لمعاينة المختبر والخصائص والشيفرة.`;
 
   return (
-    <div
-      className="showcase-shell"
-      data-gallery-custom-theme={appliedGalleryTheme ? appliedGalleryTheme.theme.slug : undefined}
-      style={galleryRootStyle}
-    >
+    <div className="showcase-shell">
       <a className="skip-link" href="#main-content">
         تخطي إلى المحتوى الرئيسي
       </a>
@@ -438,24 +476,10 @@ export function App() {
               >
                 Atheros
               </a>
-              <a
-                href={buildStudioHash()}
-                className={`fl-nav__link${isStudioRoute ? ' is-active' : ''}`}
-                aria-current={isStudioRoute ? 'page' : undefined}
-              >
-                الاستوديو
-              </a>
             </nav>
 
             <div className="fl-bar__actions">
               <ThemeToggle dark={dark} onChangeMode={handleChangeMode} />
-
-              <a
-                href={buildStudioHash()}
-                className="fl-cta"
-              >
-                فتح الاستوديو
-              </a>
 
               <button
                 type="button"
@@ -502,13 +526,6 @@ export function App() {
                 <span>قوالب Atheros التفاعلية</span>
                 <span className="fl-sidebar__meta">08</span>
               </a>
-              <a
-                href={buildStudioHash()}
-                className={`fl-sidebar__item${isStudioRoute ? ' is-active' : ''}`}
-              >
-                <span>الاستوديو</span>
-                <span className="fl-sidebar__meta">المرحلة 02</span>
-              </a>
             </div>
 
             <div className="fl-sidebar__group">
@@ -551,7 +568,7 @@ export function App() {
             >
               <span>جميع العناصر</span>
               <span className="fl-sidebar__pill-count">
-                {WEB_REGISTRY.stats.totalWebRecords}
+                {totalEffectiveRecords}
               </span>
             </button>
 
@@ -580,29 +597,7 @@ export function App() {
         )}
 
         <div className="fl-content" id="catalog-content" key={route.view + (route.view === 'item' ? route.itemId : '')}>
-          {appliedGalleryTheme && route.view !== 'studio' && (
-            <div className="studio-gallery-banner" role="status">
-              <span>
-                يُعرض المعرض الآن بسمة مطبّقة صراحةً من الاستوديو:{' '}
-                <strong>{appliedGalleryTheme.themeNameAr}</strong>
-              </span>
-              <button
-                type="button"
-                className="reset-filters-btn"
-                onClick={() => handleApplyScope(null)}
-              >
-                العودة للهوية الافتراضية
-              </button>
-            </div>
-          )}
-          {route.view === 'studio' ? (
-            <BrandStudioPage
-              persisted={studioPersisted}
-              globalDark={dark}
-              onPersistedChange={setStudioPersisted}
-              onApplyScope={handleApplyScope}
-            />
-          ) : route.view === 'embla' ? (
+          {route.view === 'embla' ? (
             <EmblaShowcasePage />
           ) : route.view === 'atheros' ? (
             <AtherosShowcasePage />
@@ -628,7 +623,7 @@ export function App() {
                               onChange={(e) => setKind(e.target.value)}
                               aria-label="النوع"
                             >
-                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              <option value="all">الكل ({totalEffectiveRecords})</option>
                               {kindOptions.map((opt) => (
                                 <option key={opt.id} value={opt.id}>
                                   {opt.labelAr} ({opt.count})
@@ -647,7 +642,7 @@ export function App() {
                               onChange={(e) => setStatus(e.target.value)}
                               aria-label="الاعتماد"
                             >
-                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              <option value="all">الكل ({totalEffectiveRecords})</option>
                               {statusOptions.map((opt) => (
                                 <option key={opt.id} value={opt.id}>
                                   {opt.labelAr} ({opt.count})
@@ -668,9 +663,9 @@ export function App() {
                               }
                               aria-label="المعاينة"
                             >
-                              <option value="all">الكل ({WEB_REGISTRY.stats.totalWebRecords})</option>
+                              <option value="all">الكل ({totalEffectiveRecords})</option>
                               <option value="live">
-                                معاينة حية ({WEB_REGISTRY.stats.livePreviewCount})
+                                معاينة حية ({effectiveLiveCount})
                               </option>
                               <option value="no-preview">
                                 بلا معاينة (
@@ -692,7 +687,7 @@ export function App() {
                     <span className="exp-inline-sep" aria-hidden="true">·</span>
                     <span className="exp-count-text">
                       <strong className="emb-tabular">{filteredEntries.length}</strong> من{' '}
-                      <span className="emb-tabular">{WEB_REGISTRY.stats.totalWebRecords}</span> عنصر
+                      <span className="emb-tabular">{totalEffectiveRecords}</span> عنصر
                     </span>
                     {hasAnyFilter && (
                       <button
@@ -780,6 +775,14 @@ export function App() {
 
                 {selectedSectionInfo && (
                   <p className="exp-section-lead">{pageHeadingSub}</p>
+                )}
+
+                {activeSection === 'all' && !hasSearchOrAttributeFilter && (
+                  <RepoImporterCard
+                    importedItems={importedItems}
+                    onImportedChange={setImportedItems}
+                    onRemoveImported={handleRemoveImported}
+                  />
                 )}
 
                 {selectedSectionInfo?.id === 'fonts' ? (
@@ -911,17 +914,51 @@ export function App() {
                                     key={entry.record.id}
                                     entry={entry}
                                     cardIndex={currentIndex}
+                                    baseStatus={baseStatusById.get(entry.record.id)}
+                                    onToggleApprove={handleToggleApprove}
+                                    isImported={importedIdSet.has(entry.record.id)}
                                   />
                                 );
                               })}
                               {!hasSearchOrAttributeFilter &&
-                                (LOCAL_INTAKE_BY_SECTION.get(group.section.id) ?? []).map((entry) => {
+                                (LOCAL_INTAKE_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
                                   const currentIndex = runningCardIndex++;
+                                  const [entry] = withApprovalOverrides([rawEntry], approvals);
                                   return (
                                     <CatalogCard
                                       key={entry.record.id}
                                       entry={entry}
                                       cardIndex={currentIndex}
+                                      baseStatus={rawEntry.record.status}
+                                      onToggleApprove={handleToggleApprove}
+                                    />
+                                  );
+                                })}
+                              {!hasSearchOrAttributeFilter &&
+                                (SITE_EXTRACTED_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
+                                  const currentIndex = runningCardIndex++;
+                                  const [entry] = withApprovalOverrides([rawEntry], approvals);
+                                  return (
+                                    <CatalogCard
+                                      key={entry.record.id}
+                                      entry={entry}
+                                      cardIndex={currentIndex}
+                                      baseStatus={rawEntry.record.status}
+                                      onToggleApprove={handleToggleApprove}
+                                    />
+                                  );
+                                })}
+                              {!hasSearchOrAttributeFilter &&
+                                (MOTION_PRIMITIVES_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
+                                  const currentIndex = runningCardIndex++;
+                                  const [entry] = withApprovalOverrides([rawEntry], approvals);
+                                  return (
+                                    <CatalogCard
+                                      key={entry.record.id}
+                                      entry={entry}
+                                      cardIndex={currentIndex}
+                                      baseStatus={rawEntry.record.status}
+                                      onToggleApprove={handleToggleApprove}
                                     />
                                   );
                                 })}
@@ -972,7 +1009,7 @@ export function App() {
                                 <h4>{sec.titleAr}</h4>
                                 <p>
                                   {isFontsLab
-                                    ? 'مختبر خطوط Tajawal وIBM Plex Mono والبدائل المعتمدة متاح للمعاينة الآن (دون سجلات خطوط مستقلة في الكتالوج المركزي بعد).'
+                                    ? 'مختبر خطوط Tajawal وIBM Plex Sans Arabic وCairo وChanga وZain وEl Messiri والخطوط البرمجية من المشاريع الأربعة.'
                                     : isThreeDLab
                                       ? 'مختبر المشاهد ثلاثية الأبعاد (عارض المنتج الدوّار + مشهد المكتب المشترك) يُحمّل بشكل كسول عند الفتح فقط مع بديل ثابت لغياب WebGL وتقليل الحركة.'
                                       : isDesignSystemsLab
@@ -1055,9 +1092,6 @@ export function App() {
                 <li>
                   <a href={buildAtherosHash()}>قوالب Atheros التفاعلية (08)</a>
                 </li>
-                <li>
-                  <a href={buildStudioHash()}>الاستوديو (المرحلة 02)</a>
-                </li>
               </ul>
             </div>
             <div>
@@ -1115,7 +1149,7 @@ export function App() {
             >
               <span>المعرض</span>
               <span className="mobile-drawer__meta">
-                {WEB_REGISTRY.stats.totalWebRecords} سجل
+                {totalEffectiveRecords} سجل
               </span>
             </a>
             <a
@@ -1134,14 +1168,6 @@ export function App() {
               <span>قوالب Atheros التفاعلية</span>
               <span className="mobile-drawer__meta">08 قوالب</span>
             </a>
-            <a
-              href={buildStudioHash()}
-              className={`mobile-drawer__link${isStudioRoute ? ' is-active' : ''}`}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span>الاستوديو</span>
-              <span className="mobile-drawer__meta">المرحلة 02</span>
-            </a>
           </div>
 
           <div className="mobile-drawer__group">
@@ -1155,7 +1181,7 @@ export function App() {
             >
               <span>جميع العناصر</span>
               <span className="mobile-drawer__meta">
-                {WEB_REGISTRY.stats.totalWebRecords}
+                {totalEffectiveRecords}
               </span>
             </button>
             {WEB_REGISTRY.sections.map((sec) => {

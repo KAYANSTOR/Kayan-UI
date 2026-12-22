@@ -13,3 +13,6 @@ coverage/
 .tmp/
 storybook-static/
 .storybook/*.log
+.aistudio/
+.playwright-cli/
+

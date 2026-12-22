@@ -12,10 +12,49 @@ import { useCardAutoplay } from './GalleryMotionContext';
 interface CatalogCardProps {
   entry: ResolvedWebEntry;
   cardIndex?: number;
+  baseStatus?: string;
+  onToggleApprove?: (itemId: string, baseStatus: string, currentStatus: string) => void;
+  isImported?: boolean;
 }
 
-export function CatalogCard({ entry, cardIndex = 0 }: CatalogCardProps) {
+/**
+ * Pure presentation hint for phone viewports (<= 720px):
+ * Only genuinely compact previews that remain legible without zoom at ~165px width
+ * opt into the mobile 2-column grid; all wider previews stay in 1 spacious column.
+ */
+const MOBILE_COMPACT_PREVIEW_IDS = new Set([
+  // Components (2 balanced pairs)
+  'fluid-morph-dialog',
+  'fluid-morph-button',
+  'fluid-copy-morph',
+  'fluid-spring-switch',
+  // States & loading (1 balanced pair)
+  'fluid-morph-loader',
+  'fluid-progress-ring',
+  // Icons (1 balanced pair)
+  'kayan-icons',
+  'fluid-icon-morph',
+  // Motion (1 balanced pair)
+  'fluid-word-cycle',
+  'fluid-text-reveal',
+  // Shapes & effects (3 balanced pairs)
+  'glass',
+  'glow',
+  'gradient',
+  'mesh',
+  'animated-border',
+  'interactive-tilt',
+]);
+
+export function CatalogCard({
+  entry,
+  cardIndex = 0,
+  baseStatus,
+  onToggleApprove,
+  isImported = false,
+}: CatalogCardProps) {
   const { record, meta, previewStatus, githubSourceUrl, isTrial } = entry;
+  const isApproved = record.status === 'approved';
   const itemHash = buildItemHash(record.id);
   const cardRef = useRef<HTMLElement>(null);
 
@@ -36,15 +75,19 @@ export function CatalogCard({ entry, cardIndex = 0 }: CatalogCardProps) {
       record.id === 'fluid-spring-calendar' ||
       record.id === 'fluid-bot');
 
+  const isMobileCompact =
+    previewStatus === 'live' && MOBILE_COMPACT_PREVIEW_IDS.has(record.id);
+
   return (
     <article
       ref={cardRef}
-      className={`exp-card${previewStatus !== 'live' ? ' exp-card--no-preview' : ''}`}
+      className={`exp-card${previewStatus !== 'live' ? ' exp-card--no-preview' : ''}${isMobileCompact ? ' exp-card--mobile-compact' : ''}`}
       data-component-id={record.id}
       data-preview-status={previewStatus}
       data-component-key={entry.componentKey ?? ''}
       data-has-motion={hasMotion ? 'true' : 'false'}
       data-motion-playing={hasMotion && isPlaying ? 'true' : 'false'}
+      data-mobile-density={isMobileCompact ? 'compact' : 'spacious'}
     >
       <div
         className={`exp-card__stage${isCompactScaleStage ? ' exp-card__stage--scaled' : ''}`}
@@ -148,6 +191,12 @@ export function CatalogCard({ entry, cardIndex = 0 }: CatalogCardProps) {
             <span className={`status-text status-text--${record.status}`}>
               {getStatusLabelAr(record.status)}
             </span>
+            {isImported && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="status-text status-text--imported">مستورد</span>
+              </>
+            )}
             {isTrial && (
               <>
                 <span aria-hidden="true">·</span>
@@ -162,6 +211,25 @@ export function CatalogCard({ entry, cardIndex = 0 }: CatalogCardProps) {
         </div>
 
         <div className="exp-card__end-meta">
+          {onToggleApprove && (
+            <button
+              type="button"
+              className={`approval-toggle-btn${isApproved ? ' is-approved' : ''}`}
+              onClick={() =>
+                onToggleApprove(record.id, baseStatus ?? record.status, record.status)
+              }
+              aria-pressed={isApproved}
+              aria-label={
+                isApproved
+                  ? `إلغاء اعتماد ${meta.titleAr}`
+                  : `اعتماد ${meta.titleAr}`
+              }
+              title={isApproved ? 'معتمد — اضغط لإرجاعه للمراجعة' : 'اضغط لاعتماد العنصر'}
+              data-testid={`card-approve-btn-${record.id}`}
+            >
+              {isApproved ? 'معتمد ✓' : 'اعتماد'}
+            </button>
+          )}
           <code className="exp-card__id" dir="ltr" title={record.id}>
             {record.id}
           </code>

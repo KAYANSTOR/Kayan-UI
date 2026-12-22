@@ -1,4 +1,15 @@
-export type ApprovedFontId = 'tajawal' | 'ibm-plex-mono' | 'inter-fallback' | 'system-ui';
+export type ApprovedFontId =
+  | 'tajawal'
+  | 'ibm-plex-sans-arabic'
+  | 'cairo'
+  | 'changa'
+  | 'el-messiri'
+  | 'zain'
+  | 'plus-jakarta-sans'
+  | 'ibm-plex-mono'
+  | 'jetbrains-mono'
+  | 'inter-fallback'
+  | 'system-ui';
 
 export interface ApprovedFontRecord {
   id: ApprovedFontId;
@@ -23,32 +34,177 @@ export interface BlockedFontRecord {
   refKey: string;
 }
 
+export interface SiteFontProjectRecord {
+  siteId: 'kayan-soft' | 'alhanot' | 'rvios-store' | 'rvios-ar';
+  projectNameAr: string;
+  domain: string;
+  displayFont: string;
+  bodyFont: string;
+  monoOrAccentFont: string;
+  weightsNoteAr: string;
+  tryFontId: ApprovedFontId;
+}
+
+export const SITE_FONT_INVENTORY: SiteFontProjectRecord[] = [
+  {
+    siteId: 'kayan-soft',
+    projectNameAr: 'كيان سوفت (Kayan Soft)',
+    domain: 'kayan-soft.online',
+    displayFont: 'Cairo + Plus Jakarta Sans',
+    bodyFont: 'IBM Plex Sans Arabic',
+    monoOrAccentFont: 'IBM Plex Mono / JetBrains Mono / El Messiri',
+    weightsNoteAr: 'المتن 300–700 · العناوين 600–800 · الأرقام 400–700',
+    tryFontId: 'ibm-plex-sans-arabic',
+  },
+  {
+    siteId: 'alhanot',
+    projectNameAr: 'منصة الحانوت (Alhanot)',
+    domain: 'alhanot.com',
+    displayFont: 'Changa',
+    bodyFont: 'Cairo',
+    monoOrAccentFont: 'Tajawal + El Messiri',
+    weightsNoteAr: 'متغير 400–800 للعناوين والمتن · بديل Tajawal السريع',
+    tryFontId: 'changa',
+  },
+  {
+    siteId: 'rvios-store',
+    projectNameAr: 'متاجر ريفيوس (RVIOS Store)',
+    domain: 'store.rvios.com',
+    displayFont: 'Zain (متغير 100–900)',
+    bodyFont: 'Thmanyah (مرجعي)',
+    monoOrAccentFont: 'Yapari Bold (مرجعي للشارات)',
+    weightsNoteAr: 'عناوين Zain الحرة مفعّلة في المختبر؛ وخطا Thmanyah/Yapari موثّقان للمرجعية فقط',
+    tryFontId: 'zain',
+  },
+  {
+    siteId: 'rvios-ar',
+    projectNameAr: 'ريفيوس للتقنية (RVIOS AR)',
+    domain: 'www.rvios.com/ar',
+    displayFont: 'Zain Mobile Swashes',
+    bodyFont: 'Thmanyah Serif Text (مرجعي)',
+    monoOrAccentFont: 'Yapari Trial Bold (مرجعي)',
+    weightsNoteAr: 'عناوين Zain الانسيابية مفعّلة في المختبر؛ خطوط Thmanyah/Yapari تنتظر توثيق الرخصة',
+    tryFontId: 'zain',
+  },
+];
+
 export const APPROVED_FONTS: ApprovedFontRecord[] = [
   {
     id: 'tajawal',
     nameAr: 'Tajawal — خط الواجهة الرئيسي المعتمد',
     familyLabel: 'Tajawal',
     cssFamily: "'Tajawal', system-ui, sans-serif",
-    sourceNoteAr: 'محمّل فعليًا في showcase/web/index.html ومعتمد في tokens/generated/kayan.css.',
+    sourceNoteAr: 'محمّل فعليًا في showcase/web/index.html ومعتمد في tokens/generated/kayan.css والهانوت.',
     license: 'SIL Open Font License 1.1 (OFL)',
     status: 'approved-loaded',
     availableWeights: [400, 500, 700, 800],
     defaultWeight: 400,
     supportsArabicNative: true,
-    refKey: 'local-tokens',
+    refKey: 'local-tokens · alhanot.com',
+  },
+  {
+    id: 'ibm-plex-sans-arabic',
+    nameAr: 'IBM Plex Sans Arabic — خط المتن والتقنية في كيان سوفت',
+    familyLabel: 'IBM Plex Sans Arabic',
+    cssFamily: "'IBM Plex Sans Arabic', 'Tajawal', sans-serif",
+    sourceNoteAr: 'مستخرج من kayan-soft.online؛ مثالي لنصوص الواجهات الاحترافية والتقنية عالية الوضوح.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [300, 400, 500, 600, 700],
+    defaultWeight: 400,
+    supportsArabicNative: true,
+    refKey: 'kayan-soft.online',
+  },
+  {
+    id: 'cairo',
+    nameAr: 'Cairo — خط العناوين والواجهات في كيان سوفت والحانوت',
+    familyLabel: 'Cairo',
+    cssFamily: "'Cairo', 'Tajawal', sans-serif",
+    sourceNoteAr: 'مستخرج من kayan-soft.online وalhanot.com؛ متوازن للعناوين القوية وفقرات القراءة.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [400, 600, 700, 800],
+    defaultWeight: 700,
+    supportsArabicNative: true,
+    refKey: 'kayan-soft.online · alhanot.com',
+  },
+  {
+    id: 'changa',
+    nameAr: 'Changa — خط العناوين البارزة في الحانوت',
+    familyLabel: 'Changa',
+    cssFamily: "'Changa', 'Tajawal', sans-serif",
+    sourceNoteAr: 'مستخرج من alhanot.com؛ هندسي عريض ملائم لعناوين الهبوط والمتاجر.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [400, 600, 700, 800],
+    defaultWeight: 700,
+    supportsArabicNative: true,
+    refKey: 'alhanot.com',
+  },
+  {
+    id: 'zain',
+    nameAr: 'Zain — خط العناوين الضخمة في متجر وموقع ريفيوس',
+    familyLabel: 'Zain',
+    cssFamily: "'Zain', 'Tajawal', sans-serif",
+    sourceNoteAr: 'مستخرج من store.rvios.com وwww.rvios.com/ar؛ طابع حديث مرن للعناوين الكبيرة.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [400, 700, 800],
+    defaultWeight: 700,
+    supportsArabicNative: true,
+    refKey: 'store.rvios.com · rvios.com',
+  },
+  {
+    id: 'el-messiri',
+    nameAr: 'El Messiri — خط العرض الزخرفي في كيان سوفت والحانوت',
+    familyLabel: 'El Messiri',
+    cssFamily: "'El Messiri', 'Tajawal', serif",
+    sourceNoteAr: 'مستخرج من kayan-soft.online وalhanot.com؛ لمسة تحريرية أنيقة للعناوين المختارة.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [400, 600, 700],
+    defaultWeight: 600,
+    supportsArabicNative: true,
+    refKey: 'kayan-soft.online · alhanot.com',
+  },
+  {
+    id: 'plus-jakarta-sans',
+    nameAr: 'Plus Jakarta Sans — العناوين اللاتينية في كيان سوفت',
+    familyLabel: 'Plus Jakarta Sans',
+    cssFamily: "'Plus Jakarta Sans', 'Tajawal', sans-serif",
+    sourceNoteAr: 'مستخرج من kayan-soft.online لأسماء المنتجات الإنجليزية والأرقام المرافقة.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [600, 700, 800],
+    defaultWeight: 700,
+    supportsArabicNative: false,
+    refKey: 'kayan-soft.online',
   },
   {
     id: 'ibm-plex-mono',
     nameAr: 'IBM Plex Mono — خط المعرّفات والأرقام والشفرة',
     familyLabel: 'IBM Plex Mono',
     cssFamily: "'IBM Plex Mono', ui-monospace, monospace",
-    sourceNoteAr: 'محمّل فعليًا في showcase/web/index.html لعينات الشفرة والمعرّفات الثابتة العرض.',
+    sourceNoteAr: 'محمّل فعليًا في showcase/web/index.html وkayan-soft.online لعينات الشفرة والمعرّفات الثابتة العرض.',
     license: 'SIL Open Font License 1.1 (OFL)',
     status: 'approved-loaded',
     availableWeights: [400, 500],
     defaultWeight: 400,
     supportsArabicNative: false,
-    refKey: 'local-tokens',
+    refKey: 'local-tokens · kayan-soft.online',
+  },
+  {
+    id: 'jetbrains-mono',
+    nameAr: 'JetBrains Mono — خط البيانات البرمجية في كيان سوفت',
+    familyLabel: 'JetBrains Mono',
+    cssFamily: "'JetBrains Mono', ui-monospace, monospace",
+    sourceNoteAr: 'مستخرج من kayan-soft.online؛ مثالي لأرقام المؤشرات (01 / 03) وكتل الشفرة.',
+    license: 'SIL Open Font License 1.1 (OFL)',
+    status: 'approved-loaded',
+    availableWeights: [500, 600, 700],
+    defaultWeight: 500,
+    supportsArabicNative: false,
+    refKey: 'kayan-soft.online',
   },
   {
     id: 'inter-fallback',
@@ -82,6 +238,20 @@ export const APPROVED_FONTS: ApprovedFontRecord[] = [
  * Fonts explicitly withheld from installation/selection until web-use rights are verified.
  */
 export const BLOCKED_FONT_REFERENCES: BlockedFontRecord[] = [
+  {
+    id: 'thmanyah-serif',
+    name: 'Thmanyah Serif Text (thm / thmanyah)',
+    status: 'blocked',
+    reasonAr: 'مستخدم في store.rvios.com وrvios.com — خط خاص غير مفتوح المصدر؛ موثّق في سجل المشاريع دون نسخ ملفاته.',
+    refKey: 'rvios.com',
+  },
+  {
+    id: 'yapari-trial',
+    name: 'Yapari Trial Bold (yapari)',
+    status: 'blocked',
+    reasonAr: 'مستخدم للوسوم اللاتينية في store.rvios.com وrvios.com — نسخة تجريبية مقيّدة الترخيص التجاري؛ لم يُثبّت.',
+    refKey: 'rvios.com',
+  },
   {
     id: 'founding-day',
     name: 'FoundingDay',

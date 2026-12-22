@@ -12,7 +12,6 @@ import {
 import {
   buildGalleryHash,
   buildItemHash,
-  buildStudioHash,
   parseHashRoute,
 } from '../routing/router';
 
@@ -205,13 +204,13 @@ test('single extension registration hook automatically surfaces a trial web reco
   assert.equal(grouped[0].section.id, 'components');
 });
 
-test('hash router parses and builds stable direct URLs for gallery, studio, and items', () => {
+test('hash router parses and builds stable direct URLs for gallery and items, redirecting legacy #/studio', () => {
   assert.deepEqual(parseHashRoute(''), { view: 'gallery', section: 'all' });
   assert.deepEqual(parseHashRoute(buildGalleryHash('agents')), {
     view: 'gallery',
     section: 'agents',
   });
-  assert.deepEqual(parseHashRoute(buildStudioHash()), { view: 'studio' });
+  assert.deepEqual(parseHashRoute('#/studio'), { view: 'gallery', section: 'all' });
   assert.deepEqual(parseHashRoute(buildItemHash('rvios-hero')), {
     view: 'item',
     itemId: 'rvios-hero',

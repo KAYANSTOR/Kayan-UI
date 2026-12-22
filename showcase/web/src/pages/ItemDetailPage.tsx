@@ -16,13 +16,30 @@ import {
 } from '../registry/webRegistry';
 import { ComponentPreview } from '../previews/PreviewRegistry';
 import {
+  APPROVAL_STATUS_OPTIONS,
+  getEffectiveStatus,
+  loadApprovalOverrides,
+  setItemApprovalStatus,
+  subscribeApprovalOverrides,
+  type ApprovalOverridesMap,
+  type ApprovalStatus,
+} from '../catalog/approvalStore';
+import {
+  importedRecordToResolvedEntry,
+  loadImportedComponents,
+  removeImportedComponentById,
+  saveImportedComponents,
+  subscribeImportedComponents,
+  type ImportedComponentRecord,
+} from '../repoImporter/repoImporterModel';
+import {
   buildDirectItemUrl,
   buildGalleryHash,
   buildItemHash,
-  buildStudioHash,
 } from '../routing/router';
-import { queueComponentForStudioComposer } from '../phase8/designSystemsModel';
 import { LOCAL_INTAKE_BY_ID } from '../intake/localIntakeRegistry';
+import { SITE_EXTRACTED_BY_ID } from '../siteShowcase/siteExtractedRegistry';
+import { MOTION_PRIMITIVES_BY_ID } from '../motionPrimitives/motionPrimitivesRegistry';
 
 interface ItemDetailPageProps {
   itemId: string;
@@ -55,8 +72,34 @@ async function copyTextSafe(text: string): Promise<boolean> {
 }
 
 export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPageProps) {
-  const entry: ResolvedWebEntry | undefined =
-    registry.byId.get(itemId) ?? LOCAL_INTAKE_BY_ID.get(itemId);
+  const [approvals, setApprovals] = useState<ApprovalOverridesMap>(() =>
+    loadApprovalOverrides(),
+  );
+  const [importedItems, setImportedItems] = useState<ImportedComponentRecord[]>(() =>
+    loadImportedComponents(),
+  );
+
+  useEffect(() => subscribeApprovalOverrides(setApprovals), []);
+  useEffect(() => subscribeImportedComponents(setImportedItems), []);
+
+  const importedMatch = importedItems.find((item) => item.id === itemId);
+  const rawEntry: ResolvedWebEntry | undefined =
+    registry.byId.get(itemId) ??
+    LOCAL_INTAKE_BY_ID.get(itemId) ??
+    SITE_EXTRACTED_BY_ID.get(itemId) ??
+    MOTION_PRIMITIVES_BY_ID.get(itemId) ??
+    (importedMatch ? importedRecordToResolvedEntry(importedMatch) : undefined);
+
+  const effectiveStatus = rawEntry
+    ? getEffectiveStatus(rawEntry.record.id, rawEntry.record.status, approvals)
+    : 'review';
+  const entry: ResolvedWebEntry | undefined = rawEntry
+    ? {
+        ...rawEntry,
+        record: { ...rawEntry.record, status: effectiveStatus },
+      }
+    : undefined;
+
   const [lab, setLab] = useState<LabValues>({});
   const [replayKey, setReplayKey] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
@@ -64,12 +107,12 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    if (!entry) return;
-    setLab({ ...(entry.meta.defaultLab ?? {}) });
+    if (!rawEntry) return;
+    setLab({ ...(rawEntry.meta.defaultLab ?? {}) });
     setReplayKey(0);
     setCopiedCode(false);
     setCopiedLink(false);
-  }, [entry]);
+  }, [rawEntry?.record.id]);
 
   if (!entry) {
     return (
@@ -197,21 +240,64 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
               <span>نسخ الرابط</span>
             )}
           </KayanButton>
-          {previewStatus === 'live' && (
-            <a
-              href={`${buildStudioHash()}?tab=composer`}
-              className="route-btn-link route-btn-link--sm"
-              data-testid="item-add-to-composer"
-              onClick={() => queueComponentForStudioComposer(record.id)}
+          {importedMatch && (
+            <KayanButton
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const updated = removeImportedComponentById(importedItems, importedMatch.id);
+                saveImportedComponents(updated);
+                setImportedItems(updated);
+                window.location.hash = buildGalleryHash('all');
+              }}
+              data-testid="item-remove-imported"
             >
-              إضافة لمؤلّف الصفحات ↗
-            </a>
+              حذف من المعرض
+            </KayanButton>
           )}
           <a href={buildGalleryHash(entry.section)} className="route-btn-link route-btn-link--ghost route-btn-link--sm">
             العودة للقسم
           </a>
         </div>
       </header>
+
+      <section
+        className="item-approval-bar"
+        aria-label="اعتماد العنصر من الموقع"
+        data-testid="item-approval-bar"
+      >
+        <div className="item-approval-bar__info">
+          <strong>حالة الاعتماد في الموقع:</strong>
+          <span className={`status-text status-text--${record.status}`}>
+            {getStatusLabelAr(record.status)}
+          </span>
+        </div>
+        <div className="item-approval-bar__actions" role="group" aria-label="تغيير حالة الاعتماد">
+          {APPROVAL_STATUS_OPTIONS.map((opt) => {
+            const active = record.status === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                className={`item-approval-btn item-approval-btn--${opt.value}${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  const baseStatus = rawEntry?.record.status ?? 'review';
+                  const updated = setItemApprovalStatus(
+                    record.id,
+                    opt.value as ApprovalStatus,
+                    baseStatus,
+                  );
+                  setApprovals(updated);
+                }}
+                data-testid={`item-status-btn-${opt.value}`}
+              >
+                {opt.value === 'approved' && active ? `${opt.labelAr} ✓` : opt.labelAr}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="item-cockpit" data-testid="item-cockpit">
         <section className="inspector__block item-cockpit__stage-panel" aria-labelledby="item-preview-heading">

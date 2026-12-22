@@ -5,7 +5,6 @@ import {
   KayanField,
   KayanMetricCard,
 } from '../../../../packages/web/src';
-import { buildStudioHash } from '../routing/router';
 import {
   BUILTIN_DESIGN_SYSTEMS,
   DESIGN_SYSTEM_VS_TEMPLATE_COMPARISON,
@@ -77,18 +76,12 @@ export function DesignSystemsGallery() {
               داكن
             </button>
           </div>
-          <a href={`${buildStudioHash()}?tab=composer`} className="p3-launch-btn">
-            فتح مؤلّف الصفحات ↗
-          </a>
         </div>
       </header>
 
       {statusMsg && (
         <div className="p8-status-banner" role="status" aria-live="polite">
           <span>{statusMsg}</span>
-          <a href={`${buildStudioHash()}?tab=composer`} className="p7-link-inline">
-            تحرير المسودة في الاستوديو ↗
-          </a>
         </div>
       )}
 
@@ -180,24 +173,8 @@ export function DesignSystemsGallery() {
                   data-testid={`p8-duplicate-${sys.slug}`}
                   onClick={() => handleDuplicateAndOpen(sys)}
                 >
-                  نسخ النظام قبل التعديل
+                  نسخ النظام محليًا
                 </KayanButton>
-                <a
-                  href={`${buildStudioHash()}?tab=composer`}
-                  className="route-btn-link route-btn-link--sm"
-                  onClick={() => {
-                    const persisted = loadComposerPersistedState();
-                    const updated = {
-                      ...persisted,
-                      pages: persisted.pages.map((p) =>
-                        p.id === persisted.activePageId ? { ...p, designSystemId: sys.id } : p,
-                      ),
-                    };
-                    saveComposerPersistedState(updated);
-                  }}
-                >
-                  تجربة في المؤلّف ↗
-                </a>
               </div>
             </article>
           );

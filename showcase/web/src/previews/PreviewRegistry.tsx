@@ -12,6 +12,18 @@ import {
   LocalIntakePreview,
   hasLocalIntakePreview,
 } from '../intake/localIntakeRegistry';
+import {
+  SITE_EXTRACTED_BY_ID,
+  SiteExtractedPreview,
+  hasSiteExtractedPreview,
+} from '../siteShowcase/siteExtractedRegistry';
+import {
+  MOTION_PRIMITIVES_BY_ID,
+  hasMotionPrimitivesPreview,
+} from '../motionPrimitives/motionPrimitivesRegistry';
+import { MotionPrimitivesPreview } from '../motionPrimitives/MotionPrimitivesPreviews';
+import { ImportedComponentPreview } from '../repoImporter/ImportedComponentPreview';
+import { loadImportedComponents } from '../repoImporter/repoImporterModel';
 
 export const BOUND_PREVIEW_IDS = new Set<string>([
   ...CORE_PREVIEW_IDS,
@@ -21,7 +33,11 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 ]);
 
 export function hasRealPreview(id: string): boolean {
-  const entry = WEB_REGISTRY.byId.get(id) ?? LOCAL_INTAKE_BY_ID.get(id);
+  const entry =
+    WEB_REGISTRY.byId.get(id) ??
+    LOCAL_INTAKE_BY_ID.get(id) ??
+    SITE_EXTRACTED_BY_ID.get(id) ??
+    MOTION_PRIMITIVES_BY_ID.get(id);
   return entry ? entry.previewStatus === 'live' : false;
 }
 
@@ -76,7 +92,12 @@ export function ComponentPreview({
   replayKey = 0,
   demo,
 }: ComponentPreviewProps) {
-  const resolved = entry ?? WEB_REGISTRY.byId.get(id) ?? LOCAL_INTAKE_BY_ID.get(id);
+  const resolved =
+    entry ??
+    WEB_REGISTRY.byId.get(id) ??
+    LOCAL_INTAKE_BY_ID.get(id) ??
+    SITE_EXTRACTED_BY_ID.get(id) ??
+    MOTION_PRIMITIVES_BY_ID.get(id);
 
   if (!resolved || resolved.previewStatus === 'registered-no-preview') {
     return (
@@ -125,13 +146,22 @@ export function ComponentPreview({
     content = <FluidPreview id={id} mode={mode} lab={lab} replayKey={replayKey} demo={demo} />;
   } else if (hasLocalIntakePreview(id)) {
     content = <LocalIntakePreview id={id} mode={mode} demo={demo} />;
+  } else if (hasSiteExtractedPreview(id)) {
+    content = <SiteExtractedPreview id={id} mode={mode} demo={demo} />;
+  } else if (hasMotionPrimitivesPreview(id)) {
+    content = <MotionPrimitivesPreview id={id} mode={mode} lab={lab} demo={demo} />;
   } else {
-    return (
-      <div className="preview-unavailable" role="status" data-preview-state="registered-no-preview">
-        <strong>مسجل بلا معاينة</strong>
-        <small>لم يُربط تطبيق React حي لهذا المعرّف.</small>
-      </div>
-    );
+    const importedItem = loadImportedComponents().find((item) => item.id === id);
+    if (importedItem) {
+      content = <ImportedComponentPreview item={importedItem} mode={mode} />;
+    } else {
+      return (
+        <div className="preview-unavailable" role="status" data-preview-state="registered-no-preview">
+          <strong>مسجل بلا معاينة</strong>
+          <small>لم يُربط تطبيق React حي لهذا المعرّف.</small>
+        </div>
+      );
+    }
   }
 
   return <PreviewBoundary id={id}>{content}</PreviewBoundary>;

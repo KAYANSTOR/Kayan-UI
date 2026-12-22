@@ -55,5 +55,5 @@ test('router parses and builds #/atheros route cleanly alongside existing routes
   assert.equal(buildAtherosHash(), '#/atheros');
   assert.deepEqual(parseHashRoute('#/atheros'), { view: 'atheros' });
   assert.deepEqual(parseHashRoute('#/embla'), { view: 'embla' });
-  assert.deepEqual(parseHashRoute('#/studio'), { view: 'studio' });
+  assert.deepEqual(parseHashRoute('#/studio'), { view: 'gallery', section: 'all' });
 });

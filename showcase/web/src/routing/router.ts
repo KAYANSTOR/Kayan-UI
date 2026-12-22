@@ -3,7 +3,6 @@ import { GALLERY_SECTIONS, type GallerySectionId } from '../registry/webRegistry
 
 export type AppRoute =
   | { view: 'gallery'; section: GallerySectionId | 'all' }
-  | { view: 'studio' }
   | { view: 'embla' }
   | { view: 'atheros' }
   | { view: 'item'; itemId: string };
@@ -20,7 +19,7 @@ export function parseHashRoute(hashInput: string): AppRoute {
   const normalizedPath = pathPart.startsWith('/') ? pathPart : `/${pathPart}`;
 
   if (normalizedPath === '/studio' || normalizedPath.startsWith('/studio/')) {
-    return { view: 'studio' };
+    return { view: 'gallery', section: 'all' };
   }
 
   if (normalizedPath === '/embla' || normalizedPath.startsWith('/embla/')) {
@@ -56,10 +55,6 @@ export function parseHashRoute(hashInput: string): AppRoute {
 
 export function buildGalleryHash(section: GallerySectionId | 'all' = 'all'): string {
   return section === 'all' ? '#/gallery' : `#/gallery?section=${encodeURIComponent(section)}`;
-}
-
-export function buildStudioHash(): string {
-  return '#/studio';
 }
 
 export function buildEmblaHash(): string {

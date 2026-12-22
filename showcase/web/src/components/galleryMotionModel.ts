@@ -121,11 +121,43 @@ const XR_INTAKE_INTERVALS: Record<string, { intervalMs: number; steps: number }>
   'xr-culinary-glide-hero': { intervalMs: 2600, steps: 2 },
 };
 
+const SITE_EXTRACTED_INTERVALS: Record<string, { intervalMs: number; steps: number }> = {
+  'ks-3d-pedestal-stage': { intervalMs: 2800, steps: 3 },
+  'ks-sliding-pill-header': { intervalMs: 2200, steps: 4 },
+  'ks-service-panel-explorer': { intervalMs: 2500, steps: 3 },
+  'ks-project-collection-viewer': { intervalMs: 2600, steps: 3 },
+  'ks-quiet-ai-beacon': { intervalMs: 2700, steps: 2 },
+  'alh-live-order-sync': { intervalMs: 2400, steps: 3 },
+  'alh-ai-product-autofill': { intervalMs: 2500, steps: 3 },
+  'alh-triple-feature-marquee': { intervalMs: 2800, steps: 2 },
+  'alh-market-growth-chart': { intervalMs: 2200, steps: 6 },
+  'rvs-organic-marble-canvas': { intervalMs: 2900, steps: 3 },
+  'rvs-floating-proof-hero': { intervalMs: 2400, steps: 3 },
+  'rvs-live-stores-marquee': { intervalMs: 2200, steps: 4 },
+  'rvs-template-shelf-grid': { intervalMs: 2300, steps: 4 },
+  'rvx-spatial-cube-hero': { intervalMs: 2600, steps: 3 },
+  'rvx-word-scroll-reveal': { intervalMs: 2200, steps: 5 },
+  'rvx-services-uptime-accordion': { intervalMs: 2600, steps: 3 },
+};
+
+const MOTION_PRIMITIVES_INTERVALS: Record<string, GalleryMotionProfile> = {
+  'mp-text-morph': { kind: 'state-cycle', intervalMs: 2600, steps: 2 },
+  'mp-spotlight': { kind: 'interactive-demo', intervalMs: 2200, steps: 4 },
+};
+
 export function getGalleryMotionProfile(id: string): GalleryMotionProfile {
   if (MOTION_PROFILES[id]) return MOTION_PROFILES[id];
   const xr = XR_INTAKE_INTERVALS[id];
   if (xr) {
     return { kind: 'state-cycle', intervalMs: xr.intervalMs, steps: xr.steps };
+  }
+  const sx = SITE_EXTRACTED_INTERVALS[id];
+  if (sx) {
+    return { kind: 'state-cycle', intervalMs: sx.intervalMs, steps: sx.steps };
+  }
+  const mp = MOTION_PRIMITIVES_INTERVALS[id];
+  if (mp) {
+    return mp;
   }
   return STATIC_PROFILE;
 }

@@ -68,6 +68,6 @@ test('Embla tween and 3D iOS wheel picker math helpers compute accurate bounds',
 test('router parses and builds #/embla route without disturbing existing routes', () => {
   assert.equal(buildEmblaHash(), '#/embla');
   assert.deepEqual(parseHashRoute('#/embla'), { view: 'embla' });
-  assert.deepEqual(parseHashRoute('#/studio'), { view: 'studio' });
+  assert.deepEqual(parseHashRoute('#/studio'), { view: 'gallery', section: 'all' });
   assert.deepEqual(parseHashRoute('#/gallery'), { view: 'gallery', section: 'all' });
 });
