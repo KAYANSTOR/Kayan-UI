@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { GALLERY_SECTIONS, type GallerySectionId } from '../registry/webRegistry';
+import { ALL_GALLERY_SECTIONS, type GallerySectionId } from '../registry/webRegistry';
 
 export type AppRoute =
   | { view: 'gallery'; section: GallerySectionId | 'all' }
   | { view: 'embla' }
   | { view: 'atheros' }
-  | { view: 'ui-moments' }
   | { view: 'item'; itemId: string };
 
-const VALID_SECTION_IDS = new Set<string>(GALLERY_SECTIONS.map((s) => s.id));
+const VALID_SECTION_IDS = new Set<string>(ALL_GALLERY_SECTIONS.map((s) => s.id));
 
 export function parseHashRoute(hashInput: string): AppRoute {
   const raw = hashInput.replace(/^#/, '').trim();
@@ -32,7 +31,7 @@ export function parseHashRoute(hashInput: string): AppRoute {
   }
 
   if (normalizedPath === '/ui-moments' || normalizedPath.startsWith('/ui-moments/')) {
-    return { view: 'ui-moments' };
+    return { view: 'gallery', section: 'ui-moments' };
   }
 
   if (normalizedPath.startsWith('/item/')) {
@@ -71,7 +70,7 @@ export function buildAtherosHash(): string {
 }
 
 export function buildUiMomentsHash(): string {
-  return '#/ui-moments';
+  return buildGalleryHash('ui-moments');
 }
 
 export function buildItemHash(itemId: string): string {

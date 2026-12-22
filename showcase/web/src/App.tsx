@@ -29,7 +29,6 @@ import {
 import { ThemeToggle } from './components/ThemeToggle';
 import { applyThemeMode, type ThemeMode } from './utils/themeTransition';
 import { ItemDetailPage } from './pages/ItemDetailPage';
-import { UiMomentsGalleryPage } from './pages/UiMomentsGalleryPage';
 import { EmblaShowcasePage } from './embla';
 import { AtherosShowcasePage } from './atheros';
 import { IconsWorkbench } from './phase3/IconsWorkbench';
@@ -362,6 +361,12 @@ export function App() {
   }, [effectiveEntries, totalEffectiveRecords]);
 
   const selectSection = (sectionId: GallerySectionId | 'all') => {
+    if (sectionId === 'ui-moments') {
+      setQuery('');
+      setKind('all');
+      setStatus('all');
+      setReadiness('all');
+    }
     navigate(buildGalleryHash(sectionId));
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -422,14 +427,14 @@ export function App() {
   const isItemRoute = route.view === 'item';
   const isEmblaRoute = route.view === 'embla';
   const isAtherosRoute = route.view === 'atheros';
-  const isUiMomentsRoute = route.view === 'ui-moments';
+  const isUiMomentsRoute = activeSection === 'ui-moments';
 
   const pageHeadingTitle = selectedSectionInfo
     ? selectedSectionInfo.titleAr
     : 'مكوّنات كيان';
   const pageHeadingSub = selectedSectionInfo
     ? selectedSectionInfo.subtitleAr
-    : `${totalEffectiveRecords} عنصرًا تفاعليًا على مصدر بيانات واحد. افتح «عرض ↗» على أي عنصر لمعاينة المختبر والخصائص والشيفرة.`;
+    : `${totalEffectiveRecords} عنصرًا في المعرض، بينها مراجع خارجية موسومة بوضوح. افتح «عرض ↗» لمعاينة التفاصيل.`;
 
   return (
     <div className="showcase-shell">
@@ -547,7 +552,7 @@ export function App() {
             </div>
 
             <div className="fl-sidebar__group">
-              <p className="fl-sidebar__heading">الأقسام ({GALLERY_SECTIONS.length})</p>
+              <p className="fl-sidebar__heading">الأقسام ({WEB_REGISTRY.sections.length})</p>
               {WEB_REGISTRY.sections.map((sec) => {
                 const isStandaloneLab =
                   sec.id === 'fonts' || sec.id === 'three-d' || sec.id === 'design-systems';
@@ -619,8 +624,6 @@ export function App() {
             <EmblaShowcasePage />
           ) : route.view === 'atheros' ? (
             <AtherosShowcasePage />
-          ) : route.view === 'ui-moments' ? (
-            <UiMomentsGalleryPage />
           ) : route.view === 'item' ? (
             <ItemDetailPage itemId={route.itemId} />
           ) : (
@@ -1140,7 +1143,7 @@ export function App() {
 
         <div className="fl-footer__bottom">
           <span>
-            © 2026 Kayan Soft — المصدر الوحيد: ⁦catalog/components.json⁩ ({GALLERY_SECTIONS.length} قسمًا)
+            © 2026 Kayan Soft — سجلات Kayan canonical: ⁦catalog/components.json⁩ ({GALLERY_SECTIONS.length} قسمًا) · UI Moments مراجع خارجية
           </span>
           <button
             type="button"

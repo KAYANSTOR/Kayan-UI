@@ -81,9 +81,10 @@ export function CatalogCard({
   return (
     <article
       ref={cardRef}
-      className={`exp-card${previewStatus !== 'live' ? ' exp-card--no-preview' : ''}${isMobileCompact ? ' exp-card--mobile-compact' : ''}`}
+      className={`exp-card${previewStatus !== 'live' ? ' exp-card--no-preview' : ''}${isMobileCompact ? ' exp-card--mobile-compact' : ''}${entry.referenceOnly ? ' exp-card--reference' : ''}`}
       data-component-id={record.id}
       data-preview-status={previewStatus}
+      data-reference-only={entry.referenceOnly ? 'true' : 'false'}
       data-component-key={entry.componentKey ?? ''}
       data-has-motion={hasMotion ? 'true' : 'false'}
       data-motion-playing={hasMotion && isPlaying ? 'true' : 'false'}
@@ -191,6 +192,12 @@ export function CatalogCard({
             <span className={`status-text status-text--${record.status}`}>
               {getStatusLabelAr(record.status)}
             </span>
+            {entry.referenceOnly && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="status-text status-text--reference">مرجع خارجي</span>
+              </>
+            )}
             {isImported && (
               <>
                 <span aria-hidden="true">·</span>
@@ -211,7 +218,7 @@ export function CatalogCard({
         </div>
 
         <div className="exp-card__end-meta">
-          {onToggleApprove && (
+          {onToggleApprove && !entry.referenceOnly && (
             <button
               type="button"
               className={`approval-toggle-btn${isApproved ? ' is-approved' : ''}`}

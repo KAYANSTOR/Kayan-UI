@@ -114,6 +114,20 @@ export const GALLERY_SECTIONS: GallerySectionDefinition[] = [
   },
 ];
 
+/** Separate showcase-only collection; it is not part of the canonical Kayan catalog. */
+export const UI_MOMENTS_REFERENCE_SECTION: GallerySectionDefinition = {
+  id: 'ui-moments',
+  titleAr: 'UI Moments · مراجع خارجية',
+  subtitleAr: '325 مثالًا أصليًا من UI Moments داخل بطاقات المعرض نفسها؛ لا تمثل تنفيذات أو توافقًا canonical من Kayan.',
+  order: 12,
+  emptyNoticeAr: 'لا توجد أمثلة UI Moments مطابقة للتصفية الحالية.',
+};
+
+export const ALL_GALLERY_SECTIONS: GallerySectionDefinition[] = [
+  ...GALLERY_SECTIONS,
+  UI_MOMENTS_REFERENCE_SECTION,
+];
+
 /**
  * Strictly 1:1 mapping from canonical catalog ID to its unique React component symbol.
  * Guarantees no live preview renderer is duplicated across two different IDs.
@@ -406,6 +420,8 @@ export interface ResolvedWebEntry {
   normalizedSearchText: string;
   extensionRender?: (props: ExtensionPreviewProps) => React.ReactNode;
   isTrial: boolean;
+  /** Present and true only for catalog entries that are external references. */
+  referenceOnly?: boolean;
 }
 
 export interface WebRegistrySnapshot {
@@ -473,14 +489,14 @@ export function buildWebRegistry(
     }
 
     const section = resolveGallerySection(record, ext?.section);
-    const sectionDef = GALLERY_SECTIONS.find((s) => s.id === section);
+    const sectionDef = ALL_GALLERY_SECTIONS.find((s) => s.id === section);
     const synonymsAr = Array.from(
       new Set([...(ARABIC_SYNONYMS[record.id] ?? []), ...(ext?.synonymsAr ?? [])]),
     );
     const dependencies = deriveDependencies(record, ext?.dependencies);
     const sourceRecord = getSourceRecord(record.provenance.source_id);
     const githubSourceUrl = getGitHubSourceUrl(record);
-    const canCopyCode = previewStatus === 'live';
+    const canCopyCode = previewStatus === 'live' && !ext?.referenceOnly;
 
     const rawSearch = [
       record.id,
@@ -516,6 +532,7 @@ export function buildWebRegistry(
       normalizedSearchText: normalizeSearchText(rawSearch),
       extensionRender,
       isTrial: Boolean(ext?.isTrial),
+      referenceOnly: Boolean(ext?.referenceOnly),
     });
   };
 
@@ -528,7 +545,7 @@ export function buildWebRegistry(
 
   const byId = new Map<string, ResolvedWebEntry>(entries.map((e) => [e.record.id, e]));
 
-  const sections = GALLERY_SECTIONS.map((sec) => {
+  const sections = ALL_GALLERY_SECTIONS.map((sec) => {
     const items = entries.filter((e) => e.section === sec.id);
     const liveCount = items.filter((e) => e.previewStatus === 'live').length;
     return {
@@ -611,7 +628,7 @@ export function groupEntriesByGallerySection(
     buckets.set(entry.section, list);
   }
 
-  return GALLERY_SECTIONS.map((section) => {
+  return ALL_GALLERY_SECTIONS.map((section) => {
     const items = buckets.get(section.id) ?? [];
     return {
       section,

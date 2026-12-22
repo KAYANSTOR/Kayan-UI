@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import uiMomentsCatalog from '../data/uiMomentsCatalog.json';
 import {
+  ALL_GALLERY_SECTIONS,
   GALLERY_SECTIONS,
   WEB_REGISTRY,
   buildWebRegistry,
@@ -16,8 +19,9 @@ import {
 } from '../routing/router';
 
 test('unified web registry reads only canonical web records from catalog/components.json', () => {
-  assert.equal(WEB_REGISTRY.entries.length, 60);
-  for (const entry of WEB_REGISTRY.entries) {
+  const canonicalEntries = WEB_REGISTRY.entries.filter((entry) => !entry.referenceOnly);
+  assert.equal(canonicalEntries.length, 60);
+  for (const entry of canonicalEntries) {
     assert.ok(entry.record.platforms.includes('web'));
   }
   // Flutter-only records must never appear in web showcase
@@ -28,8 +32,32 @@ test('unified web registry reads only canonical web records from catalog/compone
   assert.equal(WEB_REGISTRY.byId.get('kayan-icons-web'), undefined);
 });
 
+test('UI Moments are 325 unique reference-only cards with local original previews and preserved attribution', () => {
+  const references = WEB_REGISTRY.entries.filter((entry) => entry.referenceOnly);
+  const ids = references.map((entry) => entry.record.id);
+  assert.equal(references.length, 325);
+  assert.equal(new Set(ids).size, 325);
+  const sourceItems = uiMomentsCatalog as Array<{ featured: boolean }>;
+  assert.equal(sourceItems.filter((item) => item.featured).length, 144);
+  assert.equal(sourceItems.filter((item) => !item.featured).length, 181);
+
+  for (const entry of references) {
+    assert.equal(entry.section, 'ui-moments');
+    assert.equal(entry.canCopyCode, false);
+    assert.equal(entry.record.provenance.source_id, 'guanmo-ai/ui-moments');
+    assert.equal(entry.record.provenance.attribution_required, true);
+    assert.match(entry.record.provenance.license, /MIT/);
+    const frame = entry.extensionRender?.({ mode: 'card' }) as { props?: { src?: string } } | undefined;
+    assert.ok(frame?.props?.src?.startsWith('/ui-moments/'), entry.record.id);
+    assert.ok(
+      existsSync(new URL(`../../public${frame!.props!.src!}`, import.meta.url)),
+      `missing local preview for ${entry.record.id}: ${frame!.props!.src}`,
+    );
+  }
+});
+
 test('live previews never duplicate across different catalog IDs', () => {
-  const liveEntries = WEB_REGISTRY.entries.filter((e) => e.previewStatus === 'live');
+  const liveEntries = WEB_REGISTRY.entries.filter((e) => e.previewStatus === 'live' && !e.referenceOnly);
   const uniqueKeys = new Set(liveEntries.map((e) => e.componentKey));
 
   assert.equal(liveEntries.length, 60);
@@ -70,10 +98,11 @@ test('live previews never duplicate across different catalog IDs', () => {
   assert.equal(probe!.canCopyCode, false);
 });
 
-test('all 11 Phase-01 gallery sections exist in order and unimplemented sections have zero fake items', () => {
+test('the 11 canonical sections remain in order, with UI Moments as a separate 12th reference section', () => {
   assert.equal(GALLERY_SECTIONS.length, 11);
+  assert.equal(ALL_GALLERY_SECTIONS.length, 12);
   assert.deepEqual(
-    WEB_REGISTRY.sections.map((s) => s.titleAr),
+    GALLERY_SECTIONS.map((s) => s.titleAr),
     [
       'المكونات',
       'التبويبات والبطاقات',
@@ -90,13 +119,19 @@ test('all 11 Phase-01 gallery sections exist in order and unimplemented sections
   );
 
   const unimplementedIds = WEB_REGISTRY.sections
-    .filter((s) => !s.implemented)
+    .filter((s) => s.id !== 'ui-moments' && !s.implemented)
     .map((s) => s.id);
   assert.deepEqual(unimplementedIds, ['fonts', 'three-d', 'design-systems']);
 
-  // Every web record maps into exactly one section
-  const sumCounts = WEB_REGISTRY.sections.reduce((acc, s) => acc + s.count, 0);
-  assert.equal(sumCounts, WEB_REGISTRY.entries.length);
+  const referenceSection = WEB_REGISTRY.sections.find((s) => s.id === 'ui-moments');
+  assert.equal(referenceSection?.count, 325);
+  assert.equal(referenceSection?.implemented, true);
+  // Canonical records remain confined to the original 11 sections.
+  const canonicalCount = WEB_REGISTRY.sections
+    .filter((s) => s.id !== 'ui-moments')
+    .reduce((acc, s) => acc + s.count, 0);
+  assert.equal(canonicalCount, 60);
+  assert.equal(WEB_REGISTRY.sections.reduce((acc, s) => acc + s.count, 0), 385);
 });
 
 test('unified Arabic search normalizes text and matches Arabic synonyms', () => {
@@ -177,7 +212,7 @@ test('single extension registration hook automatically surfaces a trial web reco
   };
 
   const extended = buildWebRegistry([trialExtension]);
-  assert.equal(extended.entries.length, WEB_REGISTRY.entries.length + 1);
+  assert.equal(extended.entries.length, 61);
 
   const probe = extended.byId.get('trial-registration-probe');
   assert.ok(probe);
@@ -218,5 +253,14 @@ test('hash router parses and builds stable direct URLs for gallery and items, re
   assert.deepEqual(parseHashRoute('#/gallery?section=fonts'), {
     view: 'gallery',
     section: 'fonts',
+  });
+  assert.equal(buildGalleryHash('ui-moments'), '#/gallery?section=ui-moments');
+  assert.deepEqual(parseHashRoute(buildGalleryHash('ui-moments')), {
+    view: 'gallery',
+    section: 'ui-moments',
+  });
+  assert.deepEqual(parseHashRoute('#/ui-moments'), {
+    view: 'gallery',
+    section: 'ui-moments',
   });
 });

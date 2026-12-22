@@ -58,8 +58,8 @@ test('router parses and builds #/atheros route cleanly alongside existing routes
   assert.deepEqual(parseHashRoute('#/studio'), { view: 'gallery', section: 'all' });
 });
 
-test('router exposes the full UI Moments reference gallery as a separate route', () => {
-  assert.equal(buildUiMomentsHash(), '#/ui-moments');
-  assert.deepEqual(parseHashRoute('#/ui-moments'), { view: 'ui-moments' });
-  assert.deepEqual(parseHashRoute('#/ui-moments/'), { view: 'ui-moments' });
+test('router exposes UI Moments as a reference section within the shared gallery', () => {
+  assert.equal(buildUiMomentsHash(), '#/gallery?section=ui-moments');
+  assert.deepEqual(parseHashRoute('#/ui-moments'), { view: 'gallery', section: 'ui-moments' });
+  assert.deepEqual(parseHashRoute('#/ui-moments/'), { view: 'gallery', section: 'ui-moments' });
 });
