@@ -22,6 +22,11 @@ import {
   hasMotionPrimitivesPreview,
 } from '../motionPrimitives/motionPrimitivesRegistry';
 import { MotionPrimitivesPreview } from '../motionPrimitives/MotionPrimitivesPreviews';
+import {
+  CORE_ADVANCED_BY_ID,
+  CoreAdvancedPreview,
+  hasCoreAdvancedPreview,
+} from '../coreAdvanced/coreAdvancedRegistry';
 import { ImportedComponentPreview } from '../repoImporter/ImportedComponentPreview';
 import { loadImportedComponents } from '../repoImporter/repoImporterModel';
 
@@ -35,6 +40,7 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 export function hasRealPreview(id: string): boolean {
   const entry =
     WEB_REGISTRY.byId.get(id) ??
+    CORE_ADVANCED_BY_ID.get(id) ??
     LOCAL_INTAKE_BY_ID.get(id) ??
     SITE_EXTRACTED_BY_ID.get(id) ??
     MOTION_PRIMITIVES_BY_ID.get(id);
@@ -95,6 +101,7 @@ export function ComponentPreview({
   const resolved =
     entry ??
     WEB_REGISTRY.byId.get(id) ??
+    CORE_ADVANCED_BY_ID.get(id) ??
     LOCAL_INTAKE_BY_ID.get(id) ??
     SITE_EXTRACTED_BY_ID.get(id) ??
     MOTION_PRIMITIVES_BY_ID.get(id);
@@ -150,6 +157,8 @@ export function ComponentPreview({
     content = <SiteExtractedPreview id={id} mode={mode} demo={demo} />;
   } else if (hasMotionPrimitivesPreview(id)) {
     content = <MotionPrimitivesPreview id={id} mode={mode} lab={lab} demo={demo} />;
+  } else if (hasCoreAdvancedPreview(id)) {
+    content = <CoreAdvancedPreview id={id} mode={mode} lab={lab} />;
   } else {
     const importedItem = loadImportedComponents().find((item) => item.id === id);
     if (importedItem) {

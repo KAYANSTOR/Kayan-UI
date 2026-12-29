@@ -44,6 +44,7 @@ import { DesignSystemsGallery } from './phase8/DesignSystemsGallery';
 import { LOCAL_INTAKE_BY_SECTION } from './intake/localIntakeRegistry';
 import { SITE_EXTRACTED_BY_SECTION } from './siteShowcase/siteExtractedRegistry';
 import { MOTION_PRIMITIVES_BY_SECTION } from './motionPrimitives/motionPrimitivesRegistry';
+import { CORE_ADVANCED_ENTRIES } from './coreAdvanced/coreAdvancedRegistry';
 import {
   loadApprovalOverrides,
   setItemApprovalStatus,
@@ -239,6 +240,9 @@ export function App() {
     for (const entry of WEB_REGISTRY.entries) {
       map.set(entry.record.id, entry.record.status);
     }
+    for (const entry of CORE_ADVANCED_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
     for (const entry of importedEntries) {
       map.set(entry.record.id, entry.record.status);
     }
@@ -246,7 +250,11 @@ export function App() {
   }, [importedEntries]);
 
   const effectiveEntries = useMemo(
-    () => withApprovalOverrides([...WEB_REGISTRY.entries, ...importedEntries], approvals),
+    () =>
+      withApprovalOverrides(
+        [...WEB_REGISTRY.entries, ...CORE_ADVANCED_ENTRIES, ...importedEntries],
+        approvals,
+      ),
     [importedEntries, approvals],
   );
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KayanButton, KayanIcon, KayanStatePanel } from '../../../../packages/web/src';
 import {
   getCategoryLabelAr,
@@ -7,14 +7,12 @@ import {
   getStatusLabelAr,
   type CatalogRecord,
 } from '../catalog/catalogUtils';
-import type { LabValues } from '../catalog/componentMeta';
 import {
   GALLERY_SECTIONS,
   WEB_REGISTRY,
   getPreviewStatusLabelAr,
   type ResolvedWebEntry,
 } from '../registry/webRegistry';
-import { ComponentPreview } from '../previews/PreviewRegistry';
 import {
   APPROVAL_STATUS_OPTIONS,
   getEffectiveStatus,
@@ -40,6 +38,38 @@ import {
 import { LOCAL_INTAKE_BY_ID } from '../intake/localIntakeRegistry';
 import { SITE_EXTRACTED_BY_ID } from '../siteShowcase/siteExtractedRegistry';
 import { MOTION_PRIMITIVES_BY_ID } from '../motionPrimitives/motionPrimitivesRegistry';
+import { CORE_ADVANCED_BY_ID } from '../coreAdvanced/coreAdvancedRegistry';
+import {
+  createDefaultStudioConfig,
+  getItemStudioSchema,
+  normalizeStudioDesign,
+  normalizeStudioMotion,
+  normalizeStudioValues,
+  type StudioDesignOverrides,
+  type StudioExportFormat,
+  type StudioItemConfig,
+  type StudioMotionConfig,
+  type StudioTabId,
+  type StudioThemeMode,
+  type StudioTransientState,
+  type StudioViewport,
+} from '../componentStudio/studioSchema';
+import {
+  deleteNamedPreset,
+  getPresetsForItem,
+  loadAllStudioPresets,
+  renameNamedPreset,
+  restoreSavedPreset,
+  saveAllStudioPresets,
+  saveNamedPreset,
+  type SavedStudioPreset,
+  type StudioPresetsStore,
+} from '../componentStudio/studioStorage';
+import { exportStudioCode } from '../componentStudio/studioExporters';
+import { ComponentStudioStage } from '../componentStudio/ComponentStudioStage';
+import { ComponentStudioPresets } from '../componentStudio/ComponentStudioPresets';
+import { ComponentStudioControls } from '../componentStudio/ComponentStudioControls';
+import { ComponentStudioExportPanel } from '../componentStudio/ComponentStudioExportPanel';
 
 interface ItemDetailPageProps {
   itemId: string;
@@ -71,12 +101,20 @@ async function copyTextSafe(text: string): Promise<boolean> {
   }
 }
 
+function getDocumentThemeMode(): StudioThemeMode {
+  if (typeof document === 'undefined') return 'light';
+  return document.documentElement.getAttribute('data-kayan-mode') === 'dark' ? 'dark' : 'light';
+}
+
 export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPageProps) {
   const [approvals, setApprovals] = useState<ApprovalOverridesMap>(() =>
     loadApprovalOverrides(),
   );
   const [importedItems, setImportedItems] = useState<ImportedComponentRecord[]>(() =>
     loadImportedComponents(),
+  );
+  const [presetStore, setPresetStore] = useState<StudioPresetsStore>(() =>
+    loadAllStudioPresets(),
   );
 
   useEffect(() => subscribeApprovalOverrides(setApprovals), []);
@@ -85,6 +123,7 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
   const importedMatch = importedItems.find((item) => item.id === itemId);
   const rawEntry: ResolvedWebEntry | undefined =
     registry.byId.get(itemId) ??
+    CORE_ADVANCED_BY_ID.get(itemId) ??
     LOCAL_INTAKE_BY_ID.get(itemId) ??
     SITE_EXTRACTED_BY_ID.get(itemId) ??
     MOTION_PRIMITIVES_BY_ID.get(itemId) ??
@@ -100,21 +139,65 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
       }
     : undefined;
 
-  const [lab, setLab] = useState<LabValues>({});
-  const [replayKey, setReplayKey] = useState(0);
-  const [copiedCode, setCopiedCode] = useState(false);
+  const schema = useMemo(() => (entry ? getItemStudioSchema(entry) : null), [entry?.record.id, entry?.previewStatus, entry?.canCopyCode]);
+
+  const [config, setConfig] = useState<StudioItemConfig | null>(() =>
+    rawEntry && schema ? createDefaultStudioConfig(rawEntry, schema) : null,
+  );
+  const [activeTab, setActiveTab] = useState<StudioTabId>('content');
+  const [exportFormat, setExportFormat] = useState<StudioExportFormat>('tsx');
+  const [transient, setTransient] = useState<StudioTransientState>(() => ({
+    hoverPreview: false,
+    motionPaused: false,
+    replayKey: 0,
+    viewport: 'desktop',
+    previewMode: getDocumentThemeMode(),
+    fullscreen: false,
+  }));
   const [copiedLink, setCopiedLink] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    if (!rawEntry) return;
-    setLab({ ...(rawEntry.meta.defaultLab ?? {}) });
-    setReplayKey(0);
-    setCopiedCode(false);
+    if (!rawEntry) {
+      setConfig(null);
+      return;
+    }
+    const nextSchema = getItemStudioSchema(rawEntry);
+    const nextCfg = createDefaultStudioConfig(rawEntry, nextSchema);
+    setConfig(nextCfg);
+    setActiveTab(nextSchema.availableTabs[0] ?? 'code');
+    setExportFormat(nextSchema.supportedExportFormats[0] ?? 'tsx');
+    setTransient({
+      hoverPreview: false,
+      motionPaused: false,
+      replayKey: 0,
+      viewport: 'desktop',
+      previewMode: getDocumentThemeMode(),
+      fullscreen: false,
+    });
     setCopiedLink(false);
   }, [rawEntry?.record.id]);
 
-  if (!entry) {
+  if (!entry || !schema || !config) {
     return (
       <section className="item-page item-page--not-found" aria-label="العنصر غير موجود">
         <div className="item-page__breadcrumb">
@@ -141,26 +224,118 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
   const sectionDef = GALLERY_SECTIONS.find((s) => s.id === entry.section);
   const canonicalEntry = canonicalId ? registry.byId.get(canonicalId) : undefined;
   const directUrl = buildDirectItemUrl(record.id);
-  const controls = meta.controls ?? [];
-  const codeSnippet = canCopyCode ? meta.codeExample(lab) : null;
+  const savedPresets = getPresetsForItem(presetStore, record.id);
 
-  const updateControl = (key: string, value: string | number | boolean) => {
-    setLab((prev) => ({ ...prev, [key]: value }));
+  const handleFieldChange = (key: string, value: string | number | boolean) => {
+    setConfig((prev) => {
+      if (!prev) return prev;
+      const merged = { ...prev.values, [key]: value };
+      const normalizedValues = normalizeStudioValues(merged, schema, entry.meta.defaultLab ?? {});
+      // Keep motion fields mirrored between values and motion config
+      const nextMotion = { ...prev.motion };
+      if (key === 'delay') nextMotion.delayMs = Number(normalizedValues.delay ?? 0);
+      if (key === 'direction' && (value === 'up' || value === 'down' || value === 'scale')) {
+        nextMotion.direction = value;
+      }
+      if (key === 'stepMs') nextMotion.stepMs = Number(normalizedValues.stepMs ?? 70);
+      if (key === 'maxTilt') nextMotion.maxTilt = Number(normalizedValues.maxTilt ?? 10);
+      if (key === 'magnetic') nextMotion.magnetic = Boolean(normalizedValues.magnetic);
+      return {
+        ...prev,
+        values: normalizedValues,
+        motion: nextMotion,
+      };
+    });
   };
 
-  const handleCopyCode = async () => {
-    if (!canCopyCode || !codeSnippet) return;
-    const ok = await copyTextSafe(codeSnippet);
-    if (ok) {
-      setCopiedCode(true);
-      window.setTimeout(() => setCopiedCode(false), 2000);
+  const handleDesignChange = (patch: Partial<StudioDesignOverrides>) => {
+    setConfig((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        design: normalizeStudioDesign({ ...prev.design, ...patch }),
+      };
+    });
+  };
+
+  const handleMotionChange = (patch: Partial<StudioMotionConfig>) => {
+    setConfig((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        motion: normalizeStudioMotion({ ...prev.motion, ...patch }, prev.motion),
+      };
+    });
+  };
+
+  const handleSelectBrandPreset = (presetId: string) => {
+    setConfig((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        presetId,
+        design: {},
+      };
+    });
+    showToast('تم تطبيق المظهر الجاهز من التوكنز المسجّلة');
+  };
+
+  const handleSaveNamedPreset = (name: string) => {
+    try {
+      const { store, preset } = saveNamedPreset(presetStore, record.id, name, config);
+      setPresetStore(store);
+      saveAllStudioPresets(store);
+      showToast(`تم حفظ الإعداد «${preset.name}» على هذا الجهاز`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'تعذّر حفظ الإعداد.');
     }
+  };
+
+  const handleRestoreSavedPreset = (preset: SavedStudioPreset) => {
+    const restored = restoreSavedPreset(preset, entry, schema);
+    setConfig(restored);
+    showToast(`تمت استعادة الإعداد «${preset.name}»`);
+  };
+
+  const handleRenameSavedPreset = (presetId: string, newName: string) => {
+    const updated = renameNamedPreset(presetStore, record.id, presetId, newName);
+    setPresetStore(updated);
+    saveAllStudioPresets(updated);
+    showToast('تم تحديث اسم الإعداد');
+  };
+
+  const handleDeleteSavedPreset = (presetId: string) => {
+    const updated = deleteNamedPreset(presetStore, record.id, presetId);
+    setPresetStore(updated);
+    saveAllStudioPresets(updated);
+    showToast('تم حذف الإعداد المحفوظ');
+  };
+
+  const handleReset = () => {
+    setConfig(createDefaultStudioConfig(entry, schema));
+    setTransient((prev) => ({ ...prev, hoverPreview: false, motionPaused: false, replayKey: prev.replayKey + 1 }));
+    showToast('تمت إعادة ضبط العنصر للقيم الافتراضية');
+  };
+
+  const handleCopyText = async (text: string, label = 'الكود') => {
+    const ok = await copyTextSafe(text);
+    showToast(ok ? `تم نسخ ${label} بنجاح` : 'تعذّر النسخ في هذا المتصفح.');
+  };
+
+  const handleQuickCopyCode = async () => {
+    if (!canCopyCode || schema.supportedExportFormats.length === 0) return;
+    const fmt = schema.supportedExportFormats.includes(exportFormat)
+      ? exportFormat
+      : schema.supportedExportFormats[0];
+    const bundle = exportStudioCode(entry, config, schema, fmt);
+    await handleCopyText(bundle.code, fmt === 'tsx' ? 'كود React/TSX' : 'كود HTML/CSS');
   };
 
   const handleCopyLink = async () => {
     const ok = await copyTextSafe(directUrl);
     if (ok) {
       setCopiedLink(true);
+      showToast('تم نسخ رابط العنصر المباشر');
       window.setTimeout(() => setCopiedLink(false), 2000);
     }
   };
@@ -175,11 +350,17 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
 
   return (
     <article
-      className="item-page"
+      className="item-page studio-page"
       data-item-id={record.id}
       data-preview-status={previewStatus}
       aria-labelledby="item-page-title"
     >
+      {toast && (
+        <div className="studio-toast" role="status" aria-live="polite" data-testid="studio-toast">
+          {toast}
+        </div>
+      )}
+
       <nav className="item-page__breadcrumb" aria-label="مسار التنقل">
         <a href={buildGalleryHash('all')}>المعرض</a>
         <span aria-hidden="true">/</span>
@@ -289,6 +470,7 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
                     baseStatus,
                   );
                   setApprovals(updated);
+                  showToast(`تم تحديث الحالة إلى «${opt.labelAr}»`);
                 }}
                 data-testid={`item-status-btn-${opt.value}`}
               >
@@ -299,206 +481,102 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
         </div>
       </section>
 
-      <div className="item-cockpit" data-testid="item-cockpit">
-        <section className="inspector__block item-cockpit__stage-panel" aria-labelledby="item-preview-heading">
+      {previewStatus === 'live' && (
+        <ComponentStudioPresets
+          activePresetId={config.presetId}
+          savedPresets={savedPresets}
+          onSelectBrandPreset={handleSelectBrandPreset}
+          onSaveNamedPreset={handleSaveNamedPreset}
+          onRestoreSavedPreset={handleRestoreSavedPreset}
+          onRenameSavedPreset={handleRenameSavedPreset}
+          onDeleteSavedPreset={handleDeleteSavedPreset}
+        />
+      )}
+
+      <div className="studio-workbench" data-testid="item-cockpit">
+        <section className="inspector__block studio-workbench__stage" aria-labelledby="item-preview-heading">
           <div className="inspector__block-head">
-            <h2 id="item-preview-heading">المعاينة الحية</h2>
-            <div className="inspector__stage-actions">
-              {previewStatus === 'live' && meta.supportsReplay && (
-                <KayanButton
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setReplayKey((k) => k + 1)}
-                >
-                  إعادة التشغيل
-                </KayanButton>
-              )}
-              {previewStatus === 'live' && controls.length > 0 && (
-                <KayanButton
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setLab({ ...(meta.defaultLab ?? {}) })}
-                >
-                  استعادة الافتراضي
-                </KayanButton>
-              )}
-            </div>
+            <h2 id="item-preview-heading">المعاينة الحية المعزولة</h2>
+            <span className="inspector__muted-note">
+              {transient.viewport === 'mobile'
+                ? 'جوال · 375px'
+                : transient.viewport === 'tablet'
+                  ? 'لوحي · 768px'
+                  : 'كمبيوتر · كامل العرض'}
+            </span>
           </div>
 
-          <div
-            className={`inspector__stage${record.id.startsWith('fluid-') ? ' inspector__stage--fluid' : ''}`}
-            data-testid="item-live-stage"
-          >
-            <ComponentPreview
-              entry={entry}
-              id={record.id}
-              mode="lab"
-              lab={lab}
-              replayKey={replayKey}
-            />
-          </div>
-
-          {previewStatus === 'alias-reexport' && canonicalId && (
-            <div className="alias-callout" role="note">
-              <p>
-                هذا السجل يوثّق إعادة التصدير في <code>packages/web/src/rvios.ts</code> فقط.
-                لمنع تكرار المعاينات الحية عبر أكثر من معرّف، تُعرض المعاينة الفعلية على السجل
-                الأصلي فقط.
-              </p>
-              <a href={buildItemHash(canonicalId)} className="route-btn-link">
-                الانتقال إلى {canonicalEntry?.meta.titleAr ?? canonicalId} ({canonicalId})
-              </a>
-            </div>
-          )}
+          <ComponentStudioStage
+            entry={entry}
+            canonicalEntry={canonicalEntry}
+            schema={schema}
+            config={config}
+            transient={transient}
+            onViewportChange={(viewport: StudioViewport) =>
+              setTransient((prev) => ({ ...prev, viewport }))
+            }
+            onPreviewModeChange={(previewMode: StudioThemeMode) =>
+              setTransient((prev) => ({ ...prev, previewMode }))
+            }
+            onToggleHover={() =>
+              setTransient((prev) => ({ ...prev, hoverPreview: !prev.hoverPreview }))
+            }
+            onTogglePause={() =>
+              setTransient((prev) => ({ ...prev, motionPaused: !prev.motionPaused }))
+            }
+            onToggleReducedMotion={() =>
+              handleMotionChange({ reducedMotion: !config.motion.reducedMotion })
+            }
+            onReplay={() =>
+              setTransient((prev) => ({ ...prev, replayKey: prev.replayKey + 1 }))
+            }
+            onReset={handleReset}
+            onToggleFullscreen={() =>
+              setTransient((prev) => ({ ...prev, fullscreen: !prev.fullscreen }))
+            }
+            onQuickCopyCode={handleQuickCopyCode}
+          />
         </section>
 
         <section
-          className="inspector__block item-cockpit__controls-panel"
+          className="inspector__block item-cockpit__controls-panel studio-workbench__controls"
           aria-labelledby="item-lab-heading"
           data-testid="item-controls-panel"
         >
           <div className="inspector__block-head">
-            <h2 id="item-lab-heading">الحالات والخصائص التفاعلية</h2>
-            <span className="inspector__muted-note">
-              الخصائص المدعومة فعليًا
-            </span>
+            <h2 id="item-lab-heading">لوحة التخصيص</h2>
+            <span className="inspector__muted-note">تحديث فوري</span>
           </div>
 
-          {previewStatus !== 'live' ? (
-            <p className="inspector__empty-note">
-              لا تتوفر عناصر تحكم حيّة لأن هذا السجل مصنّف كـ «{getPreviewStatusLabelAr(previewStatus)}».
-            </p>
-          ) : controls.length === 0 ? (
-            <p className="inspector__empty-note">
-              هذا المكوّن لا يوفّر خصائص تبديل خارجية إضافية؛ يمكنك التفاعل معه مباشرة داخل منصة
-              المعاينة.
-            </p>
-          ) : (
-            <div className="lab-controls lab-controls--cockpit">
-              {controls.map((ctrl) => {
-                if (ctrl.kind === 'select') {
-                  const current = String(lab[ctrl.key] ?? ctrl.options[0]?.value ?? '');
-                  return (
-                    <div className="lab-control" key={ctrl.key}>
-                      <label htmlFor={`lab-${ctrl.key}`}>{ctrl.labelAr}</label>
-                      <select
-                        id={`lab-${ctrl.key}`}
-                        className="lab-select"
-                        value={current}
-                        onChange={(e) => updateControl(ctrl.key, e.target.value)}
-                      >
-                        {ctrl.options.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.labelAr}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  );
-                }
-
-                if (ctrl.kind === 'boolean') {
-                  const checked = Boolean(lab[ctrl.key]);
-                  return (
-                    <label className="lab-checkbox" key={ctrl.key}>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={(e) => updateControl(ctrl.key, e.target.checked)}
-                      />
-                      <span>{ctrl.labelAr}</span>
-                    </label>
-                  );
-                }
-
-                const numVal = Number(lab[ctrl.key] ?? ctrl.min);
-                return (
-                  <div className="lab-control" key={ctrl.key}>
-                    <div className="lab-range-head">
-                      <label htmlFor={`lab-${ctrl.key}`}>{ctrl.labelAr}</label>
-                      <output htmlFor={`lab-${ctrl.key}`}>
-                        {numVal}
-                        {ctrl.unit ?? ''}
-                      </output>
-                    </div>
-                    <input
-                      id={`lab-${ctrl.key}`}
-                      type="range"
-                      min={ctrl.min}
-                      max={ctrl.max}
-                      step={ctrl.step ?? 1}
-                      value={numVal}
-                      onChange={(e) => updateControl(ctrl.key, Number(e.target.value))}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <ComponentStudioControls
+            schema={schema}
+            config={config}
+            activeTab={activeTab}
+            hoverPreview={transient.hoverPreview}
+            onTabChange={setActiveTab}
+            onFieldChange={handleFieldChange}
+            onDesignChange={handleDesignChange}
+            onMotionChange={handleMotionChange}
+            onToggleHover={() =>
+              setTransient((prev) => ({ ...prev, hoverPreview: !prev.hoverPreview }))
+            }
+            renderCodePanel={() => (
+              <ComponentStudioExportPanel
+                entry={entry}
+                schema={schema}
+                config={config}
+                format={exportFormat}
+                onFormatChange={setExportFormat}
+                onCopy={handleCopyText}
+                onToast={showToast}
+              />
+            )}
+          />
         </section>
       </div>
 
       <div className="item-page__grid">
         <div className="item-page__primary">
-
-          <section className="inspector__block" aria-labelledby="item-code-heading">
-            <div className="inspector__block-head">
-              <h2 id="item-code-heading">عينة الاستخدام</h2>
-              <KayanButton
-                variant="secondary"
-                size="sm"
-                onClick={handleCopyCode}
-                disabled={!canCopyCode}
-                aria-live="polite"
-                title={
-                  canCopyCode
-                    ? 'نسخ مثال الاستخدام'
-                    : 'النسخ متاح فقط لعينات الاستخدام الصحيحة المربوطة بمعاينة حية'
-                }
-              >
-                {!canCopyCode ? (
-                  <span>النسخ غير متاح (بلا عينة محققة)</span>
-                ) : copiedCode ? (
-                  <>
-                    <KayanIcon name="check" size={14} />
-                    <span>تم النسخ</span>
-                  </>
-                ) : (
-                  <span>نسخ المثال</span>
-                )}
-              </KayanButton>
-            </div>
-
-            {canCopyCode && codeSnippet ? (
-              <>
-                <pre className="code-block" dir="ltr">
-                  <code>{codeSnippet}</code>
-                </pre>
-                <p className="code-disclaimer">
-                  عينة استخدام فعلية مرتبطة بالتنفيذ المربوط حاليًا — حالة السجل في الكتالوج:{' '}
-                  <strong>{getStatusLabelAr(record.status)}</strong>.
-                </p>
-              </>
-            ) : (
-              <div className="code-unavailable" role="status">
-                <p>
-                  لا تتوفر عينة كود قابلة للنسخ لهذا السجل لأنه{' '}
-                  <strong>{getPreviewStatusLabelAr(previewStatus)}</strong>.
-                  {canonicalId && (
-                    <>
-                      {' '}
-                      استخدم عينة السجل الأصلي{' '}
-                      <a href={buildItemHash(canonicalId)}>
-                        <code>{canonicalId}</code>
-                      </a>
-                      .
-                    </>
-                  )}
-                </p>
-              </div>
-            )}
-          </section>
-
           {meta.props.length > 0 && previewStatus === 'live' && (
             <section className="inspector__block" aria-labelledby="item-props-heading">
               <h2 id="item-props-heading">الخصائص المهمة</h2>

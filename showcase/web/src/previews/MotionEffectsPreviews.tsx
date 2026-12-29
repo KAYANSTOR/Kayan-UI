@@ -55,13 +55,23 @@ export function MotionEffectsPreview({
 
   if (id === 'reveal') {
     const delay = typeof lab.delay === 'number' ? lab.delay : 0;
+    const direction =
+      lab.direction === 'down' || lab.direction === 'scale' ? lab.direction : 'up';
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'ظهور تدريجي';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : `تأخير ${delay}ms مع احترام تقليل الحركة`;
     return (
       <div className="preview-stack">
-        <KayanReveal key={effectiveKey} delay={delay}>
+        <KayanReveal key={`${effectiveKey}-${direction}-${delay}`} delay={delay} direction={direction}>
           <KayanCard variant="outlined" padding="sm">
-            <strong>ظهور تدريجي</strong>
+            <strong>{title}</strong>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
-              تأخير {delay}ms مع احترام تقليل الحركة
+              {description}
             </p>
           </KayanCard>
         </KayanReveal>
@@ -80,14 +90,25 @@ export function MotionEffectsPreview({
 
   if (id === 'press') {
     const disabled = Boolean(lab.disabled);
+    const magnetic = lab.magnetic !== undefined ? Boolean(lab.magnetic) : true;
     const demoPressed = cardActive && cardTick % 2 === 1;
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : disabled
+          ? 'تأثير الضغط معطّل'
+          : 'اضغط أو مرّر المؤشر';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'استجابة انكماش خفيفة للأسطح التفاعلية';
     return (
       <div className="preview-press-demo-wrap" data-demo-pressed={demoPressed ? 'true' : undefined}>
-        <KayanPress disabled={disabled}>
+        <KayanPress disabled={disabled} magnetic={magnetic}>
           <KayanCard variant="outlined" padding="md" className="preview-press-card">
-            <strong>{disabled ? 'تأثير الضغط معطّل' : 'اضغط أو مرّر المؤشر'}</strong>
+            <strong>{disabled ? 'تأثير الضغط معطّل' : title}</strong>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
-              استجابة انكماش خفيفة للأسطح التفاعلية
+              {description}
             </p>
           </KayanCard>
         </KayanPress>
@@ -96,9 +117,10 @@ export function MotionEffectsPreview({
   }
 
   if (id === 'stagger') {
+    const stepMs = typeof lab.stepMs === 'number' ? lab.stepMs : 70;
     return (
       <div className="preview-stack preview-full-width">
-        <KayanStagger key={effectiveKey} className="preview-stagger-list">
+        <KayanStagger key={`${effectiveKey}-${stepMs}`} stepMs={stepMs} className="preview-stagger-list">
           <KayanCard variant="outlined" padding="sm">
             ٠١ · تحليل التجربة
           </KayanCard>
@@ -123,11 +145,19 @@ export function MotionEffectsPreview({
   }
 
   if (id === 'glass') {
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'طبقة زجاجية';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'تضبيب خلفي وحدود شفافة متكيفة';
     return (
       <div className="preview-glass-backdrop">
         <KayanGlass className="preview-effect-box">
-          <strong>طبقة زجاجية</strong>
-          <span>تضبيب خلفي وحدود شفافة متكيفة</span>
+          <strong>{title}</strong>
+          <span>{description}</span>
         </KayanGlass>
       </div>
     );
@@ -139,11 +169,15 @@ export function MotionEffectsPreview({
       mode === 'lab'
         ? ((lab.tone as 'primary' | 'accent' | 'success') ?? 'primary')
         : tones[cardTick % tones.length];
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : `هالة توهّج (${tone})`;
     return (
       <div className="preview-glow-stage">
         <KayanGlow tone={tone}>
           <KayanCard variant="outlined" padding="md">
-            <strong>هالة توهّج ({tone})</strong>
+            <strong>{title}</strong>
           </KayanCard>
         </KayanGlow>
       </div>
@@ -151,32 +185,56 @@ export function MotionEffectsPreview({
   }
 
   if (id === 'gradient') {
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'تدرّج هوية كيان';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'من الأخضر العميق إلى اللمسة البارزة';
     return (
       <KayanGradient className="preview-effect-box preview-full-width">
-        <strong>تدرّج هوية كيان</strong>
-        <span style={{ opacity: 0.9 }}>من الأخضر العميق إلى اللمسة البارزة</span>
+        <strong>{title}</strong>
+        <span style={{ opacity: 0.9 }}>{description}</span>
       </KayanGradient>
     );
   }
 
   if (id === 'mesh') {
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'خلفية شبكية لونية';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'بؤر شعاعية خفيفة بدون شيدر ثقيل';
     return (
       <KayanMesh className="preview-effect-box preview-mesh-box preview-full-width">
-        <strong>خلفية شبكية لونية</strong>
+        <strong>{title}</strong>
         <span style={{ color: 'var(--k-color-text-muted)' }}>
-          بؤر شعاعية خفيفة بدون شيدر ثقيل
+          {description}
         </span>
       </KayanMesh>
     );
   }
 
   if (id === 'animated-border') {
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'إطار متدفق';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'ينساب حول البطاقة ويتوقف عند تقليل الحركة';
     return (
       <KayanAnimatedBorder className="preview-full-width">
         <div className="preview-effect-box">
-          <strong>إطار متدفق</strong>
+          <strong>{title}</strong>
           <span style={{ color: 'var(--k-color-text-muted)' }}>
-            ينساب حول البطاقة ويتوقف عند تقليل الحركة
+            {description}
           </span>
         </div>
       </KayanAnimatedBorder>
@@ -185,13 +243,22 @@ export function MotionEffectsPreview({
 
   if (id === 'interactive-tilt') {
     const tiltPhase = cardActive ? String(cardTick % 4) : undefined;
+    const maxTilt = typeof lab.maxTilt === 'number' ? lab.maxTilt : 10;
+    const title =
+      mode === 'lab' && typeof lab.title === 'string' && lab.title.trim()
+        ? lab.title
+        : 'ميلان ثلاثي الأبعاد';
+    const description =
+      mode === 'lab' && typeof lab.description === 'string' && lab.description.trim()
+        ? lab.description
+        : 'مرّر المؤشر لمعاينة المنظور اللطيف';
     return (
       <div className="preview-tilt-demo-wrap" data-demo-tilt={tiltPhase}>
-        <KayanTilt>
+        <KayanTilt maxTilt={maxTilt}>
           <KayanCard variant="elevated" padding="md">
-            <strong>ميلان ثلاثي الأبعاد</strong>
+            <strong>{title}</strong>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--k-color-text-muted)' }}>
-              مرّر المؤشر لمعاينة المنظور اللطيف
+              {description}
             </p>
           </KayanCard>
         </KayanTilt>
@@ -203,11 +270,17 @@ export function MotionEffectsPreview({
     if (mode === 'lab') {
       const iconName = (lab.name as KayanIconName) ?? 'spark';
       const size = typeof lab.size === 'number' ? lab.size : 28;
+      const strokeWidth = typeof lab.strokeWidth === 'number' ? lab.strokeWidth : 1.8;
       return (
         <div className="preview-icons-lab">
           <div className="preview-icon-hero">
-            <KayanIcon name={iconName} size={size} label={`أيقونة ${iconName}`} />
-            <code>{iconName} · {size}px</code>
+            <KayanIcon
+              name={iconName}
+              size={size}
+              strokeWidth={strokeWidth}
+              label={`أيقونة ${iconName}`}
+            />
+            <code>{iconName} · {size}px · {strokeWidth}px</code>
           </div>
           <div className="preview-icons-grid">
             {ALL_ICONS.map((name) => (
@@ -215,7 +288,7 @@ export function MotionEffectsPreview({
                 key={name}
                 className={`preview-icon-cell${name === iconName ? ' is-active' : ''}`}
               >
-                <KayanIcon name={name} size={20} />
+                <KayanIcon name={name} size={20} strokeWidth={strokeWidth} />
                 <span>{name}</span>
               </div>
             ))}
