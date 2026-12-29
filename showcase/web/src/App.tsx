@@ -13,6 +13,7 @@ import {
   groupEntriesByGallerySection,
   type GallerySectionId,
 } from './registry/webRegistry';
+import { buildGalleryDisplayGroups } from './registry/galleryOrdering';
 import {
   buildAtherosHash,
   buildEmblaHash,
@@ -45,6 +46,11 @@ import { LOCAL_INTAKE_BY_SECTION } from './intake/localIntakeRegistry';
 import { SITE_EXTRACTED_BY_SECTION } from './siteShowcase/siteExtractedRegistry';
 import { MOTION_PRIMITIVES_BY_SECTION } from './motionPrimitives/motionPrimitivesRegistry';
 import { CORE_ADVANCED_ENTRIES } from './coreAdvanced/coreAdvancedRegistry';
+import { MOTION_ADVANCED_ENTRIES } from './motionAdvanced/motionAdvancedRegistry';
+import { DATA_ADVANCED_ENTRIES } from './dataAdvanced/dataAdvancedRegistry';
+import { ROADMAP_ENTRIES } from './roadmapSuite/roadmapRegistry';
+import { Phase12SummaryBar } from './roadmapSuite/Phase12SummaryBar';
+import { KayanBottomTabBar } from './components/KayanBottomTabBar';
 import {
   loadApprovalOverrides,
   setItemApprovalStatus,
@@ -243,6 +249,15 @@ export function App() {
     for (const entry of CORE_ADVANCED_ENTRIES) {
       map.set(entry.record.id, entry.record.status);
     }
+    for (const entry of MOTION_ADVANCED_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
+    for (const entry of DATA_ADVANCED_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
+    for (const entry of ROADMAP_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
     for (const entry of importedEntries) {
       map.set(entry.record.id, entry.record.status);
     }
@@ -252,7 +267,14 @@ export function App() {
   const effectiveEntries = useMemo(
     () =>
       withApprovalOverrides(
-        [...WEB_REGISTRY.entries, ...CORE_ADVANCED_ENTRIES, ...importedEntries],
+        [
+          ...WEB_REGISTRY.entries,
+          ...CORE_ADVANCED_ENTRIES,
+          ...MOTION_ADVANCED_ENTRIES,
+          ...DATA_ADVANCED_ENTRIES,
+          ...ROADMAP_ENTRIES,
+          ...importedEntries,
+        ],
         approvals,
       ),
     [importedEntries, approvals],
@@ -305,9 +327,25 @@ export function App() {
 
   const hasAnyFilter = hasSearchOrAttributeFilter || activeSection !== 'all';
 
+  const newestOrderedIds = useMemo(
+    () => [
+      ...importedEntries.map((e) => e.record.id),
+      ...[...ROADMAP_ENTRIES].reverse().map((e) => e.record.id),
+      ...DATA_ADVANCED_ENTRIES.map((e) => e.record.id),
+      ...MOTION_ADVANCED_ENTRIES.map((e) => e.record.id),
+      ...CORE_ADVANCED_ENTRIES.map((e) => e.record.id),
+    ],
+    [importedEntries],
+  );
+
   const groupedSections = useMemo(
-    () => groupEntriesByGallerySection(filteredEntries, false),
-    [filteredEntries],
+    () =>
+      buildGalleryDisplayGroups({
+        filteredEntries,
+        activeSection,
+        newestOrderedIds,
+      }),
+    [filteredEntries, activeSection, newestOrderedIds],
   );
 
   const sidebarGroups = useMemo(
@@ -806,11 +844,17 @@ export function App() {
                 )}
 
                 {activeSection === 'all' && !hasSearchOrAttributeFilter && (
-                  <RepoImporterCard
-                    importedItems={importedItems}
-                    onImportedChange={setImportedItems}
-                    onRemoveImported={handleRemoveImported}
-                  />
+                  <>
+                    <Phase12SummaryBar
+                      totalLive={effectiveLiveCount}
+                      onSelectSection={selectSection}
+                    />
+                    <RepoImporterCard
+                      importedItems={importedItems}
+                      onImportedChange={setImportedItems}
+                      onRemoveImported={handleRemoveImported}
+                    />
+                  </>
                 )}
 
                 {selectedSectionInfo?.id === 'fonts' ? (
@@ -861,41 +905,47 @@ export function App() {
                     {(() => {
                       let runningCardIndex = 0;
                       return groupedSections.map((group) => {
+                        const secId = group.sectionId;
                         const hasFullWorkbench =
-                          group.section.id === 'icons' ||
-                          group.section.id === 'states-loading' ||
-                          group.section.id === 'components' ||
-                          group.section.id === 'tabs-cards' ||
-                          group.section.id === 'motion' ||
-                          group.section.id === 'shapes-effects' ||
-                          group.section.id === 'agents' ||
-                          group.section.id === 'sections-templates';
+                          secId === 'icons' ||
+                          secId === 'states-loading' ||
+                          secId === 'components' ||
+                          secId === 'tabs-cards' ||
+                          secId === 'motion' ||
+                          secId === 'shapes-effects' ||
+                          secId === 'agents' ||
+                          secId === 'sections-templates';
 
                         return (
                           <section
-                            key={group.section.id}
-                            id={`section-${group.section.id}`}
-                            className="exp-section"
-                            aria-labelledby={`group-heading-${group.section.id}`}
+                            key={group.id}
+                            id={`section-${group.id}`}
+                            className={`exp-section${group.isRecent ? ' exp-section--recent' : ''}`}
+                            aria-labelledby={`group-heading-${group.id}`}
+                            data-testid={group.isRecent ? 'recently-added-section' : undefined}
                           >
                             <header className="exp-section__header">
                               <div className="exp-section__title-wrap">
-                                <h2 id={`group-heading-${group.section.id}`}>
-                                  <span>{group.section.titleAr}</span>
+                                <h2 id={`group-heading-${group.id}`}>
+                                  <span>{group.titleAr}</span>
+                                  {group.isRecent && (
+                                    <span className="exp-section__fresh-badge">جديد</span>
+                                  )}
                                   <span className="exp-section__count emb-tabular" dir="ltr">
                                     {String(group.items.length).padStart(2, '0')}
                                   </span>
                                 </h2>
-                                <p>{group.section.subtitleAr}</p>
+                                <p>{group.subtitleAr}</p>
                               </div>
 
                               {activeSection === 'all' &&
                                 !hasSearchOrAttributeFilter &&
+                                secId &&
                                 hasFullWorkbench && (
                                   <button
                                     type="button"
                                     className="exp-section__lab-link"
-                                    onClick={() => selectSection(group.section.id)}
+                                    onClick={() => selectSection(secId)}
                                   >
                                     <span>فتح المختبر الكامل</span>
                                     <KayanIcon name="arrow-up-right" size={14} />
@@ -903,36 +953,36 @@ export function App() {
                                 )}
                             </header>
 
-                            {activeSection === 'icons' && group.section.id === 'icons' && (
+                            {activeSection === 'icons' && secId === 'icons' && (
                               <IconsWorkbench />
                             )}
 
                             {activeSection === 'states-loading' &&
-                              group.section.id === 'states-loading' && <UiStatesLab />}
+                              secId === 'states-loading' && <UiStatesLab />}
 
                             {activeSection === 'components' &&
-                              group.section.id === 'components' && (
+                              secId === 'components' && (
                                 <Phase4Workbench context="gallery" defaultGroup="components" />
                               )}
 
                             {activeSection === 'tabs-cards' &&
-                              group.section.id === 'tabs-cards' && (
+                              secId === 'tabs-cards' && (
                                 <Phase4Workbench context="gallery" defaultGroup="tabs-cards" />
                               )}
 
-                            {activeSection === 'motion' && group.section.id === 'motion' && (
+                            {activeSection === 'motion' && secId === 'motion' && (
                               <MotionLabWorkbench />
                             )}
 
                             {activeSection === 'shapes-effects' &&
-                              group.section.id === 'shapes-effects' && <ShapesEffectsLab />}
+                              secId === 'shapes-effects' && <ShapesEffectsLab />}
 
-                            {activeSection === 'agents' && group.section.id === 'agents' && (
+                            {activeSection === 'agents' && secId === 'agents' && (
                               <AgentsWorkbench />
                             )}
 
                             {activeSection === 'sections-templates' &&
-                              group.section.id === 'sections-templates' && <TemplatesWorkbench />}
+                              secId === 'sections-templates' && <TemplatesWorkbench />}
 
                             <div className="exp-grid">
                               {group.items.map((entry) => {
@@ -948,8 +998,9 @@ export function App() {
                                   />
                                 );
                               })}
-                              {!hasSearchOrAttributeFilter &&
-                                (LOCAL_INTAKE_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
+                              {secId &&
+                                !hasSearchOrAttributeFilter &&
+                                (LOCAL_INTAKE_BY_SECTION.get(secId) ?? []).map((rawEntry) => {
                                   const currentIndex = runningCardIndex++;
                                   const [entry] = withApprovalOverrides([rawEntry], approvals);
                                   return (
@@ -962,8 +1013,9 @@ export function App() {
                                     />
                                   );
                                 })}
-                              {!hasSearchOrAttributeFilter &&
-                                (SITE_EXTRACTED_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
+                              {secId &&
+                                !hasSearchOrAttributeFilter &&
+                                (SITE_EXTRACTED_BY_SECTION.get(secId) ?? []).map((rawEntry) => {
                                   const currentIndex = runningCardIndex++;
                                   const [entry] = withApprovalOverrides([rawEntry], approvals);
                                   return (
@@ -976,8 +1028,9 @@ export function App() {
                                     />
                                   );
                                 })}
-                              {!hasSearchOrAttributeFilter &&
-                                (MOTION_PRIMITIVES_BY_SECTION.get(group.section.id) ?? []).map((rawEntry) => {
+                              {secId &&
+                                !hasSearchOrAttributeFilter &&
+                                (MOTION_PRIMITIVES_BY_SECTION.get(secId) ?? []).map((rawEntry) => {
                                   const currentIndex = runningCardIndex++;
                                   const [entry] = withApprovalOverrides([rawEntry], approvals);
                                   return (
@@ -1250,6 +1303,14 @@ export function App() {
           </div>
         </div>
       </KayanSheet>
+
+      <KayanBottomTabBar
+        route={route}
+        dark={dark}
+        onToggleTheme={() => setDark((d) => !d)}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        onNavigate={navigate}
+      />
     </div>
   );
 }

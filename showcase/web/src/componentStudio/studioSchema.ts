@@ -396,6 +396,9 @@ export const HOVER_CAPABLE_IDS = new Set([
   'interactive-tilt',
   'mp-spotlight',
   'core2-context-hover-card',
+  'motion3-spotlight-tilt-kinetic',
+  'motion3-shift-fluted-card',
+  'motion3-magnetic-dock-dialog',
 ]);
 
 export const MOTION_CAPABLE_IDS = new Set([
@@ -414,6 +417,11 @@ export const MOTION_CAPABLE_IDS = new Set([
   'mp-spotlight',
   'core2-multi-step-stepper',
   'core2-glass-pill-tabs',
+  'motion3-spotlight-tilt-kinetic',
+  'motion3-animated-border-beam',
+  'motion3-auto-animate-grid',
+  'motion3-shift-fluted-card',
+  'motion3-magnetic-dock-dialog',
 ]);
 
 export const PAUSE_CAPABLE_IDS = new Set([
@@ -421,6 +429,7 @@ export const PAUSE_CAPABLE_IDS = new Set([
   'gradient',
   'mesh',
   'animated-border',
+  'motion3-animated-border-beam',
 ]);
 
 export interface StudioItemSchema {

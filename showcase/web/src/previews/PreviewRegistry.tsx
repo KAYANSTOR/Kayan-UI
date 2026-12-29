@@ -27,6 +27,21 @@ import {
   CoreAdvancedPreview,
   hasCoreAdvancedPreview,
 } from '../coreAdvanced/coreAdvancedRegistry';
+import {
+  MOTION_ADVANCED_BY_ID,
+  MotionAdvancedPreview,
+  hasMotionAdvancedPreview,
+} from '../motionAdvanced/motionAdvancedRegistry';
+import {
+  DATA_ADVANCED_BY_ID,
+  DataAdvancedPreview,
+  hasDataAdvancedPreview,
+} from '../dataAdvanced/dataAdvancedRegistry';
+import {
+  ROADMAP_BY_ID,
+  RoadmapPreview,
+  hasRoadmapPreview,
+} from '../roadmapSuite/roadmapRegistry';
 import { ImportedComponentPreview } from '../repoImporter/ImportedComponentPreview';
 import { loadImportedComponents } from '../repoImporter/repoImporterModel';
 
@@ -40,7 +55,10 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 export function hasRealPreview(id: string): boolean {
   const entry =
     WEB_REGISTRY.byId.get(id) ??
+    ROADMAP_BY_ID.get(id) ??
+    DATA_ADVANCED_BY_ID.get(id) ??
     CORE_ADVANCED_BY_ID.get(id) ??
+    MOTION_ADVANCED_BY_ID.get(id) ??
     LOCAL_INTAKE_BY_ID.get(id) ??
     SITE_EXTRACTED_BY_ID.get(id) ??
     MOTION_PRIMITIVES_BY_ID.get(id);
@@ -101,7 +119,10 @@ export function ComponentPreview({
   const resolved =
     entry ??
     WEB_REGISTRY.byId.get(id) ??
+    ROADMAP_BY_ID.get(id) ??
+    DATA_ADVANCED_BY_ID.get(id) ??
     CORE_ADVANCED_BY_ID.get(id) ??
+    MOTION_ADVANCED_BY_ID.get(id) ??
     LOCAL_INTAKE_BY_ID.get(id) ??
     SITE_EXTRACTED_BY_ID.get(id) ??
     MOTION_PRIMITIVES_BY_ID.get(id);
@@ -159,6 +180,12 @@ export function ComponentPreview({
     content = <MotionPrimitivesPreview id={id} mode={mode} lab={lab} demo={demo} />;
   } else if (hasCoreAdvancedPreview(id)) {
     content = <CoreAdvancedPreview id={id} mode={mode} lab={lab} />;
+  } else if (hasMotionAdvancedPreview(id)) {
+    content = <MotionAdvancedPreview id={id} mode={mode} lab={lab} replayKey={replayKey} demo={demo} />;
+  } else if (hasDataAdvancedPreview(id)) {
+    content = <DataAdvancedPreview id={id} mode={mode} lab={lab} demo={demo} />;
+  } else if (hasRoadmapPreview(id)) {
+    content = <RoadmapPreview id={id} mode={mode} lab={lab} />;
   } else {
     const importedItem = loadImportedComponents().find((item) => item.id === id);
     if (importedItem) {

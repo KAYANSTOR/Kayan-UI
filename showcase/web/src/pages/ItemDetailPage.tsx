@@ -39,6 +39,9 @@ import { LOCAL_INTAKE_BY_ID } from '../intake/localIntakeRegistry';
 import { SITE_EXTRACTED_BY_ID } from '../siteShowcase/siteExtractedRegistry';
 import { MOTION_PRIMITIVES_BY_ID } from '../motionPrimitives/motionPrimitivesRegistry';
 import { CORE_ADVANCED_BY_ID } from '../coreAdvanced/coreAdvancedRegistry';
+import { MOTION_ADVANCED_BY_ID } from '../motionAdvanced/motionAdvancedRegistry';
+import { DATA_ADVANCED_BY_ID } from '../dataAdvanced/dataAdvancedRegistry';
+import { ROADMAP_BY_ID } from '../roadmapSuite/roadmapRegistry';
 import {
   createDefaultStudioConfig,
   getItemStudioSchema,
@@ -123,7 +126,10 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
   const importedMatch = importedItems.find((item) => item.id === itemId);
   const rawEntry: ResolvedWebEntry | undefined =
     registry.byId.get(itemId) ??
+    ROADMAP_BY_ID.get(itemId) ??
+    DATA_ADVANCED_BY_ID.get(itemId) ??
     CORE_ADVANCED_BY_ID.get(itemId) ??
+    MOTION_ADVANCED_BY_ID.get(itemId) ??
     LOCAL_INTAKE_BY_ID.get(itemId) ??
     SITE_EXTRACTED_BY_ID.get(itemId) ??
     MOTION_PRIMITIVES_BY_ID.get(itemId) ??
