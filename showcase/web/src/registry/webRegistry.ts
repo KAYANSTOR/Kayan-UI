@@ -520,7 +520,7 @@ export function buildWebRegistry(
   };
 
   for (const record of WEB_CATALOG_RECORDS) {
-    appendEntry(record);
+    appendEntry(record, extensions.find((ext) => ext.record.id === record.id));
   }
   for (const ext of extensions) {
     appendEntry(ext.record, ext);

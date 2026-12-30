@@ -14,7 +14,7 @@ import { COMPONENT_META, getComponentMeta, getExtraSearchText } from './componen
 
 test('catalog reader exposes only canonical web records from catalog/components.json', () => {
   assert.ok(ALL_CATALOG_RECORDS.length > WEB_CATALOG_RECORDS.length);
-  assert.equal(WEB_CATALOG_RECORDS.length, 60);
+  assert.equal(WEB_CATALOG_RECORDS.length, 61);
   for (const record of WEB_CATALOG_RECORDS) {
     assert.ok(record.platforms.includes('web'), `${record.id} must include web platform`);
     assert.notEqual(
@@ -30,7 +30,7 @@ test('catalog reader exposes only canonical web records from catalog/components.
   }
 });
 
-test('all 60 current web catalog records have documented metadata and real code generators', () => {
+test('all 61 current web catalog records have documented metadata and real code generators', () => {
   const missing = WEB_CATALOG_RECORDS.filter((r) => !COMPONENT_META[r.id]).map((r) => r.id);
   assert.deepEqual(missing, []);
 });
@@ -42,7 +42,7 @@ test('dynamic category and status extraction matches catalog data', () => {
   assert.ok(categories.some((c) => c.id === 'metamorph' && c.labelAr === 'تحوّل الأشكال'));
   assert.equal(statuses.length, 1);
   assert.equal(statuses[0].id, 'review');
-  assert.equal(statuses[0].count, 60);
+  assert.equal(statuses[0].count, 61);
 });
 
 test('search and multi-filter combinations work accurately', () => {

@@ -74,6 +74,15 @@
       "license": "MIT for UI Moments project code; third-party licenses preserved in the bundled credits and notices",
       "status": "embedded-reference-gallery",
       "notes": "325 original interactive examples (144 featured + 181 additional) are served from showcase/web/public/ui-moments as the upstream static release so their designs and interactions remain unchanged. This reference gallery is distinct from canonical Kayan components and has no Flutter port."
+    },
+    {
+      "id": "hiaaryan/sileo",
+      "type": "external-source-import",
+      "repository": "https://github.com/hiaaryan/sileo",
+      "source_tree": "b70fd826537dcdf0329e55f1e9ab208a66b61c79",
+      "license": "Not reviewed",
+      "status": "imported-review",
+      "notes": "Original Sileo package source preserved except two React 18 mutable-ref type annotations; Kayan showcase adapter is separate."
     }
   ]
 }

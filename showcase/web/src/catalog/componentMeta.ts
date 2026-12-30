@@ -1,3 +1,4 @@
+import { SILEO_META } from '../sileo/sileoMeta';
 import type { CatalogRecord } from './catalogUtils';
 
 export interface PropDoc {
@@ -1255,6 +1256,7 @@ export const COMPONENT_META: Record<string, ComponentMetaEntry> = {
   ...MOTION_EFFECTS_META,
   ...RVIOS_META,
   ...FLUID_META,
+  'sileo-morphing-notifications': SILEO_META,
 };
 
 export function getComponentMeta(item: CatalogRecord): ComponentMetaEntry {

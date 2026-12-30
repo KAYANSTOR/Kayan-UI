@@ -340,6 +340,7 @@ export function App() {
   const newestOrderedIds = useMemo(
     () => [
       ...importedEntries.map((e) => e.record.id),
+      'sileo-morphing-notifications',
       ...WAVE3_ENTRIES.map((e) => e.record.id),
       ...WAVE2_ENTRIES.map((e) => e.record.id),
       ...[...ROADMAP_ENTRIES].reverse().map((e) => e.record.id),

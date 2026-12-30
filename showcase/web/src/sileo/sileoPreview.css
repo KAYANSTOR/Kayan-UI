@@ -1,0 +1,13 @@
+.kayan-sileo-preview { width: 100%; min-width: 0; display: grid; gap: 10px; }
+.kayan-sileo-card-stage { min-height: 130px; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+.kayan-sileo-preview .kayan-sileo-card-toast[data-sileo-viewport] { position: relative; inset: auto; transform: none; width: 374px; max-width: none; z-index: 1; padding: 12px; direction: ltr; }
+.kayan-sileo-lab-stage { position: relative; overflow: hidden; width: 100%; }
+.kayan-sileo-lab-inner { position: relative; height: 232px; min-width: 374px; width: 100%; direction: ltr; }
+.kayan-sileo-lab-inner [data-sileo-viewport] { position: absolute; max-width: 100%; z-index: 1; }
+.kayan-sileo-preview [data-sileo-description] { direction: rtl; text-align: start; }
+.kayan-sileo-actions { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+.kayan-sileo-settings { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 10px; font-size: 12px; }
+.kayan-sileo-settings label { display: flex; flex-direction: column; gap: 5px; }
+.kayan-sileo-settings label:last-child { flex-direction: row; align-items: center; }
+.kayan-sileo-settings select, .kayan-sileo-settings input { accent-color: currentColor; color: inherit; }
+.kayan-sileo-settings select { background: transparent; border: 1px solid currentColor; border-radius: 8px; padding: 6px; }

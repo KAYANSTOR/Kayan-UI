@@ -1,3 +1,5 @@
+import { createElement, lazy, Suspense } from 'react';
+import { WEB_CATALOG_RECORDS } from '../catalog/catalogUtils';
 import type React from 'react';
 import type { CatalogRecord } from '../catalog/catalogUtils';
 import type { ComponentMetaEntry, LabValues } from '../catalog/componentMeta';
@@ -47,4 +49,15 @@ export interface WebShowcaseExtension {
  * Single point of registration for incremental web showcase entries.
  * Leave empty in production unless a verified web entry is being registered.
  */
-export const REGISTERED_WEB_EXTENSIONS: WebShowcaseExtension[] = [];
+const SileoPreview = lazy(() => import('../sileo/SileoPreview'));
+const sileoRecord = WEB_CATALOG_RECORDS.find((record) => record.id === 'sileo-morphing-notifications');
+export const REGISTERED_WEB_EXTENSIONS: WebShowcaseExtension[] = sileoRecord ? [{
+  record: sileoRecord,
+  section: 'states-loading',
+  synonymsAr: ['Sileo', 'morphing notifications', 'toast', 'إشعارات', 'تنبيهات', 'تحوّل', 'إشعارات سائلة'],
+  dependencies: ['react', 'motion'],
+  preview: {
+    componentKey: 'SileoMorphingNotifications',
+    render: (props) => createElement(Suspense, { fallback: null }, createElement(SileoPreview, props)),
+  },
+}] : [];

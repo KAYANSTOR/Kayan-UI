@@ -2999,6 +2999,60 @@
         "license": "MIT (Fluid UI)",
         "attribution_required": true
       }
+    },
+    {
+      "id": "sileo-morphing-notifications",
+      "name": "Sileo Morphing Notifications",
+      "kind": "component",
+      "category": "feedback",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "success",
+        "loading",
+        "error",
+        "warning",
+        "info",
+        "action",
+        "collapsed",
+        "expanded",
+        "exiting"
+      ],
+      "variants": [
+        "description",
+        "custom-icon",
+        "custom-content",
+        "promise-success",
+        "promise-error",
+        "promise-action",
+        "light",
+        "dark",
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/sileo"
+      },
+      "showcase": "showcase/web/src/sileo/SileoPreview.tsx",
+      "provenance": {
+        "type": "external-reference",
+        "source_id": "hiaaryan/sileo",
+        "license": "Not reviewed",
+        "attribution_required": true
+      }
     }
   ]
 }
