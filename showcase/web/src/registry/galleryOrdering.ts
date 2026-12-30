@@ -76,7 +76,7 @@ export function buildGalleryDisplayGroups({
       id: 'recently-added',
       titleAr: 'المكوّنات المضافة حديثًا',
       subtitleAr:
-        'أحدث مكوّنات Kayan UI المضافة عبر جميع المراحل المكتملة (المراحل 2–11: الأساسية، الحركات، البيانات، 3D والشادر، التنقل، النماذج، التسويق، التجارة، الذكاء الاصطناعي، والتدفق).',
+        'أحدث مكوّنات Kayan UI المضافة: الموجة 3 · دفعة 1 (Tremor، Magic UI، Resizable Panels، Vaul، Sonner، Cult UI)، تليها الموجة 2 المكتملة (14 مكوّنًا عبر 3 دفعات) ومراحل الخطة 2–11.',
       isRecent: true,
       items: recentItems,
     };

@@ -49,6 +49,8 @@ import { CORE_ADVANCED_ENTRIES } from './coreAdvanced/coreAdvancedRegistry';
 import { MOTION_ADVANCED_ENTRIES } from './motionAdvanced/motionAdvancedRegistry';
 import { DATA_ADVANCED_ENTRIES } from './dataAdvanced/dataAdvancedRegistry';
 import { ROADMAP_ENTRIES } from './roadmapSuite/roadmapRegistry';
+import { WAVE2_ENTRIES } from './wave2Suite/wave2Registry';
+import { WAVE3_ENTRIES } from './wave3Suite/wave3Registry';
 import { Phase12SummaryBar } from './roadmapSuite/Phase12SummaryBar';
 import { KayanBottomTabBar } from './components/KayanBottomTabBar';
 import {
@@ -258,6 +260,12 @@ export function App() {
     for (const entry of ROADMAP_ENTRIES) {
       map.set(entry.record.id, entry.record.status);
     }
+    for (const entry of WAVE2_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
+    for (const entry of WAVE3_ENTRIES) {
+      map.set(entry.record.id, entry.record.status);
+    }
     for (const entry of importedEntries) {
       map.set(entry.record.id, entry.record.status);
     }
@@ -273,6 +281,8 @@ export function App() {
           ...MOTION_ADVANCED_ENTRIES,
           ...DATA_ADVANCED_ENTRIES,
           ...ROADMAP_ENTRIES,
+          ...WAVE2_ENTRIES,
+          ...WAVE3_ENTRIES,
           ...importedEntries,
         ],
         approvals,
@@ -330,6 +340,8 @@ export function App() {
   const newestOrderedIds = useMemo(
     () => [
       ...importedEntries.map((e) => e.record.id),
+      ...WAVE3_ENTRIES.map((e) => e.record.id),
+      ...WAVE2_ENTRIES.map((e) => e.record.id),
       ...[...ROADMAP_ENTRIES].reverse().map((e) => e.record.id),
       ...DATA_ADVANCED_ENTRIES.map((e) => e.record.id),
       ...MOTION_ADVANCED_ENTRIES.map((e) => e.record.id),

@@ -42,6 +42,8 @@ import { CORE_ADVANCED_BY_ID } from '../coreAdvanced/coreAdvancedRegistry';
 import { MOTION_ADVANCED_BY_ID } from '../motionAdvanced/motionAdvancedRegistry';
 import { DATA_ADVANCED_BY_ID } from '../dataAdvanced/dataAdvancedRegistry';
 import { ROADMAP_BY_ID } from '../roadmapSuite/roadmapRegistry';
+import { WAVE2_BY_ID } from '../wave2Suite/wave2Registry';
+import { WAVE3_BY_ID } from '../wave3Suite/wave3Registry';
 import {
   createDefaultStudioConfig,
   getItemStudioSchema,
@@ -126,6 +128,8 @@ export function ItemDetailPage({ itemId, registry = WEB_REGISTRY }: ItemDetailPa
   const importedMatch = importedItems.find((item) => item.id === itemId);
   const rawEntry: ResolvedWebEntry | undefined =
     registry.byId.get(itemId) ??
+    WAVE3_BY_ID.get(itemId) ??
+    WAVE2_BY_ID.get(itemId) ??
     ROADMAP_BY_ID.get(itemId) ??
     DATA_ADVANCED_BY_ID.get(itemId) ??
     CORE_ADVANCED_BY_ID.get(itemId) ??

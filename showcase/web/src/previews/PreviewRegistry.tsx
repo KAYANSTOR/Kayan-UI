@@ -42,6 +42,16 @@ import {
   RoadmapPreview,
   hasRoadmapPreview,
 } from '../roadmapSuite/roadmapRegistry';
+import {
+  WAVE2_BY_ID,
+  Wave2Preview,
+  hasWave2Preview,
+} from '../wave2Suite/wave2Registry';
+import {
+  WAVE3_BY_ID,
+  Wave3Preview,
+  hasWave3Preview,
+} from '../wave3Suite/wave3Registry';
 import { ImportedComponentPreview } from '../repoImporter/ImportedComponentPreview';
 import { loadImportedComponents } from '../repoImporter/repoImporterModel';
 
@@ -55,6 +65,8 @@ export const BOUND_PREVIEW_IDS = new Set<string>([
 export function hasRealPreview(id: string): boolean {
   const entry =
     WEB_REGISTRY.byId.get(id) ??
+    WAVE3_BY_ID.get(id) ??
+    WAVE2_BY_ID.get(id) ??
     ROADMAP_BY_ID.get(id) ??
     DATA_ADVANCED_BY_ID.get(id) ??
     CORE_ADVANCED_BY_ID.get(id) ??
@@ -119,6 +131,8 @@ export function ComponentPreview({
   const resolved =
     entry ??
     WEB_REGISTRY.byId.get(id) ??
+    WAVE3_BY_ID.get(id) ??
+    WAVE2_BY_ID.get(id) ??
     ROADMAP_BY_ID.get(id) ??
     DATA_ADVANCED_BY_ID.get(id) ??
     CORE_ADVANCED_BY_ID.get(id) ??
@@ -186,6 +200,10 @@ export function ComponentPreview({
     content = <DataAdvancedPreview id={id} mode={mode} lab={lab} demo={demo} />;
   } else if (hasRoadmapPreview(id)) {
     content = <RoadmapPreview id={id} mode={mode} lab={lab} />;
+  } else if (hasWave3Preview(id)) {
+    content = <Wave3Preview id={id} mode={mode} lab={lab} />;
+  } else if (hasWave2Preview(id)) {
+    content = <Wave2Preview id={id} mode={mode} lab={lab} />;
   } else {
     const importedItem = loadImportedComponents().find((item) => item.id === id);
     if (importedItem) {
