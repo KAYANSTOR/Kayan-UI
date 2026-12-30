@@ -6,6 +6,11 @@ import {previewProps} from '../gallery/loaders/catalog.mjs';
 import {escapeHtml as esc} from '../gallery/loaders/snippets.mjs';
 import {createLoaderPreview,setPreviewPlaying} from '../gallery/loaders/preview.mjs';
 
+const kayanGallerySkin=document.createElement('link');
+kayanGallerySkin.rel='stylesheet';
+kayanGallerySkin.href=new URL('./kayan-gallery.css',import.meta.url).href;
+document.head.append(kayanGallerySkin);
+
 // The published HTML starts with the gallery. Closed dialogs travel with its module.
 if(typeof __UI_MOMENTS_DIALOGS__!=='undefined'){
   document.body.insertAdjacentHTML('beforeend',__UI_MOMENTS_DIALOGS__);

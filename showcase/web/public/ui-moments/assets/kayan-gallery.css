@@ -1,0 +1,36 @@
+/* Kayan UI: React Bits-inspired component gallery layout. */
+.gallery-page #ui-grid.ui-grid {
+  --columns: 3;
+  --card-gap: 12px;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.gallery-page #ui-grid .ui-item:is([data-preview-size], [data-fill-row]),
+.gallery-page #ui-grid .ui-item[data-preview-size][data-fill-row] {
+  grid-column: auto;
+}
+.gallery-page #ui-grid .ui-item {
+  padding: 6px;
+  border-radius: 22px;
+}
+.gallery-page #ui-grid .ui-stage,
+.gallery-page #ui-grid .ui-item[data-preview-size] .ui-stage,
+.gallery-page #ui-grid .ui-item[data-preview-size="large"] .ui-stage,
+.gallery-page #ui-grid .ui-item[data-fill-row] .ui-stage {
+  height: 190px;
+  min-height: 190px;
+  flex: 0 0 190px;
+  aspect-ratio: auto;
+  border-radius: 16px;
+  border-bottom: 0;
+}
+.gallery-page #ui-grid .ui-caption {
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 0 0 16px 16px;
+}
+@media (max-width: 760px) {
+  .gallery-page #ui-grid.ui-grid { --columns: 2; }
+}
+@media (max-width: 530px) {
+  .gallery-page #ui-grid.ui-grid { --columns: 1; }
+}
