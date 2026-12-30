@@ -8,6 +8,8 @@ import {ActiveRouteProvider} from './components/context/ActiveRouteContext/Activ
 import {componentMap} from './constants/Components';
 import items from './kayan-catalog.json';
 import './styles.css';
+import './css/sidebar.css';
+import './css/category.css';
 import './css/docs.css';
 import './kayan-gallery.css';
 const cats={'all':'الكل','animations':'الحركات','backgrounds':'الخلفيات','components':'المكونات','micro':'التفاعلات الدقيقة','text-animations':'حركات النصوص'};
@@ -28,6 +30,6 @@ function Detail(){
  if(!entry||!componentMap[subcategory])return <><p>المكون غير موجود.</p><Link to="/">العودة إلى المعرض</Link></>;
  if(!cache.has(subcategory))cache.set(subcategory,lazy(componentMap[subcategory]));
  const Demo=cache.get(subcategory);
- return <><header className="kayan-head"><Link to="/">العودة إلى المكونات</Link><h1 dir="ltr">{entry.name}</h1><p>{cats[entry.category]}</p></header><main className="kayan-preview category-page" dir="ltr"><PreviewError key={subcategory}><Suspense fallback={<p role="status">جارٍ تحميل المعاينة…</p>}><Demo key={subcategory}/></Suspense></PreviewError></main></>
+ return <><header className="kayan-head"><Link to="/">العودة إلى المكونات</Link><h1 dir="ltr">{entry.name}</h1><p>{cats[entry.category]}</p></header><main className={`kayan-preview category-page category-${entry.category}`} dir="ltr"><PreviewError key={subcategory}><Suspense fallback={<p role="status">جارٍ تحميل المعاينة…</p>}><Demo key={subcategory}/></Suspense></PreviewError></main></>
 }
 createRoot(document.getElementById('root')).render(<Provider><HashRouter><ActiveRouteProvider><Providers><ChakraScope><div className="kayan-lab"><Routes><Route path="/" element={<Gallery/>}/><Route path="/:category/:subcategory" element={<Detail/>}/><Route path="*" element={<Gallery/>}/></Routes></div></ChakraScope></Providers></ActiveRouteProvider></HashRouter></Provider>);
