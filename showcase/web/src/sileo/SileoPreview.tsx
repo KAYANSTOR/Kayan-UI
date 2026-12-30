@@ -1,21 +1,27 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { KayanButton } from '@kayan-ui/web';
-import { Toaster, sileo, type SileoOptions, type SileoPosition, type SileoState } from '@kayan-ui/web/sileo';
+import { Toaster, sileo, type SileoPosition, type SileoState } from '@kayan-ui/web/sileo';
 import { Sileo } from '../../../../packages/web/src/sileo/sileo';
 import { SILEO_POSITIONS } from '../../../../packages/web/src/sileo/types';
-import { Rocket } from 'lucide-react';
+import { ArrowUp, FileUp, Plane, Rocket } from 'lucide-react';
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from 'motion/react';
 import './sileoPreview.css';
 
-const examples: Record<SileoState, { title: string; description: string; label: string }> = {
+type PlaygroundAction = 'success' | 'error' | 'warning' | 'info' | 'action' | 'icon' | 'promise';
+
+const states: Record<SileoState, { title: string; description: string; label: string }> = {
   success: { title: 'تم الحفظ بنجاح', description: 'تم حفظ التغييرات ومزامنة البيانات.', label: 'نجاح' },
-  error: { title: 'تعذّر إكمال العملية', description: 'حاول مرة أخرى بعد التحقق من الاتصال.', label: 'خطأ' },
-  warning: { title: 'مساحة التخزين أوشكت على الامتلاء', description: 'استخدمت 95٪ من المساحة المتاحة.', label: 'تحذير' },
-  info: { title: 'تحديث جديد متاح', description: 'أصبح الإصدار الجديد جاهزًا للتثبيت.', label: 'معلومات' },
-  action: { title: 'تم رفع الملف', description: 'يمكنك مشاركة الملف الآن.', label: 'إجراء' },
+  error: { title: 'تعذّر إكمال العملية', description: 'نواجه مشكلة في حفظ التغييرات. حاول مرة أخرى بعد قليل.', label: 'خطأ' },
+  warning: { title: 'مساحة التخزين أوشكت على الامتلاء', description: 'استخدمت 95٪ من المساحة المتاحة. حدّث خطتك للمتابعة.', label: 'تحذير' },
+  info: { title: 'تحديث جديد متاح', description: 'الإصدار 2.0 جاهز. حدّث التطبيق للاستفادة من أحدث الميزات.', label: 'معلومات' },
+  action: { title: 'تم رفع الملف', description: 'تم رفع ملفك. هل تريد مشاركته مع فريقك؟', label: 'إجراء' },
   loading: { title: 'جارٍ تنفيذ العملية', description: '', label: 'تحميل' },
 };
-const states = Object.keys(examples) as SileoState[];
-const positionLabels = ['أعلى اليسار', 'أعلى الوسط', 'أعلى اليمين', 'أسفل اليسار', 'أسفل الوسط', 'أسفل اليمين'];
+
+const positionLabels: Record<SileoPosition, string> = {
+  'top-left': 'أعلى اليسار', 'top-center': 'أعلى الوسط', 'top-right': 'أعلى اليمين',
+  'bottom-left': 'أسفل اليسار', 'bottom-center': 'أسفل الوسط', 'bottom-right': 'أسفل اليمين',
+};
 
 function useGalleryTheme() {
   const read = () => document.documentElement.getAttribute('data-kayan-mode') === 'dark' ? 'dark' as const : 'light' as const;
@@ -53,15 +59,105 @@ function CardPreview({ replayKey }: { replayKey: number }) {
     <div className="kayan-sileo-preview" ref={ref}>
       <div className="kayan-sileo-card-stage">
         <div className="kayan-sileo-card-toast" style={{ zoom: scale }} data-sileo-viewport="" data-position="top-center" data-theme={theme}>
-          <Sileo key={replayKey} id={`kayan-card-${id}`} state={state} title={examples[state].title}
-            description={examples[state].description} position="center" fill={theme === 'dark' ? '#f2f2f2' : '#1a1a1a'}
+          <Sileo key={replayKey} id={`kayan-card-${id}`} state={state} title={states[state].title}
+            description={states[state].description} position="center" fill={theme === 'dark' ? '#f2f2f2' : '#1a1a1a'}
             autoExpandDelayMs={150} refreshKey={String(revision)}
             button={state === 'action' ? { title: 'مشاركة', onClick: () => { setState('success'); setRevision(n => n + 1); } } : undefined} />
         </div>
       </div>
       <div className="kayan-sileo-actions">
-        {states.map(value => <KayanButton key={value} size="sm" variant={value === state ? 'primary' : 'outline'}
-          onClick={() => { setState(value); setRevision(n => n + 1); }}>{examples[value].label}</KayanButton>)}
+        {(Object.keys(states) as SileoState[]).map(value => <KayanButton key={value} size="sm" variant={value === state ? 'primary' : 'outline'}
+          onClick={() => { setState(value); setRevision(n => n + 1); }}>{states[value].label}</KayanButton>)}
+      </div>
+    </div>
+  );
+}
+
+const FLIGHT_WAVE = { w: 300, h: 76 } as const;
+const FLIGHT_FLOOR = 75;
+const FLIGHT_SWING = 48;
+const flightRiseAt = (p: number) => (1 - Math.cos(2 * Math.PI * p)) / 2;
+const flightYAt = (p: number) => FLIGHT_FLOOR - FLIGHT_SWING * flightRiseAt(p);
+const flightXAt = (s: number) => Math.min(Math.max(s, 0), 1) * FLIGHT_WAVE.w;
+const FLIGHT_SAMPLES = 160;
+const flightCurve = (() => {
+  const steps: { x: number; y: number; at: number }[] = [];
+  let run = 0;
+  let last = { x: flightXAt(0), y: flightYAt(0) };
+  steps.push({ ...last, at: 0 });
+  for (let i = 1; i <= FLIGHT_SAMPLES; i++) {
+    const p = i / FLIGHT_SAMPLES;
+    const next = { x: flightXAt(p), y: flightYAt(p) };
+    run += Math.hypot(next.x - last.x, next.y - last.y);
+    steps.push({ ...next, at: run });
+    last = next;
+  }
+  return { steps, span: run };
+})();
+const flightWavePath = flightCurve.steps.map((step, i) => `${i === 0 ? 'M' : 'L'} ${step.x.toFixed(2)} ${step.y.toFixed(2)}`).join(' ');
+const flightAreaPath = `${flightWavePath} L ${FLIGHT_WAVE.w} ${FLIGHT_FLOOR} L 0 ${FLIGHT_FLOOR} Z`;
+function flightSeatAt(value: number) {
+  const p = Math.min(Math.max(value, 0), 1);
+  const i = p * FLIGHT_SAMPLES;
+  const lo = Math.min(Math.floor(i), FLIGHT_SAMPLES - 1);
+  const k = i - lo;
+  const a = flightCurve.steps[lo];
+  const b = flightCurve.steps[lo + 1];
+  return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, at: a.at + (b.at - a.at) * k };
+}
+
+function FlightChart() {
+  const reduce = useReducedMotion();
+  const marker = useRef<SVGGElement>(null);
+  const drop = useRef<SVGLineElement>(null);
+  const along = useMotionValue(0);
+  const edge = useTransform(along, flightXAt);
+  const trail = useTransform(along, value => 1 - flightSeatAt(value).at / flightCurve.span);
+  useMotionValueEvent(along, 'change', value => {
+    const seat = flightSeatAt(value);
+    marker.current?.setAttribute('transform', `translate(${seat.x.toFixed(2)} ${seat.y.toFixed(2)})`);
+    drop.current?.setAttribute('y2', (FLIGHT_FLOOR - seat.y).toFixed(2));
+  });
+  useEffect(() => {
+    if (reduce) { along.set(.35); return; }
+    const animation = animate(along, .35, { duration: 1.1, ease: 'easeOut' });
+    return () => animation.stop();
+  }, [reduce, along]);
+  const parked = `translate(${flightCurve.steps[0].x.toFixed(2)} ${flightCurve.steps[0].y.toFixed(2)})`;
+  return (
+    <svg aria-hidden="true" viewBox={`0 0 ${FLIGHT_WAVE.w} ${FLIGHT_WAVE.h}`} fill="none" className="kayan-sileo-route__map">
+      <defs>
+        <clipPath id="kayan-sileo-flight-clip"><motion.rect x={0} y={0} height={FLIGHT_WAVE.h} style={{ width: edge }} /></clipPath>
+        <linearGradient id="kayan-sileo-flight-ink" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#22c55e" stopOpacity={.3} /><stop offset="100%" stopColor="#22c55e" stopOpacity={.03} />
+        </linearGradient>
+      </defs>
+      <path d={flightAreaPath} clipPath="url(#kayan-sileo-flight-clip)" fill="url(#kayan-sileo-flight-ink)" />
+      <path d={flightWavePath} strokeWidth={2} strokeLinecap="round" strokeDasharray="3.5 6.5" stroke="#22c55e" strokeOpacity={.5} />
+      <motion.path d={flightWavePath} pathLength={1} strokeWidth={2} strokeLinecap="round" strokeDasharray="1 1" style={{ strokeDashoffset: trail }} stroke="#22c55e" />
+      <g ref={marker} transform={parked}>
+        <line ref={drop} x1={0} x2={0} y1={0} y2={0} strokeWidth={1} stroke="#22c55e" strokeOpacity={.35} />
+        <circle r={5.4} className="kayan-sileo-route__marker-halo" /><circle r={3.2} fill="#22c55e" />
+      </g>
+    </svg>
+  );
+}
+
+function FlightToast() {
+  return (
+    <div className="kayan-sileo-flight">
+      <div className="kayan-sileo-flight__top">
+        <span className="kayan-sileo-airline"><Plane size={17} strokeWidth={2.2} /> UNITED</span>
+        <span className="kayan-sileo-flight__number">UA13A</span>
+      </div>
+      <div className="kayan-sileo-route">
+        <strong>DEL</strong>
+        <FlightChart />
+        <strong>SFO</strong>
+      </div>
+      <div className="kayan-sileo-flight__bottom">
+        <div><b>في الموعد</b><span><i>PNR</i> EC2QW4</span></div>
+        <span className="kayan-sileo-seat"><Plane size={15} /> 32K</span>
       </div>
     </div>
   );
@@ -70,65 +166,71 @@ function CardPreview({ replayKey }: { replayKey: number }) {
 function LabPreview({ replayKey }: { replayKey: number }) {
   const theme = useGalleryTheme();
   const { ref, scale } = useScale();
-  const [position, setPosition] = useState<SileoPosition>('top-center');
-  const [duration, setDuration] = useState(6000);
-  const [roundness, setRoundness] = useState(16);
-  const [autopilot, setAutopilot] = useState(true);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [position, setPosition] = useState<SileoPosition>('top-right');
 
-  const stopPromise = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  };
-  useEffect(() => () => { sileo.clear(); stopPromise(); }, []);
-  const base = (): SileoOptions => ({ position, duration: duration === 0 ? null : duration, roundness, autopilot });
-  const fire = (state: SileoState) => {
-    stopPromise();
-    const opts = { ...base(), type: state, title: examples[state].title, description: examples[state].description };
-    if (state === 'action') {
-      sileo.action({ ...opts, button: { title: 'مشاركة الآن', onClick: () => sileo.success({ ...base(), title: 'تمت المشاركة' }) } });
-    } else sileo.show(opts);
-  };
-  const promise = (result: 'success' | 'error' | 'action') => {
-    stopPromise();
-    const opts = base();
-    const work = new Promise<void>((resolve, reject) => {
-      timer.current = setTimeout(() => {
-        timer.current = null;
-        if (result === 'error') reject(new Error('demo'));
-        else resolve();
-      }, 2500);
-    });
-    sileo.promise(work, {
+  useEffect(() => {
+    sileo.clear();
+    return () => sileo.clear();
+  }, [replayKey]);
+
+  const fire = (type: PlaygroundAction) => {
+    if (type === 'success') {
+      sileo.success({ title: 'تم الحفظ بنجاح', description: 'تم حفظ التغييرات بنجاح في قاعدة البيانات. حدّث الصفحة لرؤية التغييرات.', position });
+      return;
+    }
+    if (type === 'error') {
+      sileo.error({ title: 'حدث خطأ ما', description: 'نواجه مشكلة في حفظ التغييرات على الخادم. حاول مرة أخرى بعد قليل.', position });
+      return;
+    }
+    if (type === 'warning') {
+      sileo.warning({ title: 'مساحة التخزين أوشكت على الامتلاء', description: 'استخدمت 95٪ من المساحة المتاحة. حدّث خطتك للمتابعة.', position });
+      return;
+    }
+    if (type === 'info') {
+      sileo.action({ icon: <ArrowUp size={14} />, title: 'تحديث جديد متاح', description: 'الإصدار 2.0 جاهز. حدّث التطبيق للاستفادة من أحدث الميزات.', position });
+      return;
+    }
+    if (type === 'action') {
+      sileo.action({
+        title: 'تم رفع الملف', icon: <FileUp size={14} />, description: 'تم رفع ملفك. هل تريد مشاركته مع فريقك؟', position,
+        button: { title: 'شارك الآن', onClick: () => sileo.success({ title: 'تم نسخ الرابط', position }) },
+      });
+      return;
+    }
+    if (type === 'icon') {
+      sileo.success({ title: 'بدأ النشر', icon: <Rocket size={14} />, description: 'يجري نشر تطبيقك على بيئة الإنتاج.', position });
+      return;
+    }
+    sileo.promise(new Promise<void>(resolve => window.setTimeout(resolve, 2500)), {
+      loading: { title: 'جارٍ حجز الرحلة' },
+      success: {
+        title: 'تم تأكيد الحجز', description: <FlightToast />,
+        button: { title: 'عرض التفاصيل', onClick: () => sileo.success({ title: 'تم عرض التفاصيل', position }) },
+      },
+      error: { title: 'تعذّر إتمام الحجز' },
       position,
-      loading: { ...opts, title: 'جارٍ المعالجة' },
-      success: { ...opts, title: 'اكتملت العملية', description: examples.success.description },
-      error: { ...opts, title: 'فشلت العملية', description: examples.error.description },
-      ...(result === 'action' ? { action: { ...opts, title: 'الملف جاهز', button: { title: 'فتح', onClick: () => sileo.info({ ...opts, title: 'تم الفتح' }) } } } : {}),
-    }).catch(() => {});
+    });
   };
-  useEffect(() => { fire('success'); }, [replayKey]);
+
+  const actions: { type: PlaygroundAction; label: string }[] = [
+    { type: 'success', label: 'نجاح' }, { type: 'error', label: 'خطأ' }, { type: 'warning', label: 'تحذير' },
+    { type: 'info', label: 'معلومات' }, { type: 'action', label: 'إجراء' }, { type: 'icon', label: 'أيقونة' }, { type: 'promise', label: 'وعد' },
+  ];
+
   return (
     <div className="kayan-sileo-preview" ref={ref}>
-      <div className="kayan-sileo-lab-stage" style={{ height: 232 * scale }}>
+      <div className="kayan-sileo-lab-stage" style={{ height: 268 * scale }}>
         <div className="kayan-sileo-lab-inner" style={{ zoom: scale }}>
-          <Toaster position={position} theme={theme} offset={0} />
+          <Toaster position={position} theme={theme} offset={12} />
         </div>
+        <div className="kayan-sileo-lab-hint">اختر الموضع ثم اضغط نوع الإشعار لعرضه مباشرة</div>
       </div>
-      <div className="kayan-sileo-actions">
-        {states.map(state => <KayanButton key={state} size="sm" variant="outline" onClick={() => fire(state)}>{examples[state].label}</KayanButton>)}
-        <KayanButton size="sm" variant="outline" onClick={() => promise('success')}>وعد ناجح</KayanButton>
-        <KayanButton size="sm" variant="outline" onClick={() => promise('error')}>وعد فاشل</KayanButton>
-        <KayanButton size="sm" variant="outline" onClick={() => promise('action')}>وعد بإجراء</KayanButton>
-        <KayanButton size="sm" variant="outline" onClick={() => { stopPromise(); sileo.success({ ...base(), title: 'بدأ النشر', icon: <Rocket size={14} />, description: <div><strong>محتوى مخصص</strong><p>يتم تجهيز الإصدار للإطلاق.</p></div> }); }}>أيقونة ومحتوى مخصص</KayanButton>
-        <KayanButton size="sm" variant="ghost" onClick={() => { stopPromise(); sileo.dismiss('sileo-default'); }}>إخفاء</KayanButton>
-        <KayanButton size="sm" variant="ghost" onClick={() => { stopPromise(); sileo.clear(); }}>مسح</KayanButton>
+      <div className="kayan-sileo-position-picker" aria-label="موضع الإشعارات">
+        {SILEO_POSITIONS.map(pos => <KayanButton key={pos} size="sm" variant={position === pos ? 'primary' : 'outline'} aria-pressed={position === pos} onClick={() => setPosition(pos)}>{positionLabels[pos]}</KayanButton>)}
       </div>
-      <div className="kayan-sileo-settings">
-        <label>الموضع <select value={position} onChange={e => setPosition(e.target.value as SileoPosition)}>{SILEO_POSITIONS.map((pos, i) => <option key={pos} value={pos}>{positionLabels[i]}</option>)}</select></label>
-        <label>المدة: {duration || 'دائمة'} <input type="range" min={0} max={12000} step={1000} value={duration} onChange={e => setDuration(Number(e.target.value))} /></label>
-        <label>الاستدارة: {roundness} <input type="range" min={0} max={24} value={roundness} onChange={e => setRoundness(Number(e.target.value))} /></label>
-        <label><input type="checkbox" checked={autopilot} onChange={e => setAutopilot(e.target.checked)} /> توسّع تلقائي</label>
+      <div className="kayan-sileo-divider" />
+      <div className="kayan-sileo-actions" aria-label="تجارب الإشعارات">
+        {actions.map(action => <KayanButton key={action.type} size="sm" variant="outline" onClick={() => fire(action.type)}>{action.label}</KayanButton>)}
       </div>
     </div>
   );

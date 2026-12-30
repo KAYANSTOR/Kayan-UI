@@ -1,13 +1,25 @@
 .kayan-sileo-preview { width: 100%; min-width: 0; display: grid; gap: 10px; }
 .kayan-sileo-card-stage { min-height: 130px; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
 .kayan-sileo-preview .kayan-sileo-card-toast[data-sileo-viewport] { position: relative; inset: auto; transform: none; width: 374px; max-width: none; z-index: 1; padding: 12px; direction: ltr; }
-.kayan-sileo-lab-stage { position: relative; overflow: hidden; width: 100%; }
-.kayan-sileo-lab-inner { position: relative; height: 232px; min-width: 374px; width: 100%; direction: ltr; }
-.kayan-sileo-lab-inner [data-sileo-viewport] { position: absolute; max-width: 100%; z-index: 1; }
+.kayan-sileo-lab-stage { position: relative; overflow: hidden; width: 100%; border: 1px solid color-mix(in srgb, currentColor 10%, transparent); border-radius: 16px; background: color-mix(in srgb, currentColor 2.5%, transparent); }
+.kayan-sileo-lab-inner { position: relative; height: 268px; min-width: 374px; width: 100%; direction: ltr; }
+.kayan-sileo-lab-inner [data-sileo-viewport] { position: absolute; max-width: 100%; width: 100%; z-index: 1; }
 .kayan-sileo-preview [data-sileo-description] { direction: rtl; text-align: start; }
-.kayan-sileo-actions { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
-.kayan-sileo-settings { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 10px; font-size: 12px; }
-.kayan-sileo-settings label { display: flex; flex-direction: column; gap: 5px; }
-.kayan-sileo-settings label:last-child { flex-direction: row; align-items: center; }
-.kayan-sileo-settings select, .kayan-sileo-settings input { accent-color: currentColor; color: inherit; }
-.kayan-sileo-settings select { background: transparent; border: 1px solid currentColor; border-radius: 8px; padding: 6px; }
+.kayan-sileo-actions, .kayan-sileo-position-picker { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.kayan-sileo-position-picker { row-gap: 6px; }
+.kayan-sileo-divider { width: 80%; justify-self: center; border-top: 1px dashed color-mix(in srgb, currentColor 22%, transparent); margin: 4px 0; }
+.kayan-sileo-lab-hint { position: absolute; inset-inline: 8px; bottom: 8px; text-align: center; font-size: 11px; opacity: .55; pointer-events: none; }
+.kayan-sileo-flight { display: flex; flex-direction: column; gap: 14px; margin-top: -5px; min-width: 255px; }
+.kayan-sileo-flight__top, .kayan-sileo-flight__bottom, .kayan-sileo-route { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+.kayan-sileo-airline { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.kayan-sileo-flight__number { font-size: 11px; opacity: .7; font-weight: 600; }
+.kayan-sileo-route { margin-top: -5px; }
+.kayan-sileo-route strong { font-size: 21px; line-height: 1; letter-spacing: -.04em; }
+.kayan-sileo-route__map { flex: 1; min-width: 90px; height: 42px; overflow: visible; }
+.kayan-sileo-route__marker-halo { fill: #1a1a1a; }
+[data-sileo-viewport][data-theme='dark'] .kayan-sileo-route__marker-halo { fill: #f2f2f2; }
+.kayan-sileo-flight__bottom > div { display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
+.kayan-sileo-flight__bottom b { color: #22c55e; font-size: 12px; }
+.kayan-sileo-flight__bottom span { font-weight: 600; }
+.kayan-sileo-flight__bottom i { opacity: .5; font-style: normal; margin-inline-end: 4px; }
+.kayan-sileo-seat { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; padding: 7px 9px; background: #fbbf24; color: #111827; font-size: 12px; font-weight: 700; }
