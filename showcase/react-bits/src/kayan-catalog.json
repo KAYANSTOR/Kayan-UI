@@ -1,0 +1,1212 @@
+[
+  {
+    "name": "AnimatedContent",
+    "category": "animations",
+    "id": "animated-content"
+  },
+  {
+    "name": "BlobCursor",
+    "category": "animations",
+    "id": "blob-cursor"
+  },
+  {
+    "name": "ClickSpark",
+    "category": "animations",
+    "id": "click-spark"
+  },
+  {
+    "name": "Crosshair",
+    "category": "animations",
+    "id": "crosshair"
+  },
+  {
+    "name": "CrystalizedBall",
+    "category": "animations",
+    "id": "crystalized-ball"
+  },
+  {
+    "name": "Cubes",
+    "category": "animations",
+    "id": "cubes"
+  },
+  {
+    "name": "CursorGrid",
+    "category": "animations",
+    "id": "cursor-grid"
+  },
+  {
+    "name": "DitherVeil",
+    "category": "animations",
+    "id": "dither-veil"
+  },
+  {
+    "name": "ElasticMesh",
+    "category": "animations",
+    "id": "elastic-mesh"
+  },
+  {
+    "name": "ElectricBorder",
+    "category": "animations",
+    "id": "electric-border"
+  },
+  {
+    "name": "ElectricLogo",
+    "category": "animations",
+    "id": "electric-logo"
+  },
+  {
+    "name": "FadeContent",
+    "category": "animations",
+    "id": "fade-content"
+  },
+  {
+    "name": "GhostCursor",
+    "category": "animations",
+    "id": "ghost-cursor"
+  },
+  {
+    "name": "GlareHover",
+    "category": "animations",
+    "id": "glare-hover"
+  },
+  {
+    "name": "GlowCursor",
+    "category": "animations",
+    "id": "glow-cursor"
+  },
+  {
+    "name": "GradualBlur",
+    "category": "animations",
+    "id": "gradual-blur"
+  },
+  {
+    "name": "HalftoneReveal",
+    "category": "animations",
+    "id": "halftone-reveal"
+  },
+  {
+    "name": "ImageTrail",
+    "category": "animations",
+    "id": "image-trail"
+  },
+  {
+    "name": "LaserFlow",
+    "category": "animations",
+    "id": "laser-flow"
+  },
+  {
+    "name": "LogoLoop",
+    "category": "animations",
+    "id": "logo-loop"
+  },
+  {
+    "name": "Magnet",
+    "category": "animations",
+    "id": "magnet"
+  },
+  {
+    "name": "MetaBalls",
+    "category": "animations",
+    "id": "meta-balls"
+  },
+  {
+    "name": "MetallicPaint",
+    "category": "animations",
+    "id": "metallic-paint"
+  },
+  {
+    "name": "NeonLogo",
+    "category": "animations",
+    "id": "neon-logo"
+  },
+  {
+    "name": "Noise",
+    "category": "animations",
+    "id": "noise"
+  },
+  {
+    "name": "OrbitImages",
+    "category": "animations",
+    "id": "orbit-images"
+  },
+  {
+    "name": "PixelSwap",
+    "category": "animations",
+    "id": "pixel-swap"
+  },
+  {
+    "name": "PixelTrail",
+    "category": "animations",
+    "id": "pixel-trail"
+  },
+  {
+    "name": "PixelTransition",
+    "category": "animations",
+    "id": "pixel-transition"
+  },
+  {
+    "name": "Ribbons",
+    "category": "animations",
+    "id": "ribbons"
+  },
+  {
+    "name": "RippleDistortion",
+    "category": "animations",
+    "id": "ripple-distortion"
+  },
+  {
+    "name": "ScrollExpand",
+    "category": "animations",
+    "id": "scroll-expand"
+  },
+  {
+    "name": "ShapeBlur",
+    "category": "animations",
+    "id": "shape-blur"
+  },
+  {
+    "name": "SplashCursor",
+    "category": "animations",
+    "id": "splash-cursor"
+  },
+  {
+    "name": "StarBorder",
+    "category": "animations",
+    "id": "star-border"
+  },
+  {
+    "name": "StickerPeel",
+    "category": "animations",
+    "id": "sticker-peel"
+  },
+  {
+    "name": "Strands",
+    "category": "animations",
+    "id": "strands"
+  },
+  {
+    "name": "SwarmCursor",
+    "category": "animations",
+    "id": "swarm-cursor"
+  },
+  {
+    "name": "TargetCursor",
+    "category": "animations",
+    "id": "target-cursor"
+  },
+  {
+    "name": "AcidSquares",
+    "category": "backgrounds",
+    "id": "acid-squares"
+  },
+  {
+    "name": "AeroShards",
+    "category": "backgrounds",
+    "id": "aero-shards"
+  },
+  {
+    "name": "Antigravity",
+    "category": "backgrounds",
+    "id": "antigravity"
+  },
+  {
+    "name": "Aurora",
+    "category": "backgrounds",
+    "id": "aurora"
+  },
+  {
+    "name": "Balatro",
+    "category": "backgrounds",
+    "id": "balatro"
+  },
+  {
+    "name": "Ballpit",
+    "category": "backgrounds",
+    "id": "ballpit"
+  },
+  {
+    "name": "Beams",
+    "category": "backgrounds",
+    "id": "beams"
+  },
+  {
+    "name": "CRTWarp",
+    "category": "backgrounds",
+    "id": "crt-warp"
+  },
+  {
+    "name": "ColorBends",
+    "category": "backgrounds",
+    "id": "color-bends"
+  },
+  {
+    "name": "DarkVeil",
+    "category": "backgrounds",
+    "id": "dark-veil"
+  },
+  {
+    "name": "Dither",
+    "category": "backgrounds",
+    "id": "dither"
+  },
+  {
+    "name": "DotField",
+    "category": "backgrounds",
+    "id": "dot-field"
+  },
+  {
+    "name": "DotGrid",
+    "category": "backgrounds",
+    "id": "dot-grid"
+  },
+  {
+    "name": "EvilEye",
+    "category": "backgrounds",
+    "id": "evil-eye"
+  },
+  {
+    "name": "FaultyTerminal",
+    "category": "backgrounds",
+    "id": "faulty-terminal"
+  },
+  {
+    "name": "Ferrofluid",
+    "category": "backgrounds",
+    "id": "ferrofluid"
+  },
+  {
+    "name": "FloatingLines",
+    "category": "backgrounds",
+    "id": "floating-lines"
+  },
+  {
+    "name": "FluxLines",
+    "category": "backgrounds",
+    "id": "flux-lines"
+  },
+  {
+    "name": "Galaxy",
+    "category": "backgrounds",
+    "id": "galaxy"
+  },
+  {
+    "name": "GhostFibers",
+    "category": "backgrounds",
+    "id": "ghost-fibers"
+  },
+  {
+    "name": "GradientASCII",
+    "category": "backgrounds",
+    "id": "gradient-ascii"
+  },
+  {
+    "name": "GradientBlinds",
+    "category": "backgrounds",
+    "id": "gradient-blinds"
+  },
+  {
+    "name": "GradientWaves",
+    "category": "backgrounds",
+    "id": "gradient-waves"
+  },
+  {
+    "name": "Grainient",
+    "category": "backgrounds",
+    "id": "grainient"
+  },
+  {
+    "name": "GridDistortion",
+    "category": "backgrounds",
+    "id": "grid-distortion"
+  },
+  {
+    "name": "GridMotion",
+    "category": "backgrounds",
+    "id": "grid-motion"
+  },
+  {
+    "name": "GridScan",
+    "category": "backgrounds",
+    "id": "grid-scan"
+  },
+  {
+    "name": "Heatwave",
+    "category": "backgrounds",
+    "id": "heatwave"
+  },
+  {
+    "name": "HoloMosaic",
+    "category": "backgrounds",
+    "id": "holo-mosaic"
+  },
+  {
+    "name": "Hyperspeed",
+    "category": "backgrounds",
+    "id": "hyperspeed"
+  },
+  {
+    "name": "Iridescence",
+    "category": "backgrounds",
+    "id": "iridescence"
+  },
+  {
+    "name": "LetterGlitch",
+    "category": "backgrounds",
+    "id": "letter-glitch"
+  },
+  {
+    "name": "LightPillar",
+    "category": "backgrounds",
+    "id": "light-pillar"
+  },
+  {
+    "name": "LightRays",
+    "category": "backgrounds",
+    "id": "light-rays"
+  },
+  {
+    "name": "LightTunnel",
+    "category": "backgrounds",
+    "id": "light-tunnel"
+  },
+  {
+    "name": "Lightfall",
+    "category": "backgrounds",
+    "id": "lightfall"
+  },
+  {
+    "name": "Lightning",
+    "category": "backgrounds",
+    "id": "lightning"
+  },
+  {
+    "name": "LineSpiral",
+    "category": "backgrounds",
+    "id": "line-spiral"
+  },
+  {
+    "name": "LineWaves",
+    "category": "backgrounds",
+    "id": "line-waves"
+  },
+  {
+    "name": "LiquidChrome",
+    "category": "backgrounds",
+    "id": "liquid-chrome"
+  },
+  {
+    "name": "LiquidEther",
+    "category": "backgrounds",
+    "id": "liquid-ether"
+  },
+  {
+    "name": "MagicRings",
+    "category": "backgrounds",
+    "id": "magic-rings"
+  },
+  {
+    "name": "MagnetLines",
+    "category": "backgrounds",
+    "id": "magnet-lines"
+  },
+  {
+    "name": "MicroSlats",
+    "category": "backgrounds",
+    "id": "micro-slats"
+  },
+  {
+    "name": "MoltenMetal",
+    "category": "backgrounds",
+    "id": "molten-metal"
+  },
+  {
+    "name": "NeonGlyphs",
+    "category": "backgrounds",
+    "id": "neon-glyphs"
+  },
+  {
+    "name": "Orb",
+    "category": "backgrounds",
+    "id": "orb"
+  },
+  {
+    "name": "ParticleRays",
+    "category": "backgrounds",
+    "id": "particle-rays"
+  },
+  {
+    "name": "Particles",
+    "category": "backgrounds",
+    "id": "particles"
+  },
+  {
+    "name": "PatternWaves",
+    "category": "backgrounds",
+    "id": "pattern-waves"
+  },
+  {
+    "name": "PixelBlast",
+    "category": "backgrounds",
+    "id": "pixel-blast"
+  },
+  {
+    "name": "PixelSnow",
+    "category": "backgrounds",
+    "id": "pixel-snow"
+  },
+  {
+    "name": "Plasma",
+    "category": "backgrounds",
+    "id": "plasma"
+  },
+  {
+    "name": "PlasmaWave",
+    "category": "backgrounds",
+    "id": "plasma-wave"
+  },
+  {
+    "name": "Prism",
+    "category": "backgrounds",
+    "id": "prism"
+  },
+  {
+    "name": "PrismaticBurst",
+    "category": "backgrounds",
+    "id": "prismatic-burst"
+  },
+  {
+    "name": "Radar",
+    "category": "backgrounds",
+    "id": "radar"
+  },
+  {
+    "name": "RippleGrid",
+    "category": "backgrounds",
+    "id": "ripple-grid"
+  },
+  {
+    "name": "Scanner",
+    "category": "backgrounds",
+    "id": "scanner"
+  },
+  {
+    "name": "ShapeGrid",
+    "category": "backgrounds",
+    "id": "shape-grid"
+  },
+  {
+    "name": "ShapeWaves",
+    "category": "backgrounds",
+    "id": "shape-waves"
+  },
+  {
+    "name": "SideRays",
+    "category": "backgrounds",
+    "id": "side-rays"
+  },
+  {
+    "name": "Silk",
+    "category": "backgrounds",
+    "id": "silk"
+  },
+  {
+    "name": "SlicedWaves",
+    "category": "backgrounds",
+    "id": "sliced-waves"
+  },
+  {
+    "name": "SoftAurora",
+    "category": "backgrounds",
+    "id": "soft-aurora"
+  },
+  {
+    "name": "Threads",
+    "category": "backgrounds",
+    "id": "threads"
+  },
+  {
+    "name": "Topography",
+    "category": "backgrounds",
+    "id": "topography"
+  },
+  {
+    "name": "Waves",
+    "category": "backgrounds",
+    "id": "waves"
+  },
+  {
+    "name": "WebThreads",
+    "category": "backgrounds",
+    "id": "web-threads"
+  },
+  {
+    "name": "AccordionGallery",
+    "category": "components",
+    "id": "accordion-gallery"
+  },
+  {
+    "name": "AnimatedList",
+    "category": "components",
+    "id": "animated-list"
+  },
+  {
+    "name": "BorderGlow",
+    "category": "components",
+    "id": "border-glow"
+  },
+  {
+    "name": "BounceCards",
+    "category": "components",
+    "id": "bounce-cards"
+  },
+  {
+    "name": "BubbleMenu",
+    "category": "components",
+    "id": "bubble-menu"
+  },
+  {
+    "name": "CardNav",
+    "category": "components",
+    "id": "card-nav"
+  },
+  {
+    "name": "CardSwap",
+    "category": "components",
+    "id": "card-swap"
+  },
+  {
+    "name": "Carousel",
+    "category": "components",
+    "id": "carousel"
+  },
+  {
+    "name": "ChromaGrid",
+    "category": "components",
+    "id": "chroma-grid"
+  },
+  {
+    "name": "CircularCarousel",
+    "category": "components",
+    "id": "circular-carousel"
+  },
+  {
+    "name": "CircularGallery",
+    "category": "components",
+    "id": "circular-gallery"
+  },
+  {
+    "name": "Counter",
+    "category": "components",
+    "id": "counter"
+  },
+  {
+    "name": "CurvedInput",
+    "category": "components",
+    "id": "curved-input"
+  },
+  {
+    "name": "DecayCard",
+    "category": "components",
+    "id": "decay-card"
+  },
+  {
+    "name": "DepthCarousel",
+    "category": "components",
+    "id": "depth-carousel"
+  },
+  {
+    "name": "Dock",
+    "category": "components",
+    "id": "dock"
+  },
+  {
+    "name": "DomeGallery",
+    "category": "components",
+    "id": "dome-gallery"
+  },
+  {
+    "name": "DriftWall",
+    "category": "components",
+    "id": "drift-wall"
+  },
+  {
+    "name": "ElasticSlider",
+    "category": "components",
+    "id": "elastic-slider"
+  },
+  {
+    "name": "FlexCarousel",
+    "category": "components",
+    "id": "flex-carousel"
+  },
+  {
+    "name": "FlowingMenu",
+    "category": "components",
+    "id": "flowing-menu"
+  },
+  {
+    "name": "FluidGlass",
+    "category": "components",
+    "id": "fluid-glass"
+  },
+  {
+    "name": "FlyingPosters",
+    "category": "components",
+    "id": "flying-posters"
+  },
+  {
+    "name": "Folder",
+    "category": "components",
+    "id": "folder"
+  },
+  {
+    "name": "GlassIcons",
+    "category": "components",
+    "id": "glass-icons"
+  },
+  {
+    "name": "GlassSurface",
+    "category": "components",
+    "id": "glass-surface"
+  },
+  {
+    "name": "GooeyNav",
+    "category": "components",
+    "id": "gooey-nav"
+  },
+  {
+    "name": "HoloCard",
+    "category": "components",
+    "id": "holo-card"
+  },
+  {
+    "name": "InfiniteMenu",
+    "category": "components",
+    "id": "infinite-menu"
+  },
+  {
+    "name": "InfiniteSpiral",
+    "category": "components",
+    "id": "infinite-spiral"
+  },
+  {
+    "name": "Lanyard",
+    "category": "components",
+    "id": "lanyard"
+  },
+  {
+    "name": "LineSidebar",
+    "category": "components",
+    "id": "line-sidebar"
+  },
+  {
+    "name": "LiquidDrag",
+    "category": "components",
+    "id": "liquid-drag"
+  },
+  {
+    "name": "MagicBento",
+    "category": "components",
+    "id": "magic-bento"
+  },
+  {
+    "name": "Masonry",
+    "category": "components",
+    "id": "masonry"
+  },
+  {
+    "name": "ModelViewer",
+    "category": "components",
+    "id": "model-viewer"
+  },
+  {
+    "name": "MorphSlider",
+    "category": "components",
+    "id": "morph-slider"
+  },
+  {
+    "name": "OptionWheel",
+    "category": "components",
+    "id": "option-wheel"
+  },
+  {
+    "name": "PillNav",
+    "category": "components",
+    "id": "pill-nav"
+  },
+  {
+    "name": "PixelCard",
+    "category": "components",
+    "id": "pixel-card"
+  },
+  {
+    "name": "ProfileCard",
+    "category": "components",
+    "id": "profile-card"
+  },
+  {
+    "name": "ReflectiveCard",
+    "category": "components",
+    "id": "reflective-card"
+  },
+  {
+    "name": "ScrollStack",
+    "category": "components",
+    "id": "scroll-stack"
+  },
+  {
+    "name": "SpecularButton",
+    "category": "components",
+    "id": "specular-button"
+  },
+  {
+    "name": "SpotlightCard",
+    "category": "components",
+    "id": "spotlight-card"
+  },
+  {
+    "name": "Stack",
+    "category": "components",
+    "id": "stack"
+  },
+  {
+    "name": "StaggeredMenu",
+    "category": "components",
+    "id": "staggered-menu"
+  },
+  {
+    "name": "Stepper",
+    "category": "components",
+    "id": "stepper"
+  },
+  {
+    "name": "TiltedCard",
+    "category": "components",
+    "id": "tilted-card"
+  },
+  {
+    "name": "ActivityRibbon",
+    "category": "micro",
+    "id": "activity-ribbon"
+  },
+  {
+    "name": "AgentGate",
+    "category": "micro",
+    "id": "agent-gate"
+  },
+  {
+    "name": "AgentRelay",
+    "category": "micro",
+    "id": "agent-relay"
+  },
+  {
+    "name": "BellToggle",
+    "category": "micro",
+    "id": "bell-toggle"
+  },
+  {
+    "name": "BranchedMenu",
+    "category": "micro",
+    "id": "branched-menu"
+  },
+  {
+    "name": "CallChip",
+    "category": "micro",
+    "id": "call-chip"
+  },
+  {
+    "name": "ChapterRail",
+    "category": "micro",
+    "id": "chapter-rail"
+  },
+  {
+    "name": "CodeSlots",
+    "category": "micro",
+    "id": "code-slots"
+  },
+  {
+    "name": "CometDial",
+    "category": "micro",
+    "id": "comet-dial"
+  },
+  {
+    "name": "ContextMeter",
+    "category": "micro",
+    "id": "context-meter"
+  },
+  {
+    "name": "DodgeField",
+    "category": "micro",
+    "id": "dodge-field"
+  },
+  {
+    "name": "FlipCard",
+    "category": "micro",
+    "id": "flip-card"
+  },
+  {
+    "name": "FlyingButton",
+    "category": "micro",
+    "id": "flying-button"
+  },
+  {
+    "name": "FocusLens",
+    "category": "micro",
+    "id": "focus-lens"
+  },
+  {
+    "name": "FoldSend",
+    "category": "micro",
+    "id": "fold-send"
+  },
+  {
+    "name": "FolderFloat",
+    "category": "micro",
+    "id": "folder-float"
+  },
+  {
+    "name": "FuseButton",
+    "category": "micro",
+    "id": "fuse-button"
+  },
+  {
+    "name": "GhostComplete",
+    "category": "micro",
+    "id": "ghost-complete"
+  },
+  {
+    "name": "GlideSelect",
+    "category": "micro",
+    "id": "glide-select"
+  },
+  {
+    "name": "HoldButton",
+    "category": "micro",
+    "id": "hold-button"
+  },
+  {
+    "name": "JellyRadio",
+    "category": "micro",
+    "id": "jelly-radio"
+  },
+  {
+    "name": "KeyReveal",
+    "category": "micro",
+    "id": "key-reveal"
+  },
+  {
+    "name": "LatticeLoader",
+    "category": "micro",
+    "id": "lattice-loader"
+  },
+  {
+    "name": "MentionDeck",
+    "category": "micro",
+    "id": "mention-deck"
+  },
+  {
+    "name": "PaperCrumple",
+    "category": "micro",
+    "id": "paper-crumple"
+  },
+  {
+    "name": "PeekRating",
+    "category": "micro",
+    "id": "peek-rating"
+  },
+  {
+    "name": "PinCluster",
+    "category": "micro",
+    "id": "pin-cluster"
+  },
+  {
+    "name": "PromptBar",
+    "category": "micro",
+    "id": "prompt-bar"
+  },
+  {
+    "name": "PulseHeart",
+    "category": "micro",
+    "id": "pulse-heart"
+  },
+  {
+    "name": "RefineFrame",
+    "category": "micro",
+    "id": "refine-frame"
+  },
+  {
+    "name": "RewriteDiff",
+    "category": "micro",
+    "id": "rewrite-diff"
+  },
+  {
+    "name": "RubberSegment",
+    "category": "micro",
+    "id": "rubber-segment"
+  },
+  {
+    "name": "ScrubField",
+    "category": "micro",
+    "id": "scrub-field"
+  },
+  {
+    "name": "Shredder",
+    "category": "micro",
+    "id": "shredder"
+  },
+  {
+    "name": "SignalOrb",
+    "category": "micro",
+    "id": "signal-orb"
+  },
+  {
+    "name": "SlideCommit",
+    "category": "micro",
+    "id": "slide-commit"
+  },
+  {
+    "name": "SlingButton",
+    "category": "micro",
+    "id": "sling-button"
+  },
+  {
+    "name": "SloshGauge",
+    "category": "micro",
+    "id": "slosh-gauge"
+  },
+  {
+    "name": "SourceStack",
+    "category": "micro",
+    "id": "source-stack"
+  },
+  {
+    "name": "SpringCheck",
+    "category": "micro",
+    "id": "spring-check"
+  },
+  {
+    "name": "SquishSwitch",
+    "category": "micro",
+    "id": "squish-switch"
+  },
+  {
+    "name": "StatusMark",
+    "category": "micro",
+    "id": "status-mark"
+  },
+  {
+    "name": "SwipeRow",
+    "category": "micro",
+    "id": "swipe-row"
+  },
+  {
+    "name": "SwipeToast",
+    "category": "micro",
+    "id": "swipe-toast"
+  },
+  {
+    "name": "TearTicket",
+    "category": "micro",
+    "id": "tear-ticket"
+  },
+  {
+    "name": "ThoughtLine",
+    "category": "micro",
+    "id": "thought-line"
+  },
+  {
+    "name": "TimeWheel",
+    "category": "micro",
+    "id": "time-wheel"
+  },
+  {
+    "name": "TrimRange",
+    "category": "micro",
+    "id": "trim-range"
+  },
+  {
+    "name": "VoicePill",
+    "category": "micro",
+    "id": "voice-pill"
+  },
+  {
+    "name": "WakeSlider",
+    "category": "micro",
+    "id": "wake-slider"
+  },
+  {
+    "name": "WarmTooltip",
+    "category": "micro",
+    "id": "warm-tooltip"
+  },
+  {
+    "name": "ASCIIText",
+    "category": "text-animations",
+    "id": "ascii-text"
+  },
+  {
+    "name": "BlurText",
+    "category": "text-animations",
+    "id": "blur-text"
+  },
+  {
+    "name": "CircularText",
+    "category": "text-animations",
+    "id": "circular-text"
+  },
+  {
+    "name": "CountUp",
+    "category": "text-animations",
+    "id": "count-up"
+  },
+  {
+    "name": "CurvedLoop",
+    "category": "text-animations",
+    "id": "curved-loop"
+  },
+  {
+    "name": "DecryptedText",
+    "category": "text-animations",
+    "id": "decrypted-text"
+  },
+  {
+    "name": "DepthText",
+    "category": "text-animations",
+    "id": "depth-text"
+  },
+  {
+    "name": "EchoText",
+    "category": "text-animations",
+    "id": "echo-text"
+  },
+  {
+    "name": "FallingText",
+    "category": "text-animations",
+    "id": "falling-text"
+  },
+  {
+    "name": "FoldText",
+    "category": "text-animations",
+    "id": "fold-text"
+  },
+  {
+    "name": "FuzzyText",
+    "category": "text-animations",
+    "id": "fuzzy-text"
+  },
+  {
+    "name": "GlitchText",
+    "category": "text-animations",
+    "id": "glitch-text"
+  },
+  {
+    "name": "GradientText",
+    "category": "text-animations",
+    "id": "gradient-text"
+  },
+  {
+    "name": "MaskedHeading",
+    "category": "text-animations",
+    "id": "masked-heading"
+  },
+  {
+    "name": "NeonText",
+    "category": "text-animations",
+    "id": "neon-text"
+  },
+  {
+    "name": "ParticleText",
+    "category": "text-animations",
+    "id": "particle-text"
+  },
+  {
+    "name": "RotatingText",
+    "category": "text-animations",
+    "id": "rotating-text"
+  },
+  {
+    "name": "ScrambledText",
+    "category": "text-animations",
+    "id": "scrambled-text"
+  },
+  {
+    "name": "ScrollFloat",
+    "category": "text-animations",
+    "id": "scroll-float"
+  },
+  {
+    "name": "ScrollReveal",
+    "category": "text-animations",
+    "id": "scroll-reveal"
+  },
+  {
+    "name": "ScrollVelocity",
+    "category": "text-animations",
+    "id": "scroll-velocity"
+  },
+  {
+    "name": "ShinyText",
+    "category": "text-animations",
+    "id": "shiny-text"
+  },
+  {
+    "name": "Shuffle",
+    "category": "text-animations",
+    "id": "shuffle"
+  },
+  {
+    "name": "SplitFlapText",
+    "category": "text-animations",
+    "id": "split-flap-text"
+  },
+  {
+    "name": "SplitText",
+    "category": "text-animations",
+    "id": "split-text"
+  },
+  {
+    "name": "StrokeText",
+    "category": "text-animations",
+    "id": "stroke-text"
+  },
+  {
+    "name": "TechText",
+    "category": "text-animations",
+    "id": "tech-text"
+  },
+  {
+    "name": "TextCursor",
+    "category": "text-animations",
+    "id": "text-cursor"
+  },
+  {
+    "name": "TextLoop",
+    "category": "text-animations",
+    "id": "text-loop"
+  },
+  {
+    "name": "TextPressure",
+    "category": "text-animations",
+    "id": "text-pressure"
+  },
+  {
+    "name": "TextType",
+    "category": "text-animations",
+    "id": "text-type"
+  },
+  {
+    "name": "TrueFocus",
+    "category": "text-animations",
+    "id": "true-focus"
+  },
+  {
+    "name": "VariableProximity",
+    "category": "text-animations",
+    "id": "variable-proximity"
+  },
+  {
+    "name": "WarpText",
+    "category": "text-animations",
+    "id": "warp-text"
+  }
+]
