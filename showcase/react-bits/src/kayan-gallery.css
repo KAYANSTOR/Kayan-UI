@@ -1,0 +1,17 @@
+.kayan-lab{max-width:1200px;margin:0 auto;padding:clamp(14px,3vw,40px);min-height:100vh}
+.kayan-head{margin:0 0 24px;padding:18px 0;border-bottom:1px solid var(--border-color,#444)}
+.kayan-head h1{font-size:clamp(26px,5vw,44px);font-weight:750;margin:14px 0 4px}
+.kayan-head p{color:var(--text-muted,#888)}
+.kayan-head a{color:#e3642d}
+.kayan-tools{display:grid;gap:14px;margin-bottom:22px}
+.kayan-tools input{padding:12px;border-radius:12px;border:1px solid var(--border-color,#444);width:100%;background:transparent}
+.kayan-tools nav{display:flex;gap:8px;flex-wrap:wrap}
+.kayan-tools button{border:1px solid var(--border-color,#444);border-radius:999px;padding:8px 16px}
+.kayan-tools button[aria-pressed=true]{background:#e3642d;color:#fff}
+.kayan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px}
+.kayan-tile{display:grid;gap:9px;border:1px solid var(--border-color,#444);border-radius:14px;padding:20px;text-decoration:none;color:inherit;background:var(--surface-raised,transparent)}
+.kayan-tile:hover,.kayan-tile:focus-visible{border-color:#e3642d}
+.kayan-tile strong{font-size:18px;text-align:right}
+.kayan-tile small{color:var(--text-muted,#888)}
+.kayan-tile span{font-size:13px;color:#e3642d}
+.kayan-preview{min-width:0;width:100%;max-width:none;margin:0;padding:0}

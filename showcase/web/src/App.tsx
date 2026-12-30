@@ -544,6 +544,7 @@ export function App() {
               >
                 UI Moments · 325
               </a>
+              <a href="/react-bits/" className="fl-nav__link">React Bits</a>
             </nav>
 
             <div className="fl-bar__actions">
@@ -602,6 +603,7 @@ export function App() {
                 <span>معرض UI Moments الأصلي</span>
                 <span className="fl-sidebar__meta">325</span>
               </a>
+              <a className="fl-sidebar__item" href="/react-bits/"><span>مكتبة React Bits</span><span className="fl-sidebar__meta">242</span></a>
             </div>
 
             <div className="fl-sidebar__group">
@@ -1269,6 +1271,7 @@ export function App() {
               <span>معرض UI Moments الأصلي</span>
               <span className="mobile-drawer__meta">325 مثالًا</span>
             </a>
+            <a className="mobile-drawer__link" href="/react-bits/"><span>مكتبة React Bits</span><span className="mobile-drawer__meta">242 مكونًا</span></a>
           </div>
 
           <div className="mobile-drawer__group">

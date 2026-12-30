@@ -532,6 +532,21 @@ async function startServer() {
       },
       appType: 'spa',
     });
+    const reactBitsRoot = path.resolve(SHOWCASE_ROOT, '../react-bits');
+    if (fs.existsSync(path.join(reactBitsRoot, 'node_modules/vite'))) {
+      const reactBitsRequire = createRequire(path.join(reactBitsRoot, 'package.json'));
+      const reactBitsViteModule = await import(pathToFileURL(reactBitsRequire.resolve('vite')).href);
+      const reactBitsVite = await reactBitsViteModule.createServer({
+        root: reactBitsRoot,
+        configFile: path.join(reactBitsRoot, 'vite.config.js'),
+        server: { middlewareMode: true, allowedHosts: true, hmr: false },
+        appType: 'spa',
+      });
+      app.use((req, res, next) => {
+        if (req.path.startsWith('/react-bits/')) return reactBitsVite.middlewares(req, res, next);
+        return next();
+      });
+    }
     app.use(vite.middlewares);
   } else {
     if (fs.existsSync(SHOWCASE_DIST)) {

@@ -9,11 +9,12 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "NODE_ENV=production tsx server.ts",
-    "build": "npm run build --workspace @kayan-ui/web-showcase",
+    "build": "npm run build --workspace @kayan-ui/web-showcase && npm run build:react-bits",
     "preview": "npm run preview --workspace @kayan-ui/web-showcase",
     "typecheck": "npm run typecheck --workspace @kayan-ui/web-showcase",
     "lint": "npm run lint --workspace @kayan-ui/web-showcase",
-    "test:web": "npx --yes tsx --test showcase/web/src/catalog/catalogUtils.test.ts showcase/web/src/registry/webRegistry.test.ts showcase/web/src/catalog/approvalStore.test.ts showcase/web/src/repoImporter/repoImporterModel.test.ts"
+    "test:web": "npx --yes tsx --test showcase/web/src/catalog/catalogUtils.test.ts showcase/web/src/registry/webRegistry.test.ts showcase/web/src/catalog/approvalStore.test.ts showcase/web/src/repoImporter/repoImporterModel.test.ts",
+    "build:react-bits": "npm ci --prefix showcase/react-bits --include=dev --no-audit --no-fund && npm run build --prefix showcase/react-bits"
   },
   "engines": {
     "node": ">=20"
