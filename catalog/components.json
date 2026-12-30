@@ -3053,6 +3053,76 @@
         "license": "Not reviewed",
         "attribution_required": true
       }
+    },
+    {
+      "id": "goey-toast-notifications",
+      "name": "Goey Toast Notifications",
+      "kind": "component",
+      "category": "feedback",
+      "platforms": [
+        "web"
+      ],
+      "status": "review",
+      "states": [
+        "default",
+        "success",
+        "error",
+        "warning",
+        "info",
+        "loading",
+        "collapsed",
+        "expanded",
+        "progress"
+      ],
+      "variants": [
+        "description",
+        "action",
+        "promise",
+        "upload-progress",
+        "update-in-place",
+        "custom-body",
+        "preset-message",
+        "preset-call",
+        "preset-share",
+        "preset-payment",
+        "preset-app-update",
+        "preset-achievement",
+        "preset-steps",
+        "preset-permission",
+        "preset-connection",
+        "elevated",
+        "flat",
+        "smooth",
+        "bouncy",
+        "subtle",
+        "snappy",
+        "light",
+        "dark",
+        "system",
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "supports": {
+        "rtl": true,
+        "dark": true,
+        "light": true,
+        "reduced_motion": true,
+        "keyboard": true
+      },
+      "implementations": {
+        "web": "packages/web/src/goey-toast"
+      },
+      "showcase": "showcase/web/src/goey-toast/GoeyToastPreview.tsx",
+      "provenance": {
+        "type": "external-reference",
+        "source_id": "anl331/goey-toast",
+        "license": "MIT",
+        "attribution_required": true
+      }
     }
   ]
 }

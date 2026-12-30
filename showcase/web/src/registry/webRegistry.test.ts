@@ -16,7 +16,7 @@ import {
 } from '../routing/router';
 
 test('unified web registry reads only canonical web records from catalog/components.json', () => {
-  assert.equal(WEB_REGISTRY.entries.length, 61);
+  assert.equal(WEB_REGISTRY.entries.length, 62);
   for (const entry of WEB_REGISTRY.entries) {
     assert.ok(entry.record.platforms.includes('web'));
   }
@@ -32,8 +32,8 @@ test('live previews never duplicate across different catalog IDs', () => {
   const liveEntries = WEB_REGISTRY.entries.filter((e) => e.previewStatus === 'live');
   const uniqueKeys = new Set(liveEntries.map((e) => e.componentKey));
 
-  assert.equal(liveEntries.length, 61);
-  assert.equal(uniqueKeys.size, 61);
+  assert.equal(liveEntries.length, 62);
+  assert.equal(uniqueKeys.size, 62);
   assert.equal(WEB_REGISTRY.stats.aliasReexportCount, 0);
   assert.equal(WEB_REGISTRY.stats.registeredNoPreviewCount, 0);
 
@@ -230,4 +230,15 @@ test('Sileo has a single native live gallery entry with every original state', (
   assert.deepEqual(entry.record.states.slice(0, 6), ['success', 'loading', 'error', 'warning', 'info', 'action']);
   assert.equal(WEB_REGISTRY.entries.filter(e => e.record.provenance.source_id === 'hiaaryan/sileo').length, 1);
   assert.ok(entry.meta.codeExample({}).includes('@kayan-ui/web/sileo'));
+});
+
+test('Goey Toast has a single native live gallery entry with all core states', () => {
+  const entry = WEB_REGISTRY.byId.get('goey-toast-notifications');
+  assert.ok(entry);
+  assert.equal(entry.section, 'states-loading');
+  assert.equal(entry.previewStatus, 'live');
+  assert.ok(entry.extensionRender);
+  assert.deepEqual(entry.record.states.slice(0, 6), ['default', 'success', 'error', 'warning', 'info', 'loading']);
+  assert.equal(WEB_REGISTRY.entries.filter(e => e.record.provenance.source_id === 'anl331/goey-toast').length, 1);
+  assert.ok(entry.meta.codeExample({}).includes('@kayan-ui/web/goey-toast'));
 });

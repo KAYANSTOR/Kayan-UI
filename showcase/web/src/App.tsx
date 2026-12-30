@@ -340,6 +340,7 @@ export function App() {
   const newestOrderedIds = useMemo(
     () => [
       ...importedEntries.map((e) => e.record.id),
+      'goey-toast-notifications',
       'sileo-morphing-notifications',
       ...WAVE3_ENTRIES.map((e) => e.record.id),
       ...WAVE2_ENTRIES.map((e) => e.record.id),

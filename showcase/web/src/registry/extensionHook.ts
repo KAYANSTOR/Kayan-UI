@@ -50,14 +50,30 @@ export interface WebShowcaseExtension {
  * Leave empty in production unless a verified web entry is being registered.
  */
 const SileoPreview = lazy(() => import('../sileo/SileoPreview'));
+const GoeyToastPreview = lazy(() => import('../goey-toast/GoeyToastPreview'));
 const sileoRecord = WEB_CATALOG_RECORDS.find((record) => record.id === 'sileo-morphing-notifications');
-export const REGISTERED_WEB_EXTENSIONS: WebShowcaseExtension[] = sileoRecord ? [{
-  record: sileoRecord,
-  section: 'states-loading',
-  synonymsAr: ['Sileo', 'morphing notifications', 'toast', 'إشعارات', 'تنبيهات', 'تحوّل', 'إشعارات سائلة'],
-  dependencies: ['react', 'motion'],
-  preview: {
-    componentKey: 'SileoMorphingNotifications',
-    render: (props) => createElement(Suspense, { fallback: null }, createElement(SileoPreview, props)),
-  },
-}] : [];
+const goeyToastRecord = WEB_CATALOG_RECORDS.find((record) => record.id === 'goey-toast-notifications');
+export const REGISTERED_WEB_EXTENSIONS: WebShowcaseExtension[] = [
+  ...(sileoRecord ? [{
+    record: sileoRecord,
+    section: 'states-loading' as const,
+    synonymsAr: ['Sileo', 'morphing notifications', 'toast', 'إشعارات', 'تنبيهات', 'تحوّل', 'إشعارات سائلة'],
+    dependencies: ['react', 'motion'],
+    preview: {
+      componentKey: 'SileoMorphingNotifications',
+      render: (props: { mode: 'card' | 'lab'; replayKey?: number; labValues?: any }) =>
+        createElement(Suspense, { fallback: null }, createElement(SileoPreview, props)),
+    },
+  }] : []),
+  ...(goeyToastRecord ? [{
+    record: goeyToastRecord,
+    section: 'states-loading' as const,
+    synonymsAr: ['goey-toast', 'gooey-toast', 'GooeyToaster', 'toast', 'sonner', 'إشعارات', 'تنبيهات', 'إشعارات سائلة', 'قوالب إشعارات'],
+    dependencies: ['react', 'motion', 'sonner'],
+    preview: {
+      componentKey: 'GoeyToastNotifications',
+      render: (props: { mode: 'card' | 'lab'; replayKey?: number; labValues?: any }) =>
+        createElement(Suspense, { fallback: null }, createElement(GoeyToastPreview, props)),
+    },
+  }] : []),
+];

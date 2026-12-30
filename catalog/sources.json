@@ -83,6 +83,15 @@
       "license": "Not reviewed",
       "status": "imported-review",
       "notes": "Original Sileo package source preserved except two React 18 mutable-ref type annotations; Kayan showcase adapter is separate."
+    },
+    {
+      "id": "anl331/goey-toast",
+      "type": "external-source-import",
+      "repository": "https://github.com/anl331/goey-toast",
+      "source_tree": "8d874c88630e69c7ca5191612ca07e271e000988",
+      "license": "MIT",
+      "status": "imported-review",
+      "notes": "All goey-toast v1.1.1 package source files, icons, notification presets, SKILL.md, and shadcn registry JSON preserved verbatim; Kayan showcase adapter, full playground, and setup guide live in showcase/web/src/goey-toast."
     }
   ]
 }
