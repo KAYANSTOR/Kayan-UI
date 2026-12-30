@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:react-bits",
+    "build:react-bits": "npm ci --prefix ../react-bits --include=dev --no-audit --no-fund && npm run build --prefix ../react-bits",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"
