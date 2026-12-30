@@ -27,13 +27,13 @@ const FavoritesPage = () => {
   const savedList = useMemo(() => {
     const entries = (savedKeys || [])
       .filter(k => typeof k === 'string' && k.includes('/') && componentMetadata?.[k])
-      .map(k => [k, componentMetadata[k]]);
+      .map(k => [k, { ...componentMetadata[k], hidden: false }]);
     return Object.fromEntries(entries);
   }, [savedKeys]);
 
   return (
     <Box>
-      <ComponentList title="Favorites" list={savedList} hasDeleteButton sorting="none" />
+      <ComponentList title="المفضلة" list={savedList} hasDeleteButton sorting="none" />
       <BackToTopButton />
     </Box>
   );

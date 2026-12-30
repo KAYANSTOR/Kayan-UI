@@ -101,7 +101,7 @@ function Preferences({ onOpen }) {
   );
 }
 
-const Navbar = ({ showDocs }) => {
+const Navbar = ({ showDocs, libraryMode = false }) => {
   const stars = useStars();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,14 +116,14 @@ const Navbar = ({ showDocs }) => {
   const isLightTheme = resolvedTheme === 'light';
   const location = useLocation();
   const docsCategory = location.pathname.split('/').filter(Boolean)[0] || 'unknown';
-  const showDocsProCta = showDocs;
+  const showDocsProCta = showDocs && !libraryMode;
   const docsProRef = useProImpression('docs-navbar', { category: docsCategory }, showDocsProCta);
   const landingProRef = useProImpression('navbar', { surface: 'marketing' }, !showDocs);
   const mobileFilterQuery = mobileFilter.trim().toLowerCase();
-  const onIndexPage = location.pathname === '/get-started/index';
+  const onIndexPage = ['/', '/get-started/index'].includes(location.pathname);
   const mobileCategories = useMemo(
     () =>
-      CATEGORIES.map((category, index) => ({
+      CATEGORIES.filter(category => !libraryMode || category.name !== 'Get Started').map((category, index) => ({
         ...category,
         index,
         subcategories:
@@ -131,7 +131,7 @@ const Navbar = ({ showDocs }) => {
             ? category.subcategories.filter(item => item.toLowerCase().includes(mobileFilterQuery))
             : category.subcategories
       })),
-    [mobileFilterQuery]
+    [mobileFilterQuery, libraryMode]
   );
   const mobileProSections = useMemo(
     () =>
@@ -278,9 +278,7 @@ const Navbar = ({ showDocs }) => {
     >
       <div className="ln-navbar-inner">
         <div className="ln-navbar-left">
-          <Link to="/" className="ln-navbar-logo" aria-label="React Bits home">
-            <Logo />
-          </Link>
+          {libraryMode ? <a href="/" className="ln-navbar-logo kayan-brand" aria-label="معرض كيان"><span className="fl-brand__mark" aria-hidden="true">K</span><span className="fl-brand__name">Kayan <em>UI</em></span></a> : <Link to="/" className="ln-navbar-logo" aria-label="React Bits home"><Logo /></Link>}
 
           <span className="ln-navbar-divider" aria-hidden="true">
             /
@@ -288,7 +286,7 @@ const Navbar = ({ showDocs }) => {
 
           <nav className="ln-navbar-links" ref={linksRef} onMouseLeave={handleLinksLeave}>
             <div className="ln-navbar-link-highlight" ref={highlightRef} />
-            {NAV_LINKS.map(({ label, to, match }) => (
+            {(libraryMode ? [{label: "المكونات", to: "/get-started/index", match: DOCS_MATCHES}, {label: "المفضلة", to: "/favorites", match: "/favorites"}] : NAV_LINKS).map(({ label, to, match }) => (
               <Link
                 key={to}
                 className={`ln-navbar-link${isActive(match) ? ' ln-navbar-link-active' : ''}`}
@@ -303,9 +301,9 @@ const Navbar = ({ showDocs }) => {
 
         <div className="ln-navbar-right">
           {showDocs && (
-            <button className="ln-navbar-icon-btn ln-navbar-search-btn" onClick={toggleSearch} aria-label="Search">
+            <button className="ln-navbar-icon-btn ln-navbar-search-btn" onClick={toggleSearch} aria-label={libraryMode ? "البحث" : "Search"}>
               <LuSearch size={15} />
-              <span className="ln-navbar-search-text">Search components</span>
+              <span className="ln-navbar-search-text">{libraryMode ? "ابحث عن مكون" : "Search components"}</span>
               <kbd className="ln-navbar-kbd">/</kbd>
             </button>
           )}
@@ -324,7 +322,7 @@ const Navbar = ({ showDocs }) => {
               </button>
             )}
 
-            <a
+            {!libraryMode && <a
               className="ln-navbar-github"
               href={GITHUB_URL}
               target="_blank"
@@ -333,7 +331,7 @@ const Navbar = ({ showDocs }) => {
             >
               <FaGithub size={16} />
               <span>{formattedStars}</span>
-            </a>
+            </a>}
 
             {showDocsProCta && (
               <a
@@ -416,7 +414,7 @@ const Navbar = ({ showDocs }) => {
                   >
                     <LuLayoutGrid size={14} aria-hidden="true" className="sidebar-browse__icon" />
                     <span className="sidebar-browse__label">
-                      {onIndexPage ? 'Viewing all components' : 'Browse all components'}
+                      {libraryMode ? 'جميع المكونات' : onIndexPage ? 'Viewing all components' : 'Browse all components'}
                     </span>
                   </Link>
 
@@ -456,14 +454,14 @@ const Navbar = ({ showDocs }) => {
                                   to="/favorites"
                                   onClick={() => setMenuOpen(false)}
                                 >
-                                  Favorites
+                                  {libraryMode ? "المفضلة" : "Favorites"}
                                 </Link>
                               )}
                             </div>
                           </>
                         )}
 
-                        {cat.index === 0 && (
+                        {!libraryMode && cat.index === 0 && (
                           <>
                             {/* Mirrors the desktop sidebar, where Pro sits directly
                                 below Get Started and above Tools. */}

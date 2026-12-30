@@ -33,6 +33,8 @@ import '../../css/docs-overview.css';
 
 const CARD_RADIUS = 22;
 const ALL_COMPONENTS = 'All components';
+const labelAr = { 'All components':'جميع المكونات', 'Animations':'الحركات', 'Backgrounds':'الخلفيات', 'Components':'المكونات', 'Micro':'التفاعلات الدقيقة', 'Text Animations':'حركات النصوص', 'Newest':'الأحدث', 'A to Z':'أبجديًا' };
+const displayLabel = label => labelAr[label] || label;
 const SORT_NAME = 'A to Z';
 const SORT_NEWEST = 'Newest';
 const EMPTY_SET = new Set();
@@ -98,7 +100,7 @@ const ToolbarSelect = ({ collection, value, onChange, name, label, icon, width }
     <Select.Control>
       <Select.Trigger className="docs-catalog-trigger">
         <HugeiconsIcon icon={icon} size={15} strokeWidth={1.7} aria-hidden="true" />
-        <Select.ValueText />
+        <Select.ValueText>{displayLabel(value)}</Select.ValueText>
         <HugeiconsIcon icon={ArrowDown01Icon} size={13} strokeWidth={1.8} aria-hidden="true" />
       </Select.Trigger>
     </Select.Control>
@@ -107,7 +109,7 @@ const ToolbarSelect = ({ collection, value, onChange, name, label, icon, width }
         <FluidSelectContent className="docs-catalog-menu">
           {collection.items.map(option => (
             <Select.Item key={option} item={option} className="docs-menu-item">
-              {option}
+              {displayLabel(option)}
               <Select.ItemIndicator>
                 <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={1.8} aria-hidden="true" />
               </Select.ItemIndicator>
@@ -304,12 +306,11 @@ const ComponentList = ({
                   aria-pressed={newOnly}
                   title={newOnly ? 'Show all components' : 'Show new components'}
                 >
-                  {newOnly ? filtered.length : newSinceLastVisitCount} new since your last visit
+                  {newOnly ? filtered.length : newSinceLastVisitCount} جديد منذ آخر زيارة
                 </button>
               ) : items.length ? (
                 <span>
-                  {filtered.length} {filtered.length === 1 ? 'component' : 'components'}
-                  {hasActiveFilters ? ' found' : ''}
+                  {filtered.length} مكونًا{hasActiveFilters ? ' مطابقًا' : ''}
                 </span>
               ) : null}
             </div>
@@ -327,7 +328,7 @@ const ComponentList = ({
                 onClick={clearFilters}
               >
                 <HugeiconsIcon icon={Undo03Icon} size={15} strokeWidth={1.7} aria-hidden="true" />
-                <span>Clear filters</span>
+                <span>مسح الفلاتر</span>
               </button>
             )}
             <div className="docs-catalog-toolbar">
@@ -338,8 +339,8 @@ const ComponentList = ({
                   type="search"
                   value={search}
                   onChange={e => changeFilter(setSearch, e.target.value)}
-                  placeholder="Search components"
-                  aria-label="Search components"
+                  placeholder="ابحث عن مكون"
+                  aria-label="ابحث عن مكون"
                 />
                 {search && (
                   <button type="button" aria-label="Clear search" onClick={clearSearch}>
@@ -355,7 +356,7 @@ const ComponentList = ({
                     value={selectedCategory}
                     onChange={value => changeFilter(setSelectedCategory, value)}
                     name="component-list-category-filter"
-                    label="Category"
+                    label="الفئة"
                     icon={GridViewIcon}
                     width="158px"
                   />
@@ -367,7 +368,7 @@ const ComponentList = ({
                     value={sortMode}
                     onChange={value => changeFilter(setSortMode, value)}
                     name="component-list-sort"
-                    label="Sort by"
+                    label="الترتيب"
                     icon={Sorting01Icon}
                     width="108px"
                   />
@@ -386,18 +387,18 @@ const ComponentList = ({
                 {items.length ? <HugeiconsIcon icon={Search01Icon} size={22} /> : <RiHeartLine size={22} />}
               </span>
               <Text color="var(--text-primary)" fontWeight={500} fontSize="24px" mb={1}>
-                {items.length > 0 ? 'No matching components' : 'No favorites yet'}
+                {items.length > 0 ? 'لا توجد مكونات مطابقة' : 'لا توجد مفضلة بعد'}
               </Text>
               <Text color="var(--text-muted)" fontSize="15px" mb={6}>
                 {items.length > 0
-                  ? 'Try a different search or clear the filters.'
-                  : 'Select the heart on a component to save it here.'}
+                  ? 'جرّب البحث مرة أخرى أو امسح الفلاتر.'
+                  : 'اضغط على القلب لحفظ المكون هنا.'}
               </Text>
 
               <Flex gap={2} justify="center" wrap="wrap">
                 {items.length > 0 ? (
                   <Box as="button" onClick={clearFilters} {...PILL_BTN_STYLE}>
-                    Clear filters
+                    مسح الفلاتر
                   </Box>
                 ) : (
                   <Box
@@ -410,7 +411,7 @@ const ComponentList = ({
                     px={6}
                     {...PILL_BTN_STYLE}
                   >
-                    Browse components
+                    تصفح المكونات
                   </Box>
                 )}
               </Flex>
@@ -566,7 +567,7 @@ const ComponentList = ({
                                   {item.title}
                                 </Text>
                                 <Text color="var(--text-dimmed)" fontWeight={500} fontSize="12px" mt="3px">
-                                  {item.categoryLabel}
+                                  {displayLabel(item.categoryLabel)}
                                 </Text>
                               </Box>
                             </Box>
@@ -600,7 +601,7 @@ const ComponentList = ({
       </Box>
       {showDirectory && filtered.length > 0 && (
         <details className="docs-directory">
-          <summary>Browse by name</summary>
+          <summary>تصفح حسب الاسم</summary>
           <nav aria-label="Component directory">
             <ul>
               {[...filtered]
@@ -634,7 +635,7 @@ const LazyCardMedia = ({ videoUrl, playing, title }) => {
     return plain && colorMode === 'light' ? `${plain}-light` : plain;
   }, [videoUrl, colorMode]);
   const webm = base ? `${base}.webm` : '';
-  const mp4 = base ? `${base}.mp4` : '';
+  const poster = base ? `${base}.webp` : '';
 
   useEffect(() => {
     const v = videoRef.current;
@@ -658,12 +659,13 @@ const LazyCardMedia = ({ videoUrl, playing, title }) => {
           muted
           playsInline
           preload="none"
-          poster={`${base}.webp`}
+          poster={poster}
           className="browse-card-video"
         >
-          <source src={webm} type="video/webm" />
-          <source src={mp4} type="video/mp4" onError={() => setFailed(true)} />
+          <source src={webm} type="video/webm" onError={() => setFailed(true)} />
         </video>
+      ) : poster ? (
+        <img src={poster} alt={title} className="browse-card-video" loading="lazy" />
       ) : (
         <Flex className="browse-card-empty" h="100%" align="center" justify="center" aria-hidden="true">
           <Text

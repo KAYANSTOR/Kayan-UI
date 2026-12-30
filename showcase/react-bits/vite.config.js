@@ -9,7 +9,7 @@ export default defineConfig({
   base:'/react-bits/',
   plugins:[
     {name:'kayan-isolated-assets',enforce:'pre',transform(code,id){
-      if(id.startsWith(path.join(root,'src')) && /\.(jsx?|tsx?|css)$/.test(id)) return code.replace(/(\/assets\/(?:demo|3d|images|sounds|textures)\/)/g,'/react-bits$1');
+      if(id.startsWith(path.join(root,'src')) && /\.(jsx?|tsx?|css)$/.test(id)) return code.replace(/(\/assets\/(?:demo|3d|images|sounds|textures|video)\/)/g,'/react-bits$1');
       return null;
     }},
     react(),tailwindcss()
