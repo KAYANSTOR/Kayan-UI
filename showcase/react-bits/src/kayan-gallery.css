@@ -14,4 +14,4 @@
 .kayan-tile strong{font-size:18px;text-align:right}
 .kayan-tile small{color:var(--text-muted,#888)}
 .kayan-tile span{font-size:13px;color:#e3642d}
-.kayan-preview{min-width:0;width:100%;max-width:none;margin:0;padding:0}
+.kayan-lab .kayan-preview{min-width:0;width:100%;max-width:1080px;margin:0 auto;padding:0 0 2rem;min-height:0}
